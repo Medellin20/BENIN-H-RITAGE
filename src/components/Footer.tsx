@@ -1,4 +1,5 @@
 "use client";
+import { ArrowUp, MapPin } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
@@ -8,25 +9,56 @@ export function Footer() {
   const pathname = usePathname();
   if (pathname.startsWith("/admin")) return null;
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-noir">
-      <div className="mx-auto grid max-w-[1600px] gap-14 px-5 py-20 md:grid-cols-12 md:px-10">
-        <div className="md:col-span-5">
-          <p className="eyebrow text-ocre">Le cercle Héritage</p>
-          <h3 className="display mt-4 text-3xl md:text-4xl">Les drops, avant tout le monde.</h3>
+    <footer className="border-t border-line bg-noir">
+      <div className="mx-auto max-w-[1600px] px-5 md:px-10">
+        <div className="grid items-center gap-x-12 border-b border-line py-10 md:grid-cols-2 md:py-14">
+          <div>
+            <p className="eyebrow text-ocre">Le cercle Héritage</p>
+            <h2 className="display mt-3 text-2xl md:text-3xl xl:text-4xl">Les drops en avant-première</h2>
+          </div>
           <Newsletter />
         </div>
-        <div className="grid grid-cols-2 gap-8 text-sm md:col-span-6 md:col-start-7 md:grid-cols-3">
-          <FooterCol title="Boutique" links={[["Tout voir", "/boutique"], ["Essentiels", "/boutique?collection=essentiels"], ["Architecture", "/boutique?collection=architecture"], ["Royaumes", "/boutique?collection=royaumes"]]} />
-          <FooterCol title="Maison" links={[["Notre héritage", "/histoire"], ["Favoris", "/favoris"], ["Mon compte", "/compte"]]} />
-          <FooterCol title="Aide" links={[["Suivre ma commande", "/suivi"], ["Livraison & retours", "/aide#livraison"], ["Guide des tailles", "/aide#tailles"], ["Contact", "/aide#contact"]]} />
+
+        <div className="grid gap-10 py-10 lg:grid-cols-4 lg:py-16">
+          <div>
+            <Link href="/" aria-label="Accueil BENIN HÉRITAGE" className="block w-40 xl:w-48">
+              <Logo className="w-full text-ivoire" />
+            </Link>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-ivoire/75">
+              Du streetwear inspiré du patrimoine béninois.
+            </p>
+            <p className="mt-3 flex items-center gap-2 text-sm">
+              <MapPin size={16} className="text-ocre" aria-hidden /> Cotonou, Bénin
+            </p>
+          </div>
+          <nav aria-label="Pied de page" className="grid grid-cols-2 gap-x-4 gap-y-8 text-sm sm:grid-cols-3 lg:col-span-3">
+            <FooterCol title="Boutique" links={[
+              ["Tout voir", "/boutique"],
+              ["Essentiels", "/boutique?collection=essentiels"],
+              ["Architecture", "/boutique?collection=architecture"],
+              ["Royaumes", "/boutique?collection=royaumes"],
+            ]} />
+            <FooterCol title="Maison" links={[
+              ["Notre héritage", "/histoire"],
+              ["Mes favoris", "/favoris"],
+              ["Mon compte", "/compte"],
+            ]} />
+            <FooterCol title="Service client" links={[
+              ["Suivre ma commande", "/suivi"],
+              ["Livraison et retours", "/aide#livraison"],
+              ["Guide des tailles", "/aide#tailles"],
+              ["Contact", "/aide#contact"],
+            ]} />
+          </nav>
         </div>
-      </div>
-      <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <Logo className="w-full text-ivoire" />
-      </div>
-      <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-3 px-5 py-8 text-[0.7rem] text-ivoire/40 md:flex-row md:px-10">
-        <span className="font-mono">© {new Date().getFullYear()} BENIN HÉRITAGE · Streetwear culturel premium · Cotonou</span>
-        <span className="font-mono">Identité visuelle : @Mr_Francegbe</span>
+
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-6 text-xs text-ivoire/65">
+          <span>© {new Date().getFullYear()} BENIN HÉRITAGE</span>
+          <span>Identité visuelle par @Mr_Francegbe</span>
+          <a href="#top" className="flex min-h-11 items-center gap-3 text-ivoire hover:text-ocre">
+            Haut de page <ArrowUp size={16} aria-hidden />
+          </a>
+        </div>
       </div>
     </footer>
   );
@@ -34,12 +66,12 @@ export function Footer() {
 
 function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
   return (
-    <div>
-      <p className="eyebrow mb-4 text-ivoire/40">{title}</p>
-      <ul className="space-y-2.5">
+    <div className="last:col-span-2 sm:last:col-span-1">
+      <h2 className="eyebrow mb-3 text-ocre">{title}</h2>
+      <ul className="space-y-1">
         {links.map(([l, h]) => (
           <li key={h}>
-            <Link href={h} className="text-ivoire/75 transition-colors hover:text-ocre">
+            <Link href={h} className="inline-flex min-h-9 items-center text-ivoire/80 transition-colors hover:text-ocre">
               {l}
             </Link>
           </li>

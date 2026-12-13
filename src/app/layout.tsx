@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: { default: "BENIN HÉRITAGE — Streetwear culturel premium", template: "%s · BENIN HÉRITAGE" },
   description: "T-shirts premium qui célèbrent le patrimoine béninois : Abomey, Ganvié, Tata somba, Agojie. Streetwear culturel conçu au Bénin.",
   openGraph: { type: "website", locale: "fr_FR", siteName: "BENIN HÉRITAGE" },
-  icons: { icon: "/brand/favicon.svg" },
+  icons: { icon: "/brand/favicon.svg", apple: "/brand/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#0A0A0A" };

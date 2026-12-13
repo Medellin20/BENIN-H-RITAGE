@@ -12,9 +12,9 @@ export function Newsletter() {
   }
   if (state === "ok") return <p className="mt-8 text-sm text-ocre">Bienvenue dans le cercle. À très vite.</p>;
   return (
-    <form onSubmit={onSubmit} className="mt-8 flex max-w-md border-b border-ivoire/30 focus-within:border-ocre">
-      <input name="email" type="email" required placeholder="Votre e-mail" aria-label="E-mail" className="flex-1 bg-transparent py-3 text-sm outline-none placeholder:text-ivoire/40" />
-      <button disabled={state === "loading"} className="eyebrow px-2 hover:text-ocre">
+    <form onSubmit={onSubmit} className="mt-6 flex w-full max-w-lg md:mt-0 md:justify-self-end border-b border-ivoire/30 focus-within:border-ocre">
+      <input name="email" type="email" required placeholder="Votre e-mail" aria-label="E-mail" className="min-w-0 flex-1 bg-transparent py-3 text-sm outline-none placeholder:text-ivoire/40" />
+      <button disabled={state === "loading"} className="eyebrow shrink-0 px-2 hover:text-ocre">
         {state === "loading" ? "…" : "S'inscrire →"}
       </button>
       {state === "error" && <span className="sr-only">Erreur</span>}
