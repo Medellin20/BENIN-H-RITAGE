@@ -21,41 +21,40 @@ const TeeViewer = dynamic(() => import("../three/TeeViewer"), {
 
 function ProductScene({ product, color }: { product: Product; color: string }) {
   const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  const idleTimer = useRef<number | undefined>(undefined);
-  const manuallyPaused = useRef(false);
 
   useEffect(() => {
     const media = video.current;
+    if (!media) return;
+
+    function play() {
+      if (!document.hidden && media?.paused) {
+        // Browsers may require a user gesture before allowing sound.
+        void media.play().catch(() => {});
+      }
+    }
     function stop() {
-      window.clearTimeout(idleTimer.current);
       media?.pause();
     }
-    function onVisibilityChange() {
+    function syncVisibility() {
       if (document.hidden) stop();
+      else play();
     }
-    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    play();
+    document.addEventListener("click", play, true);
+    document.addEventListener("keydown", play, true);
+    document.addEventListener("visibilitychange", syncVisibility);
     window.addEventListener("pagehide", stop);
+    window.addEventListener("pageshow", play);
     return () => {
       stop();
-      document.removeEventListener("visibilitychange", onVisibilityChange);
+      document.removeEventListener("click", play, true);
+      document.removeEventListener("keydown", play, true);
+      document.removeEventListener("visibilitychange", syncVisibility);
       window.removeEventListener("pagehide", stop);
+      window.removeEventListener("pageshow", play);
     };
   }, []);
-
-  function interact() {
-    const media = video.current;
-    if (!media || manuallyPaused.current || document.hidden) return;
-    window.clearTimeout(idleTimer.current);
-    idleTimer.current = window.setTimeout(() => media.pause(), 2500);
-    if (media.paused) {
-      media.play().catch((error) => {
-        if (error.name === "NotSupportedError") setFailed(true);
-      });
-    }
-  }
 
   return (
     <>
@@ -67,35 +66,10 @@ function ProductScene({ product, color }: { product: Product; color: string }) {
         playsInline
         preload="metadata"
         aria-hidden="true"
-        onPlaying={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onError={() => setFailed(true)}
       />
-      <div
-        className="absolute inset-0"
-        onPointerDownCapture={interact}
-        onPointerMoveCapture={(event) => {
-          if (event.buttons) interact();
-        }}
-        onPointerUpCapture={interact}
-        onWheelCapture={interact}
-      >
+      <div className="absolute inset-0">
         <TeeViewer color={color} design={product.design} modelUrl={product.model_url} />
       </div>
-      {!failed && (
-        <button
-          type="button"
-          className="absolute bottom-4 left-4 rounded-full bg-noir/70 px-4 py-3 text-xs text-ivoire"
-          onClick={() => {
-            manuallyPaused.current = playing;
-            if (playing) video.current?.pause();
-            else interact();
-          }}
-        >
-          {playing ? "Pause" : "Écouter la note vocale"}
-        </button>
-      )}
     </>
   );
 }
