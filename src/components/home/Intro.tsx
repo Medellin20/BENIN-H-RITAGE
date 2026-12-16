@@ -8,10 +8,10 @@ export function Intro() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     if (sessionStorage.getItem("bh-intro")) return;
-    sessionStorage.setItem("bh-intro", "1");
     setShow(true);
     document.documentElement.style.overflow = "hidden";
     const t = setTimeout(() => {
+      sessionStorage.setItem("bh-intro", "1");
       setShow(false);
       document.documentElement.style.overflow = "";
     }, 2300);

@@ -35,6 +35,21 @@ export function Header() {
   }, []);
   useEffect(() => setMenu(false), [pathname]);
 
+  useEffect(() => {
+    if (!menu) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const close = () => setMenu(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+    desktop.addEventListener("change", close);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      desktop.removeEventListener("change", close);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menu]);
+
   if (pathname.startsWith("/admin")) return null;
 
   return (
@@ -55,7 +70,7 @@ export function Header() {
             ))}
           </nav>
           <div className="flex-1 lg:hidden">
-            <button aria-label="Menu" onClick={() => setMenu(true)}>
+            <button aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(true)}>
               <Menu size={22} />
             </button>
           </div>
@@ -84,22 +99,24 @@ export function Header() {
       <AnimatePresence>
         {menu && (
           <motion.div
-            className="fixed inset-0 z-[60] flex flex-col bg-noir px-6 py-6"
+            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-noir px-6 py-6"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center justify-between">
-              <Logo className="h-10 w-[110px]" />
+              <Link href="/" aria-label="Accueil" onNavigate={() => setMenu(false)}>
+                <Logo className="h-10 w-[110px]" />
+              </Link>
               <button aria-label="Fermer" onClick={() => setMenu(false)}>
                 <X size={24} />
               </button>
             </div>
-            <nav className="mt-16 flex flex-col gap-5">
-              {[...NAV, { href: "/favoris", label: "Favoris" }, { href: "/compte", label: "Mon compte" }].map((n, i) => (
+            <nav className="mt-8 flex flex-col gap-4 sm:mt-16 sm:gap-5">
+              {[...NAV, { href: "/boutique?focus=search", label: "Rechercher" }, { href: "/favoris", label: "Favoris" }, { href: "/compte", label: "Mon compte" }].map((n, i) => (
                 <motion.div key={n.href} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05 }}>
-                  <Link href={n.href} className="display text-4xl">
+                  <Link href={n.href} onNavigate={() => setMenu(false)} className="display block text-3xl sm:text-4xl">
                     {n.label}
                   </Link>
                 </motion.div>
