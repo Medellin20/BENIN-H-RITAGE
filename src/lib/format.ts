@@ -21,3 +21,9 @@ export const SHIPPING_FEE = 2500;
 export function shippingFor(subtotal: number) {
   return subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
 }
+
+export function formatOrderDate(iso: string) {
+  return new Intl.DateTimeFormat("fr-FR", {
+    timeZone: "Africa/Porto-Novo", dateStyle: "medium", timeStyle: "short",
+  }).format(new Date(iso));
+}

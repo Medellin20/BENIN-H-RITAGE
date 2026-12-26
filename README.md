@@ -21,7 +21,7 @@ Comptes, suivi de commande et dashboard admin s'activent avec Supabase.
 
 ### 1. Supabase
 1. Créez un projet sur [supabase.com](https://supabase.com).
-2. **SQL Editor** → exécutez `supabase/migrations/0001_schema.sql`, puis `supabase/migrations/0002_catalog_read.sql`, `supabase/migrations/0003_checkout_permissions.sql` et enfin `supabase/seed.sql` (catalogue de lancement).
+2. **SQL Editor** → exécutez `supabase/migrations/0001_schema.sql`, puis `supabase/migrations/0002_catalog_read.sql`, `supabase/migrations/0003_checkout_permissions.sql`, `supabase/migrations/0004_admin_orders.sql` et enfin `supabase/seed.sql` (catalogue de lancement).
    Avec la CLI : `supabase link` puis `supabase db push` et `psql … -f supabase/seed.sql`.
 3. **Authentication → URL Configuration** : ajoutez `https://votre-domaine/auth/callback` aux Redirect URLs.
 4. Copiez `.env.example` en `.env.local` et renseignez `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`.

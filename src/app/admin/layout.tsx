@@ -31,7 +31,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Store size={16} /> Voir la boutique
         </Link>
       </aside>
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         <nav className="flex gap-4 overflow-x-auto border-b border-line px-5 py-4 text-sm md:hidden">
           {NAV.map((n) => <Link key={n.href} href={n.href} className="whitespace-nowrap">{n.label}</Link>)}
         </nav>
