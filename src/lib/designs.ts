@@ -144,7 +144,7 @@ export function designSvg(design: string, ink: string, tee: string): string {
   }
 }
 
-/** Impression dos : BENIN simplifié sous le col. */
+/** Impression dos : BENIN à droite pour la personne qui regarde, à hauteur de poitrine. */
 export function backDesignSvg(ink: string) {
-  return logoBenin(ink, 70, 10, 60);
+  return logoBenin(ink, 132, 56, 60);
 }
