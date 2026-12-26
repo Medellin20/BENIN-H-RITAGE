@@ -1,16 +1,8 @@
 "use client";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { BRAND } from "@/lib/brand";
-import { shirtMotif } from "@/lib/motifs";
-import { TShirtArt } from "../TShirtArt";
-
-const HeroScene = dynamic(() => import("../three/HeroScene"), {
-  ssr: false,
-  loading: () => null,
-});
 
 const SWATCHES = [
   { name: "Noir Encre", hex: BRAND.noir, bg: "#151515" },
@@ -29,7 +21,6 @@ export function Hero() {
   const yBig = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
   const yBig2 = useTransform(scrollYProgress, [0, 1], ["0%", "-25%"]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.85]);
 
   return (
     <section ref={ref} className="grain relative h-svh min-h-[720px] overflow-hidden" style={{ background: `radial-gradient(ellipse at 50% 55%, ${sw.bg} 0%, #0A0A0A 70%)`, transition: "background 1s" }}>
@@ -44,7 +35,7 @@ export function Hero() {
           Patrimoine
         </motion.h1>
       </motion.div>
-      <motion.div style={{ y: yBig2 }} className="pointer-events-none absolute inset-x-0 bottom-[24%] hidden select-none text-center md:block">
+      <motion.div style={{ y: yBig2 }} className="pointer-events-none absolute inset-x-0 bottom-[24%] select-none text-center max-md:bottom-[58%]">
         <motion.p
           initial={{ opacity: 0, letterSpacing: "0.6em" }}
           animate={{ opacity: 1, letterSpacing: "0.32em" }}
@@ -54,16 +45,6 @@ export function Hero() {
         >
           à porter
         </motion.p>
-      </motion.div>
-
-      {/* Scène 3D */}
-      <motion.div style={{ opacity: fade, scale }} className="absolute inset-0">
-        <div className="absolute inset-0 hidden md:block">
-          <HeroScene color={sw.hex} design={shirtMotif("logo", sw.hex).id} />
-        </div>
-        <div className="absolute inset-x-[12%] top-[26%] bottom-[22%] md:hidden">
-          <TShirtArt color={sw.hex} design={shirtMotif("logo", sw.hex).id} id="hero-m" className="drop-shadow-[0_40px_50px_rgba(0,0,0,.6)]" />
-        </div>
       </motion.div>
 
       {/* Bas de hero */}
