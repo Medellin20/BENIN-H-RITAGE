@@ -12,7 +12,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return p ? { title: p.name, description: p.description ?? undefined } : { title: "Pièce introuvable" };
 }
 
-export default async function ProductPage({ params }: { params: Params }) {
+export default async function ProductPage({ params, searchParams }: { params: Params; searchParams: Promise<{ couleur?: string }> }) {
+  const { couleur } = await searchParams;
   const product = await getProduct((await params).slug);
   if (!product) notFound();
   const related = await getRelated(product);
@@ -38,7 +39,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         {" / "}
         <span className="text-ivoire">{product.name}</span>
       </nav>
-      <ProductView product={product} />
+      <ProductView key={product.id + couleur} product={product} initialColor={couleur} />
       <section className="mx-auto max-w-[1600px] px-5 py-24 md:px-10">
         <h2 className="display mb-10 text-3xl md:text-5xl">Vous aimerez aussi</h2>
         <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 lg:grid-cols-4">

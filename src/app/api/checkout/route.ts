@@ -12,6 +12,13 @@ type Body = {
 };
 
 
+function checkoutError(step: string, error?: { code: string; message: string } | null) {
+  console.error("[checkout]", step, error?.code, error?.message);
+  return NextResponse.json({
+    error: "Commande temporairement indisponible. Votre panier est conservé. Réessayez plus tard.",
+  }, { status: 503 });
+}
+
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as Body | null;
   if (!Array.isArray(body?.items) || !body.items.length) return NextResponse.json({ error: "Panier vide." }, { status: 400 });
@@ -35,14 +42,14 @@ export async function POST(req: Request) {
   }
 
   const admin = getAdminSupabase();
-  if (!admin) return NextResponse.json({ error: "SUPABASE_SERVICE_ROLE_KEY manquante côté serveur." }, { status: 500 });
+  if (!admin) return checkoutError("configuration");
 
   // ── Disponibilité et stock relus en base : jamais ceux envoyés par le navigateur
   const { data: variants, error } = await admin
     .from("product_variants")
     .select("id, size, color_name, stock, product:products(id, name, price, is_active)")
     .in("id", items.map((i) => i.variantId));
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) return checkoutError("stock", error);
 
   type Row = { id: string; size: string; color_name: string; stock: number; product: { id: string; name: string; price: number; is_active: boolean } };
   const rows = (variants ?? []) as unknown as Row[];
@@ -72,7 +79,7 @@ export async function POST(req: Request) {
     })
     .select("id, order_number")
     .single();
-  if (oErr || !order) return NextResponse.json({ error: oErr?.message ?? "Création de commande impossible." }, { status: 500 });
+  if (oErr || !order) return checkoutError("commande", oErr);
 
   const { error: lineError } = await admin.from("order_items").insert(
     lines.map((l) => ({
@@ -89,7 +96,7 @@ export async function POST(req: Request) {
 
   if (lineError) {
     await admin.from("orders").delete().eq("id", order.id);
-    return NextResponse.json({ error: "Impossible d’enregistrer les articles." }, { status: 500 });
+    return checkoutError("articles", lineError);
   }
   return NextResponse.json({ url: `/commande/succes?id=${order.id}` });
 }

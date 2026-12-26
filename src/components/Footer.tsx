@@ -41,7 +41,6 @@ export function Footer() {
             <FooterCol title="Maison" links={[
               ["Notre héritage", "/histoire"],
               ["Mes favoris", "/favoris"],
-              ["Mon compte", "/compte"],
             ]} />
             <FooterCol title="Service client" links={[
               ["Suivre ma commande", "/suivi"],

@@ -15,7 +15,7 @@ export function Newsletter() {
     <form onSubmit={onSubmit} className="mt-6 flex w-full max-w-lg md:mt-0 md:justify-self-end border-b border-ivoire/30 focus-within:border-ocre">
       <input name="email" type="email" required placeholder="Votre e-mail" aria-label="E-mail" className="min-w-0 flex-1 bg-transparent py-3 text-sm outline-none placeholder:text-ivoire/40" />
       <button disabled={state === "loading"} className="eyebrow shrink-0 px-2 hover:text-ocre">
-        {state === "loading" ? "…" : "S'inscrire →"}
+        {state === "loading" ? "…" : "Recevoir les actus →"}
       </button>
       {state === "error" && <span className="sr-only">Erreur</span>}
     </form>

@@ -1,4 +1,5 @@
 "use client";
+import { CopyOrderNumber } from "@/components/account/CopyOrderNumber";
 import { useState } from "react";
 import type { Order } from "@/lib/types";
 import { STATUS_LABEL } from "@/lib/types";
@@ -35,7 +36,10 @@ export function TrackForm() {
       {order && (
         <div className="mt-12 border border-line p-6 md:p-10">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <p className="display text-3xl">{order.order_number}</p>
+            <div>
+              <p className="select-all display text-3xl">{order.order_number}</p>
+              <CopyOrderNumber key={order.order_number} number={order.order_number} />
+            </div>
             <p className="eyebrow text-ocre">{STATUS_LABEL[order.status]}</p>
           </div>
           <p className="mt-1 text-sm text-ivoire/50">Passée le {formatDate(order.created_at)} · {formatPrice(order.total, order.currency)}</p>

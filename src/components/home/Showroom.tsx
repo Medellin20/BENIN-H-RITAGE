@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Rotate3d } from "lucide-react";
 import type { Product } from "@/lib/types";
+import { shirtMotif } from "@/lib/motifs";
 import { uniqueColors } from "../ProductCard";
 import { formatPrice } from "@/lib/format";
 
@@ -46,7 +47,7 @@ export function Showroom({ products }: { products: Product[] }) {
           <div className="dot-grid absolute inset-0 text-noir/[0.07]" />
           <AnimatePresence mode="wait">
             <motion.div key={p.id} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
-              <TeeViewer color={color} design={p.design} modelUrl={p.model_url} />
+              <TeeViewer color={color} design={shirtMotif(p.design, color).id} />
             </motion.div>
           </AnimatePresence>
           <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2 text-noir/60">
@@ -64,7 +65,7 @@ export function Showroom({ products }: { products: Product[] }) {
                 />
               ))}
             </div>
-            <Link href={`/produit/${p.slug}`} className="btn btn-dark">
+            <Link href={{ pathname: `/produit/${p.slug}`, query: { couleur: color } }} className="btn btn-dark">
               Voir {p.name}
             </Link>
           </div>

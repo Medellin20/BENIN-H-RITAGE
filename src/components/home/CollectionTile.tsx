@@ -2,17 +2,17 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { BRAND } from "@/lib/brand";
-import { designSvg } from "@/lib/designs";
+import Image from "next/image";
 import type { Collection } from "@/lib/types";
 
 const LOOK: Record<string, { bg: string; art: string }> = {
-  essentiels: { bg: BRAND.noir, art: "dots" },
-  architecture: { bg: BRAND.terre, art: "blocks" },
-  royaumes: { bg: BRAND.bordeaux, art: "agojie" },
+  essentiels: { bg: BRAND.noir, art: "egun-blanc" },
+  architecture: { bg: BRAND.terre, art: "somba" },
+  royaumes: { bg: BRAND.bordeaux, art: "wassangari-blanc" },
 };
 
 export function CollectionTile({ collection, index }: { collection: Collection; index: number }) {
-  const look = LOOK[collection.slug] ?? { bg: BRAND.vert, art: "damier" };
+  const look = LOOK[collection.slug] ?? { bg: BRAND.vert, art: "zangbeto" };
   return (
     <motion.div
       initial={{ opacity: 0, y: 60 }}
@@ -21,9 +21,9 @@ export function CollectionTile({ collection, index }: { collection: Collection; 
       transition={{ duration: 0.9, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
     >
       <Link href={`/boutique?collection=${collection.slug}`} className="group relative block aspect-[3/4] overflow-hidden border border-line" style={{ background: look.bg }}>
-        <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full p-10 opacity-80 transition-transform duration-[1.4s] ease-[var(--ease-premium)] group-hover:scale-110 group-hover:rotate-[-3deg]">
-          <g dangerouslySetInnerHTML={{ __html: designSvg(look.art, BRAND.ivoire, look.bg) }} />
-        </svg>
+        <div className="absolute inset-x-[10%] top-[5%] h-[62%]">
+          <Image src={`/motifs/${look.art}.webp`} alt="" fill unoptimized className="object-contain" />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-t from-noir/85 via-noir/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-6">
           <span className="font-mono text-xs text-ivoire/60">0{index + 1}</span>

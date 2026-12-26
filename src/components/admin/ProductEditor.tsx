@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Trash2, Upload } from "lucide-react";
 import { SIZES, TEE_COLORS } from "@/lib/brand";
-import { DESIGNS } from "@/lib/designs";
+import { motifs, shirtMotif } from "@/lib/motifs";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { deleteProduct, saveProduct, type VariantInput } from "@/app/admin/actions";
 import { TShirtArt } from "../TShirtArt";
@@ -44,6 +44,9 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
     return m;
   });
   const hexOf = (name: string) => TEE_COLORS.find((c) => c.name === name)?.hex ?? product?.variants.find((v) => v.color_name === name)?.color_hex ?? "#0A0A0A";
+
+  const previewColor = hexOf(colors[0] ?? "Noir Encre");
+  const previewMotif = shirtMotif(design, previewColor);
 
   async function onUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const sb = getBrowserSupabase();
@@ -135,12 +138,12 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
         </div>
 
         <div className="space-y-4">
-          <Field label="Motif imprimé">
-            <select value={design} onChange={(e) => setDesign(e.target.value)} className="input bg-noir">
-              {Object.entries(DESIGNS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+          <Field label="Motif par défaut en boutique">
+            <select value={previewMotif.id} onChange={(e) => setDesign(e.target.value)} className="input bg-noir">
+              {motifs.filter(m => shirtMotif(m.id, previewColor).id === m.id).map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
             </select>
           </Field>
-          <div className="aspect-square bg-ink-2 p-6"><TShirtArt color={hexOf(colors[0] ?? "Noir Encre")} design={design} id="editor" /></div>
+          <div className="aspect-square bg-ink-2 p-6"><TShirtArt color={previewColor} design={previewMotif.id} id="editor" /></div>
           <Field label="Photos">
             <div className="grid grid-cols-3 gap-2">
               {images.map((src) => (

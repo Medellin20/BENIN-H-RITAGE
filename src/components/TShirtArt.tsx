@@ -20,7 +20,10 @@ export function TShirtArt({ color, design, view = "front", className, id = "t" }
   const uid = `${id}-${design}-${color.replace("#", "")}-${view}`;
   const motif = view !== "back" && findMotif(design);
   const print = view === "back" ? backDesignSvg(ink) : designSvg(design, ink, color);
-  const vb = view === "detail" ? "120 90 160 160" : "-10 0 420 440";
+  const detail = motif
+    ? `${printArea.x - 8} ${printArea.y - 8} ${printArea.width + 16} ${printArea.height + 16}`
+    : "120 102 160 160";
+  const vb = view === "detail" ? detail : "-10 0 420 440";
   return (
     <svg viewBox={vb} className={clsx("h-full w-full", className)} aria-hidden>
       <defs>

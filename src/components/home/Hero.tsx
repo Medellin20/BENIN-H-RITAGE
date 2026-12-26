@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { BRAND } from "@/lib/brand";
+import { shirtMotif } from "@/lib/motifs";
 import { TShirtArt } from "../TShirtArt";
 
 const HeroScene = dynamic(() => import("../three/HeroScene"), {
@@ -58,10 +59,10 @@ export function Hero() {
       {/* Scène 3D */}
       <motion.div style={{ opacity: fade, scale }} className="absolute inset-0">
         <div className="absolute inset-0 hidden md:block">
-          <HeroScene color={sw.hex} design="logo" />
+          <HeroScene color={sw.hex} design={shirtMotif("logo", sw.hex).id} />
         </div>
         <div className="absolute inset-x-[12%] top-[26%] bottom-[22%] md:hidden">
-          <TShirtArt color={sw.hex} design="logo" id="hero-m" className="drop-shadow-[0_40px_50px_rgba(0,0,0,.6)]" />
+          <TShirtArt color={sw.hex} design={shirtMotif("logo", sw.hex).id} id="hero-m" className="drop-shadow-[0_40px_50px_rgba(0,0,0,.6)]" />
         </div>
       </motion.div>
 

@@ -1,3 +1,4 @@
+import { CopyOrderNumber } from "@/components/account/CopyOrderNumber";
 import Link from "next/link";
 import { getAdminSupabase } from "@/lib/supabase/admin";
 import { MomoPayment } from "@/components/shop/MomoPayment";
@@ -17,7 +18,8 @@ export default async function Succes({ searchParams }: { searchParams: Promise<{
       <h1 className="display text-4xl">{order ? "Commande enregistrée" : demo ? "Commande simulée" : "Commande indisponible"}</h1>
       {order ? (
         <>
-          <p className="mt-4 font-mono">{order.order_number}</p>
+          <p className="select-all mt-4 font-mono">{order.order_number}</p>
+          <CopyOrderNumber key={order.order_number} number={order.order_number} />
           {order.status === "pending" ? <MomoPayment total={order.total} /> : <p>{STATUS_LABEL[order.status as keyof typeof STATUS_LABEL]}</p>}
         </>
       ) : <p className="mt-4">{demo ? "Mode démo — aucun dépôt à effectuer." : "Vérifiez le suivi de votre commande avant tout dépôt."}</p>}

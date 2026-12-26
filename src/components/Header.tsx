@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { cartCount, useCart, useFavorites } from "@/lib/store";
 import { useHydrated } from "./useHydrated";
@@ -85,9 +85,6 @@ export function Header() {
               <Heart size={19} strokeWidth={1.6} />
               {hydrated && favs > 0 && <Badge n={favs} />}
             </Link>
-            <Link href="/compte" aria-label="Mon compte" className="hidden md:block">
-              <User size={19} strokeWidth={1.6} />
-            </Link>
             <button aria-label="Panier" className="relative" onClick={() => setOpen(true)}>
               <ShoppingBag size={19} strokeWidth={1.6} />
               {hydrated && count > 0 && <Badge n={count} />}
@@ -114,7 +111,7 @@ export function Header() {
               </button>
             </div>
             <nav className="mt-8 flex flex-col gap-4 sm:mt-16 sm:gap-5">
-              {[...NAV, { href: "/boutique?focus=search", label: "Rechercher" }, { href: "/favoris", label: "Favoris" }, { href: "/compte", label: "Mon compte" }].map((n, i) => (
+              {[...NAV, { href: "/boutique?focus=search", label: "Rechercher" }, { href: "/favoris", label: "Favoris" }].map((n, i) => (
                 <motion.div key={n.href} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05 }}>
                   <Link href={n.href} onNavigate={() => setMenu(false)} className="display block text-3xl sm:text-4xl">
                     {n.label}

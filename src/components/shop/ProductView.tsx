@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Minus, Plus, Rotate3d, Ruler, ShieldCheck, Truck } from "lucide-react";
+import { Check, Expand, X, Minus, Plus, Rotate3d, Ruler, ShieldCheck, Truck } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { BRAND, inkFor, SIZES } from "@/lib/brand";
 import { availableStock, useCart } from "@/lib/store";
@@ -11,8 +11,7 @@ import { TShirtArt } from "../TShirtArt";
 import { FavoriteButton } from "../FavoriteButton";
 import { Price } from "../Price";
 import { uniqueColors } from "../ProductCard";
-import { motifs, findMotif, printedName } from "@/lib/motifs";
-import { DESIGNS, type DesignKey } from "@/lib/designs";
+import { motifs, shirtMotif, printedName } from "@/lib/motifs";
 import clsx from "clsx";
 
 const TeeViewer = dynamic(() => import("../three/TeeViewer"), {
@@ -77,12 +76,18 @@ function ProductScene({ product, color }: { product: Product; color: string }) {
 
 type View = "3d" | "front" | "back" | "detail" | `img-${number}`;
 
-export function ProductView({ product }: { product: Product }) {
+export function ProductView({ product, initialColor }: { product: Product; initialColor?: string }) {
   const colors = uniqueColors(product);
-  const [color, setColor] = useState(colors[0]);
-  const [motifId, setMotifId] = useState("");
-  const motif = findMotif(motifId);
-  const design = motif?.id ?? product.design;
+  const [color, setColor] = useState(colors.find(c => c.hex === initialColor) ?? colors[0]);
+  const [selection, setSelection] = useState(product.design);
+  const ink = inkFor(color.hex) === BRAND.noir ? "noir" : "blanc";
+  const motif = shirtMotif(selection, color.hex);
+  const motifId = motif.id;
+  const first = shirtMotif(product.design, color.hex);
+  const suggested = motifs.filter(m => m.id.endsWith("-" + ink));
+  const illustrations = motifs.filter(m => !/-(noir|blanc)$/.test(m.id));
+  const preview = useRef<HTMLDialogElement>(null);
+  const design = motif.id;
   const strip = useRef<HTMLDivElement>(null);
   const lines = useCart(s => s.lines);
   const [size, setSize] = useState<string | null>(null);
@@ -144,9 +149,9 @@ export function ProductView({ product }: { product: Product }) {
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
               {view === "3d" ? (
-                <ProductScene key={product.id} product={motif ? { ...product, design, model_url: null } : product} color={color.hex} />
+                <ProductScene key={product.id} product={{ ...product, design, model_url: null }} color={color.hex} />
               ) : view.startsWith("img-") ? (
-                <Image src={product.images[Number(view.slice(4))]} alt={product.name} fill className="object-cover" sizes="60vw" priority />
+                <Image src={product.images[Number(view.slice(4))]} alt={product.name} fill className="object-contain" sizes="60vw" priority />
               ) : (
                 <div className="absolute inset-[8%]">
                   <TShirtArt color={color.hex} design={design} view={view as "front" | "back" | "detail"} id="pdp" className="drop-shadow-[0_40px_60px_rgba(0,0,0,.55)]" />
@@ -159,13 +164,30 @@ export function ProductView({ product }: { product: Product }) {
               <Rotate3d size={14} /> Glisser pour tourner à 360°
             </span>
           )}
+          <button type="button" aria-haspopup="dialog" onClick={() => preview.current?.showModal()}
+            className="absolute bottom-3 right-3 flex min-h-11 items-center gap-2 border border-white/20 bg-noir/85 px-3 text-sm">
+            <Expand size={16} /> {view.startsWith("img-") ? "Voir la photo" : "Voir le motif"}
+          </button>
+          <dialog ref={preview} aria-label="Aperçu agrandi" className="fixed inset-0 m-auto w-[94vw] max-w-3xl bg-ink-2 text-ivoire backdrop:bg-black/85">
+            <div className="flex items-center justify-between gap-2 px-4 py-2">
+              <p>{view.startsWith("img-") ? product.name : motif.label}</p>
+              <button type="button" aria-label="Fermer l’aperçu" className="grid h-11 w-11 shrink-0 place-items-center" onClick={() => preview.current?.close()}><X size={22} /></button>
+            </div>
+            <div className="relative h-[min(76dvh,860px)]" style={{ backgroundColor: color.hex }}>
+              {view.startsWith("img-") ? (
+                <Image src={product.images[Number(view.slice(4))]} alt={product.name} fill sizes="100vw" className="object-contain" />
+              ) : (
+                <Image src={`/motifs/${motif.id}.webp`} alt={motif.label} fill unoptimized className="object-contain p-3" />
+              )}
+            </div>
+          </dialog>
           <FavoriteButton productId={product.id} className="absolute right-4 top-4 h-11 w-11 bg-noir/50 backdrop-blur" />
         </div>
         <section aria-label="Personnalisation" className="mt-4 border-y border-line py-3">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="eyebrow text-ocre">Choisir un motif</h2>
-              <p aria-live="polite" className="mt-1 text-sm">{motif?.label ?? "Original"}</p>
+              <p aria-live="polite" className="mt-1 text-sm">{motif.label}</p>
             </div>
             <div className="flex">
               {[-1, 1].map(direction => (
@@ -177,19 +199,19 @@ export function ProductView({ product }: { product: Product }) {
               ))}
             </div>
           </div>
+          <p className="mt-2 text-xs text-ivoire/70">Logos {ink === "blanc" ? "blancs" : "noirs"} pour le t-shirt {color.name} · Illustrations en couleur</p>
           <div ref={strip} className="mt-3 flex snap-x gap-2 overflow-x-auto pb-2">
-            {[{ id: "", label: "Original" }, ...motifs].map(m => (
+            {[first, ...[...suggested, ...illustrations].filter(m => m.id !== first.id)].map(m => (
               <button key={m.id} type="button" aria-label={m.label} title={m.label} aria-pressed={motifId === m.id}
                 className={clsx("relative h-24 w-20 shrink-0 snap-start border-2 p-1", motifId === m.id ? "border-ocre" : "border-transparent hover:border-ivoire/60")}
-                style={{ backgroundColor: m.id.endsWith("-noir") ? "#eee8da" : "#302d29" }}
+                style={{ backgroundColor: color.hex }}
                 onClick={() => {
-                  setMotifId(m.id);
+                  setSelection(m.id);
                   setView("front");
                   setAdded(false);
                   setError(null);
                 }}>
-                {m.id ? <Image src={`/motifs/${m.id}-mini.webp`} alt="" loading="eager" unoptimized fill className="object-contain p-1" />
-                  : <TShirtArt color={color.hex} design={product.design} id="original" />}
+                <Image src={`/motifs/${m.id}-mini.webp`} alt="" loading="eager" unoptimized fill className="object-contain p-1" />
                 {motifId === m.id && <Check size={18} className="absolute right-0 top-0 bg-ocre text-noir" />}
               </button>
             ))}
@@ -205,7 +227,7 @@ export function ProductView({ product }: { product: Product }) {
               {t.key === "3d" ? (
                 <span className="display grid h-full place-items-center text-sm">360°</span>
               ) : t.key.startsWith("img-") ? (
-                <Image src={product.images[Number(t.key.slice(4))]} alt="" fill className="object-cover" sizes="80px" />
+                <Image src={product.images[Number(t.key.slice(4))]} alt="" fill className="object-contain" sizes="80px" />
               ) : (
                 <div className="absolute inset-1.5">
                   <TShirtArt color={color.hex} design={design} view={t.key as "front"} id={`th-${t.key}`} />
@@ -236,6 +258,10 @@ export function ProductView({ product }: { product: Product }) {
                   aria-label={c.name}
                   onClick={() => {
                     setColor(c);
+                    setAdded(false);
+                    setError(null);
+                    setQty(1);
+                    if (view !== "3d") setView("front");
                     setSize(null);
                   }}
                   className="h-10 w-10 rounded-full border border-ivoire/30 transition-transform hover:scale-110"
@@ -283,10 +309,7 @@ export function ProductView({ product }: { product: Product }) {
             </p>
           </div>
 
-          {motif && <p className="mt-4 text-sm">Motif choisi · {motif.label}</p>}
-          {motif?.id.endsWith(inkFor(color.hex) === BRAND.noir ? "-blanc" : "-noir") && (
-            <p className="mt-2 text-sm text-ocre">Pour plus de contraste, essayez l’autre version du motif.</p>
-          )}
+          <p className="mt-4 text-sm">Motif choisi · {motif.label}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <div className="flex items-center border border-ivoire/20">
               <button className="px-3 py-4" aria-label="Diminuer" onClick={() => setQty((q) => Math.max(1, q - 1))}>
@@ -318,7 +341,7 @@ export function ProductView({ product }: { product: Product }) {
             </Accordion>
             {product.story && <Accordion title="L'histoire derrière la pièce">{product.story}</Accordion>}
             <Accordion title="Matière & entretien">
-              100 % coton biologique peigné, grammage lourd. Impression : {motif?.label ?? DESIGNS[product.design as DesignKey] ?? product.design}, sérigraphie à l&apos;eau. Lavage à 30 °C sur l&apos;envers, ne pas repasser l&apos;impression.
+              100 % coton biologique peigné, grammage lourd. Impression : {motif.label}, sérigraphie à l&apos;eau. Lavage à 30 °C sur l&apos;envers, ne pas repasser l&apos;impression.
             </Accordion>
           </div>
         </div>

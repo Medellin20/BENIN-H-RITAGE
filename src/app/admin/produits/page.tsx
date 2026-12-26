@@ -1,3 +1,4 @@
+import { shirtMotif } from "@/lib/motifs";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { formatPrice, TSHIRT_PRICE } from "@/lib/format";
@@ -27,7 +28,7 @@ export default async function AdminProduits() {
               const stock = p.variants.reduce((n, v) => n + v.stock, 0);
               return (
                 <tr key={p.id}>
-                  <td className="w-16"><div className="h-12 w-12 bg-ink-2 p-0.5"><TShirtArt color={p.variants[0]?.color_hex ?? "#0A0A0A"} design={p.design} id={`adm-${p.id}`} /></div></td>
+                  <td className="w-16"><div className="h-12 w-12 bg-ink-2 p-0.5"><TShirtArt color={p.variants[0]?.color_hex ?? "#0A0A0A"} design={shirtMotif(p.design, p.variants[0]?.color_hex ?? "#0A0A0A").id} id={`adm-${p.id}`} /></div></td>
                   <td><p className="font-medium">{p.name}</p><p className="font-mono text-xs text-ivoire/40">{p.slug}{p.featured && " · ★ mis en avant"}</p></td>
                   <td className="text-ivoire/60">{p.collection?.name ?? "—"}</td>
                   <td>{formatPrice(TSHIRT_PRICE)}</td>

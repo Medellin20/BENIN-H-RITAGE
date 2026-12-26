@@ -21,11 +21,11 @@ Comptes, suivi de commande et dashboard admin s'activent avec Supabase.
 
 ### 1. Supabase
 1. Créez un projet sur [supabase.com](https://supabase.com).
-2. **SQL Editor** → exécutez `supabase/migrations/0001_schema.sql`, puis `supabase/migrations/0002_catalog_read.sql` et enfin `supabase/seed.sql` (catalogue de lancement).
+2. **SQL Editor** → exécutez `supabase/migrations/0001_schema.sql`, puis `supabase/migrations/0002_catalog_read.sql`, `supabase/migrations/0003_checkout_permissions.sql` et enfin `supabase/seed.sql` (catalogue de lancement).
    Avec la CLI : `supabase link` puis `supabase db push` et `psql … -f supabase/seed.sql`.
 3. **Authentication → URL Configuration** : ajoutez `https://votre-domaine/auth/callback` aux Redirect URLs.
 4. Copiez `.env.example` en `.env.local` et renseignez `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`.
-5. Créez votre compte sur `/connexion`, puis passez-le administrateur :
+5. Dans Supabase Authentication, désactivez « Allow new users to sign up ». Créez le compte administrateur depuis **Users → Add user**, puis attribuez-lui son rôle.
    ```sql
    update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'vous@exemple.com');
    ```
@@ -49,7 +49,7 @@ Vercel (recommandé) : importez le dépôt, ajoutez les variables d'environnemen
 | Panier | Tiroir animé, quantités plafonnées au stock, seuil de livraison offerte |
 | Favoris | Locaux, synchronisés avec le compte à la connexion |
 | Paiement | Dépôt MoMo et validation manuelle |
-| Comptes | Inscription, connexion, mot de passe oublié, profil, historique et détail des commandes |
+| Comptes | Commande sans compte. Pour les comptes existants, connexion, mot de passe oublié, profil, historique et détail des commandes |
 | Suivi | Timeline Payée → En préparation → Expédiée → Livrée ; suivi public par n° + e-mail |
 | Admin | KPIs (CA, panier moyen, à expédier), graphique des ventes 30 j, stocks faibles, CRUD produits (variantes couleur × taille, upload photos Supabase Storage, URL modèle .glb), gestion des stocks en masse, commandes (statut, n° de suivi, historique) |
 | Storytelling | Page `/histoire` : chapitres, bande parallax « blocs étagés », repères historiques |
