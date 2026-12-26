@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { Center, useGLTF } from "@react-three/drei";
 import { inkFor } from "@/lib/brand";
+import { findMotif, printArea } from "@/lib/motifs";
 import { backDesignSvg, designSvg } from "@/lib/designs";
 import { TEE_PATH } from "../TShirtArt";
 
@@ -52,10 +53,21 @@ async function paintSide(color: string, design: string, side: "front" | "back") 
   ctx.fill(tee);
   ctx.save();
   ctx.clip(tee);
-  const inner = side === "front" ? designSvg(design, ink, color) : backDesignSvg(ink);
-  const img = await loadSvg(inner, "0 0 200 200", 800, 800);
-  if (side === "front") ctx.drawImage(img, 130, 112, 140, 140);
-  else ctx.drawImage(img, 100, 60, 200, 200);
+  const motif = side === "front" && findMotif(design);
+  if (motif) {
+    const image = new Image();
+    image.src = `/motifs/${motif.id}.webp`;
+    await image.decode();
+    const { x, y, width, height } = printArea;
+    const ratio = Math.min(width / image.width, height / image.height);
+    const w = image.width * ratio, h = image.height * ratio;
+    ctx.drawImage(image, x + (width - w) / 2, y + (height - h) / 2, w, h);
+  } else {
+    const inner = side === "front" ? designSvg(design, ink, color) : backDesignSvg(ink);
+    const img = await loadSvg(inner, "0 0 200 200", 800, 800);
+    if (side === "front") ctx.drawImage(img, 130, 112, 140, 140);
+    else ctx.drawImage(img, 100, 60, 200, 200);
+  }
   // ombrage doux
   const g = ctx.createLinearGradient(80, 0, 320, 0);
   g.addColorStop(0, "rgba(0,0,0,.18)");

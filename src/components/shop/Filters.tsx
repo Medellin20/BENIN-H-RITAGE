@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { SIZES } from "@/lib/brand";
 import type { Collection } from "@/lib/types";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, TSHIRT_PRICE } from "@/lib/format";
 import clsx from "clsx";
 
 const SORTS = [
@@ -43,8 +43,7 @@ export function Filters({ collections, colors, focusSearch }: { collections: Col
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
 
-  const activeCount = ["collection", "color", "size", "max", "stock"].filter((k) => sp.get(k)).length;
-  const max = sp.get("max");
+  const activeCount = ["collection", "color", "size", "stock"].filter((k) => sp.get(k)).length;
 
   return (
     <div className={clsx("transition-opacity", pending && "opacity-60")}>
@@ -104,18 +103,7 @@ export function Filters({ collections, colors, focusSearch }: { collections: Col
                 </div>
               </div>
               <div>
-                <p className="eyebrow mb-3 text-ivoire/50">Prix max : {max ? formatPrice(Number(max)) : "—"}</p>
-                <input
-                  type="range"
-                  min={20000}
-                  max={35000}
-                  step={1000}
-                  defaultValue={max ?? 35000}
-                  onMouseUp={(e) => set("max", (e.target as HTMLInputElement).value)}
-                  onTouchEnd={(e) => set("max", (e.target as HTMLInputElement).value)}
-                  onKeyUp={(e) => set("max", (e.target as HTMLInputElement).value)}
-                  className="w-full accent-[#C58B2A]"
-                />
+                <p className="eyebrow text-ivoire/70">Prix unique · {formatPrice(TSHIRT_PRICE)}</p>
               </div>
               <div className="flex flex-col gap-3">
                 <label className="flex items-center gap-3 text-sm">

@@ -1,3 +1,4 @@
+import { findMotif, printArea } from "@/lib/motifs";
 import { inkFor } from "@/lib/brand";
 import { backDesignSvg, designSvg } from "@/lib/designs";
 import clsx from "clsx";
@@ -17,6 +18,7 @@ type Props = {
 export function TShirtArt({ color, design, view = "front", className, id = "t" }: Props) {
   const ink = inkFor(color);
   const uid = `${id}-${design}-${color.replace("#", "")}-${view}`;
+  const motif = view !== "back" && findMotif(design);
   const print = view === "back" ? backDesignSvg(ink) : designSvg(design, ink, color);
   const vb = view === "detail" ? "120 90 160 160" : "-10 0 420 440";
   return (
@@ -35,10 +37,10 @@ export function TShirtArt({ color, design, view = "front", className, id = "t" }
       </defs>
       <path d={TEE_PATH} fill={color} />
       <g clipPath={`url(#cl-${uid})`}>
-        <g
+        {motif ? <image href={`/motifs/${motif.id}.webp`} {...printArea} /> : <g
           transform={view === "back" ? "translate(100 60)" : "translate(130 112) scale(.7)"}
           dangerouslySetInnerHTML={{ __html: print }}
-        />
+        />}
         <rect x="-10" y="0" width="420" height="440" fill={`url(#sh-${uid})`} />
         {/* plis */}
         <path d="M110 200C130 260 120 330 128 420" stroke="#000" strokeOpacity=".08" strokeWidth="8" fill="none" />

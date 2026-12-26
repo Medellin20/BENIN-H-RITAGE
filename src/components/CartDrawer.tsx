@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, X } from "lucide-react";
-import { cartSubtotal, useCart } from "@/lib/store";
+import { availableStock, cartSubtotal, useCart } from "@/lib/store";
 import { FREE_SHIPPING_THRESHOLD, formatPrice } from "@/lib/format";
 import { TShirtArt } from "./TShirtArt";
 import { useEffect } from "react";
@@ -86,7 +86,7 @@ export function CartDrawer() {
                               <Minus size={12} />
                             </button>
                             <span className="w-6 text-center text-sm">{l.quantity}</span>
-                            <button className="p-2 disabled:opacity-30" aria-label="Augmenter" disabled={l.quantity >= l.maxStock} onClick={() => setQty(l.key, l.quantity + 1)}>
+                            <button className="p-2 disabled:opacity-30" aria-label="Augmenter" disabled={!availableStock(lines, l)} onClick={() => setQty(l.key, l.quantity + 1)}>
                               <Plus size={12} />
                             </button>
                           </div>
@@ -107,7 +107,7 @@ export function CartDrawer() {
                 <Link href="/commande" onClick={() => setOpen(false)} className="btn btn-dark w-full">
                   Passer commande
                 </Link>
-                <p className="mt-3 text-center text-[0.7rem] opacity-60">Paiement sécurisé · Taxes incluses</p>
+                <p className="mt-3 text-center text-[0.7rem] opacity-60">Dépôt MoMo · Taxes incluses</p>
               </div>
             )}
           </motion.aside>

@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-noir">
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <div className="grid items-center gap-x-12 border-b border-line py-10 md:grid-cols-2 md:py-14">
+        <div className="grid grid-cols-1 items-center gap-x-12 border-b border-line py-10 md:grid-cols-2 md:py-14">
           <div>
             <p className="eyebrow text-ocre">Le cercle Héritage</p>
             <h2 className="display mt-3 text-2xl md:text-3xl xl:text-4xl">Les drops en avant-première</h2>

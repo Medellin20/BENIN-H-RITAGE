@@ -1,4 +1,6 @@
 "use server";
+import { getAdminSupabase } from "@/lib/supabase/admin";
+import { TSHIRT_PRICE } from "@/lib/format";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
@@ -38,8 +40,8 @@ export async function saveProduct(input: {
     subtitle: input.subtitle || null,
     description: input.description || null,
     story: input.story || null,
-    price: Math.round(input.price),
-    compare_at_price: input.compare_at_price ? Math.round(input.compare_at_price) : null,
+    price: TSHIRT_PRICE,
+    compare_at_price: null,
     collection_id: input.collection_id || null,
     design: input.design,
     images: input.images.filter(Boolean),
@@ -115,7 +117,14 @@ export async function updateOrder(formData: FormData) {
   const id = String(formData.get("id"));
   const status = String(formData.get("status")) as OrderStatus;
   const tracking = String(formData.get("tracking_number") ?? "").trim() || null;
-  await supabase.from("orders").update({ status, tracking_number: tracking }).eq("id", id);
+  const { error } = await supabase.from("orders").update({ status, tracking_number: tracking }).eq("id", id);
+  if (error) throw error;
+  if (["paid", "preparing", "shipped", "delivered"].includes(status)) {
+    const admin = getAdminSupabase();
+    if (!admin) throw new Error("Configuration serveur manquante.");
+    const result = await admin.rpc("apply_order_stock", { p_order_id: id });
+    if (result.error) throw result.error;
+  }
   revalidatePath(`/admin/commandes/${id}`);
   revalidatePath("/admin/commandes");
 }

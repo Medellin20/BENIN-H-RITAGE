@@ -1,30 +1,35 @@
 import { NextResponse } from "next/server";
 import { getAdminSupabase } from "@/lib/supabase/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
-import { getStripe } from "@/lib/stripe";
-import { CURRENCY, ZERO_DECIMAL, shippingFor } from "@/lib/format";
+import { CURRENCY, TSHIRT_PRICE, shippingFor } from "@/lib/format";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { findMotif, printedName } from "@/lib/motifs";
 import { SEED_PRODUCTS } from "@/lib/seed";
 
 type Body = {
-  items: { variantId: string; quantity: number }[];
+  items: { variantId: string; motif?: string; quantity: number }[];
   customer: { email: string; full_name: string; phone: string; line1: string; city: string; country: string };
 };
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as Body | null;
-  if (!body?.items?.length) return NextResponse.json({ error: "Panier vide." }, { status: 400 });
+  if (!Array.isArray(body?.items) || !body.items.length) return NextResponse.json({ error: "Panier vide." }, { status: 400 });
   const c = body.customer;
   if (!c?.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email) || !c.full_name || !c.line1 || !c.city || !c.phone) {
     return NextResponse.json({ error: "Coordonnées de livraison incomplètes." }, { status: 400 });
   }
-  const items = body.items.filter((i) => Number.isInteger(i.quantity) && i.quantity > 0 && i.quantity <= 20);
+  const items = body.items.filter((i) => i && typeof i.variantId === "string" && (i.motif === undefined || findMotif(i.motif)) && Number.isInteger(i.quantity) && i.quantity > 0 && i.quantity <= 20);
+  if (items.length !== body.items.length || new Set(items.map(i => JSON.stringify([i.variantId, i.motif]))).size !== items.length) return NextResponse.json({ error: "Panier invalide." }, { status: 400 });
+
+  const quantities = new Map<string, number>();
+  for (const item of items) {
+    quantities.set(item.variantId, (quantities.get(item.variantId) ?? 0) + item.quantity);
+  }
 
   // ── Mode démo : aucune base configurée → commande simulée, aucun paiement réel
   if (!isSupabaseConfigured) {
-    const known = items.every((i) => SEED_PRODUCTS.some((p) => p.variants.some((v) => v.id === i.variantId)));
+    const known = items.every((i) => SEED_PRODUCTS.some((p) => p.variants.some((v) => v.id === i.variantId && v.stock >= quantities.get(i.variantId)!)));
     if (!known) return NextResponse.json({ error: "Article inconnu." }, { status: 400 });
     return NextResponse.json({ demo: true, orderNumber: `BH-DEMO-${Math.floor(1000 + Math.random() * 9000)}` });
   }
@@ -32,7 +37,7 @@ export async function POST(req: Request) {
   const admin = getAdminSupabase();
   if (!admin) return NextResponse.json({ error: "SUPABASE_SERVICE_ROLE_KEY manquante côté serveur." }, { status: 500 });
 
-  // ── Prix et stock relus en base : jamais ceux envoyés par le navigateur
+  // ── Disponibilité et stock relus en base : jamais ceux envoyés par le navigateur
   const { data: variants, error } = await admin
     .from("product_variants")
     .select("id, size, color_name, stock, product:products(id, name, price, is_active)")
@@ -45,10 +50,10 @@ export async function POST(req: Request) {
   for (const it of items) {
     const v = rows.find((r) => r.id === it.variantId);
     if (!v || !v.product?.is_active) return NextResponse.json({ error: "Un article n'est plus disponible." }, { status: 409 });
-    if (v.stock < it.quantity) return NextResponse.json({ error: `Stock insuffisant pour ${v.product.name} (${v.size}).` }, { status: 409 });
-    lines.push({ v, quantity: it.quantity });
+    if (v.stock < quantities.get(it.variantId)!) return NextResponse.json({ error: `Stock insuffisant pour ${v.product.name} (${v.size}).` }, { status: 409 });
+    lines.push({ v, motif: it.motif, quantity: it.quantity });
   }
-  const subtotal = lines.reduce((n, l) => n + l.v.product.price * l.quantity, 0);
+  const subtotal = lines.reduce((n, l) => n + TSHIRT_PRICE * l.quantity, 0);
   const shipping = shippingFor(subtotal);
 
   const server = await getServerSupabase();
@@ -69,47 +74,22 @@ export async function POST(req: Request) {
     .single();
   if (oErr || !order) return NextResponse.json({ error: oErr?.message ?? "Création de commande impossible." }, { status: 500 });
 
-  await admin.from("order_items").insert(
+  const { error: lineError } = await admin.from("order_items").insert(
     lines.map((l) => ({
       order_id: order.id,
       product_id: l.v.product.id,
       variant_id: l.v.id,
-      name: l.v.product.name,
+      name: printedName(l.v.product.name, l.motif),
       color: l.v.color_name,
       size: l.v.size,
-      unit_price: l.v.product.price,
+      unit_price: TSHIRT_PRICE,
       quantity: l.quantity,
     })),
   );
 
-  const stripe = getStripe();
-  if (!stripe) {
-    return NextResponse.json({ error: "Paiement non configuré (STRIPE_SECRET_KEY manquante). La commande est enregistrée en attente.", orderNumber: order.order_number }, { status: 503 });
+  if (lineError) {
+    await admin.from("orders").delete().eq("id", order.id);
+    return NextResponse.json({ error: "Impossible d’enregistrer les articles." }, { status: 500 });
   }
-
-  const unit = (n: number) => (ZERO_DECIMAL.includes(CURRENCY) ? n : n * 100);
-  const session = await stripe.checkout.sessions.create({
-    mode: "payment",
-    customer_email: c.email,
-    client_reference_id: order.id,
-    metadata: { order_id: order.id, order_number: order.order_number },
-    line_items: [
-      ...lines.map((l) => ({
-        quantity: l.quantity,
-        price_data: {
-          currency: CURRENCY.toLowerCase(),
-          unit_amount: unit(l.v.product.price),
-          product_data: { name: `${l.v.product.name} — ${l.v.color_name} / ${l.v.size}` },
-        },
-      })),
-      ...(shipping > 0
-        ? [{ quantity: 1, price_data: { currency: CURRENCY.toLowerCase(), unit_amount: unit(shipping), product_data: { name: "Livraison" } } }]
-        : []),
-    ],
-    success_url: `${SITE}/commande/succes?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${SITE}/commande?annule=1`,
-  });
-
-  await admin.from("orders").update({ stripe_session_id: session.id }).eq("id", order.id);
-  return NextResponse.json({ url: session.url });
+  return NextResponse.json({ url: `/commande/succes?id=${order.id}` });
 }

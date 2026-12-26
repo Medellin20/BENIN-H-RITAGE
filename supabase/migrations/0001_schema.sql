@@ -102,7 +102,6 @@ create table if not exists public.orders (
   total integer not null,
   currency text not null default 'XOF',
   shipping_address jsonb,
-  stripe_session_id text unique,
   tracking_number text,
   stock_applied boolean not null default false,
   created_at timestamptz not null default now(),

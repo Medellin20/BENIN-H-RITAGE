@@ -1,4 +1,5 @@
 "use client";
+import { TSHIRT_PRICE } from "@/lib/format";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Trash2, Upload } from "lucide-react";
@@ -72,8 +73,8 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
         subtitle: String(f.get("subtitle") || ""),
         description: String(f.get("description") || ""),
         story: String(f.get("story") || ""),
-        price: Number(f.get("price")),
-        compare_at_price: f.get("compare_at_price") ? Number(f.get("compare_at_price")) : null,
+        price: TSHIRT_PRICE,
+        compare_at_price: null,
         collection_id: String(f.get("collection_id") || "") || null,
         design,
         images,
@@ -123,8 +124,7 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
           <Field label="Description"><textarea name="description" rows={4} defaultValue={product?.description ?? ""} className="input" /></Field>
           <Field label="Histoire (storytelling)"><textarea name="story" rows={3} defaultValue={product?.story ?? ""} className="input" /></Field>
           <div className="grid grid-cols-3 gap-4">
-            <Field label="Prix"><input name="price" type="number" min={0} required defaultValue={product?.price} className="input" /></Field>
-            <Field label="Prix barré"><input name="compare_at_price" type="number" min={0} defaultValue={product?.compare_at_price ?? ""} className="input" /></Field>
+            <Field label="Prix"><input name="price" type="number" min={0} readOnly value={TSHIRT_PRICE} className="input" /></Field>
             <Field label="Tags (virgules)"><input name="tags" defaultValue={product?.tags.join(", ")} className="input" /></Field>
           </div>
           <Field label="Modèle 3D .glb (URL, optionnel)"><input name="model_url" defaultValue={product?.model_url ?? ""} placeholder="https://…/tee.glb" className="input font-mono" /></Field>

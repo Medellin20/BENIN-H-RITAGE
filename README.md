@@ -1,6 +1,6 @@
 # BENIN HÉRITAGE — Boutique e-commerce
 
-Streetwear culturel premium. Next.js 16 · React 19 · Tailwind CSS 4 · Supabase · Framer Motion · Three.js / React Three Fiber · Stripe.
+Streetwear culturel premium. Next.js 16 · React 19 · Tailwind CSS 4 · Supabase · Framer Motion · Three.js / React Three Fiber · MoMo.
 
 Identité visuelle : charte graphique officielle par @Mr_Francegbe (logo vectoriel extrait du PDF, Archivo Black + Poppins + Liberation Mono, palette Noir Encre / Ivoire Calicot / Bordeaux Héritage / Terre d'Abomey / Ocre Dahomey / Vert Palmeraie).
 
@@ -31,13 +31,8 @@ Comptes, suivi de commande et dashboard admin s'activent avec Supabase.
    ```
    Le dashboard est sur `/admin`.
 
-### 2. Stripe (paiement sécurisé)
-1. Renseignez `STRIPE_SECRET_KEY`.
-2. Webhook → `https://votre-domaine/api/stripe/webhook`, événements `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`. Copiez le secret dans `STRIPE_WEBHOOK_SECRET`.
-   En local : `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
-3. Devise : `NEXT_PUBLIC_CURRENCY` (XOF par défaut, gérée sans décimales).
-
-Le paiement passe par **Stripe Checkout** (page hébergée, conforme PCI-DSS) : les prix et le stock sont relus en base côté serveur, jamais pris du navigateur ; le webhook signé passe la commande en « payée » et décrémente le stock une seule fois.
+### 2. Dépôt MoMo
+Appliquez aussi `supabase/migrations/0002_tarif_tshirts.sql` au catalogue de t-shirts existant. Le client envoie sa capture et son nom sur WhatsApp. Après vérification du dépôt sur le compte MoMo, passez la commande à « Payée » dans Administration → Commandes.
 
 ### 3. Déploiement
 Vercel (recommandé) : importez le dépôt, ajoutez les variables d'environnement, déployez. `NEXT_PUBLIC_SITE_URL` = votre domaine.
@@ -53,7 +48,7 @@ Vercel (recommandé) : importez le dépôt, ajoutez les variables d'environnemen
 | Fiche produit | Vue 3D 360° (glisser, zoomer), vues face / dos / détail, photos, choix couleur + taille avec stock réel, quantités, favoris, accordéons, produits liés, JSON-LD |
 | Panier | Tiroir animé, quantités plafonnées au stock, seuil de livraison offerte |
 | Favoris | Locaux, synchronisés avec le compte à la connexion |
-| Paiement | Stripe Checkout + webhook |
+| Paiement | Dépôt MoMo et validation manuelle |
 | Comptes | Inscription, connexion, mot de passe oublié, profil, historique et détail des commandes |
 | Suivi | Timeline Payée → En préparation → Expédiée → Livrée ; suivi public par n° + e-mail |
 | Admin | KPIs (CA, panier moyen, à expédier), graphique des ventes 30 j, stocks faibles, CRUD produits (variantes couleur × taille, upload photos Supabase Storage, URL modèle .glb), gestion des stocks en masse, commandes (statut, n° de suivi, historique) |

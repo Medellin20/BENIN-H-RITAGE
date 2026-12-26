@@ -63,7 +63,7 @@ export default async function Home() {
           {[
             ["01", "Liberté", "Des pièces pensées pour être vécues, portées, transmises — dans la rue comme ailleurs."],
             ["02", "Tradition", "Chaque motif part d'une référence béninoise documentée, jamais d'un motif africain générique."],
-            ["03", "Confiance", "Coton lourd, sérigraphie durable, paiement sécurisé, suivi de commande en temps réel."],
+            ["03", "Confiance", "Coton lourd, sérigraphie durable, paiement par dépôt MoMo, suivi de commande en temps réel."],
           ].map(([n, t, d]) => (
             <FadeUp key={n} className="py-14 md:px-10 first:md:pl-0">
               <span className="font-mono text-xs text-ocre">{n}</span>

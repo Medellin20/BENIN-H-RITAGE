@@ -1,3 +1,4 @@
+import { TSHIRT_PRICE } from "./format";
 import { BRAND, SIZES, type Size } from "./brand";
 import type { Collection, Product, Variant } from "./types";
 
@@ -46,7 +47,7 @@ const INPUT: SeedInput[] = [
     description:
       "La pièce manifeste. Le logo officiel BENIN HÉRITAGE en sérigraphie une couleur, poitrine 26 cm. Coton biologique peigné 240 g/m², coupe boxy, col côtelé épais.",
     story: "Tout commence par le point. Il symbolise le Bénin, son territoire, son existence et son identité.",
-    price: 25000,
+    price: TSHIRT_PRICE,
     collection: "essentiels",
     design: "logo",
     colors: ["noir", "ivoire", "bordeaux"],
@@ -61,7 +62,7 @@ const INPUT: SeedInput[] = [
     description:
       "HÉRITAGE, largement espacé, posé sous le point. Une signature de transmission : stable, lisible, continue. Impression sérigraphie, finition douce au toucher.",
     story: "La culture n'est pas seulement un souvenir du passé : c'est une richesse vivante, qui se réinterprète et se porte aujourd'hui.",
-    price: 23000,
+    price: TSHIRT_PRICE,
     collection: "essentiels",
     design: "heritage",
     colors: ["ivoire", "noir", "vert"],
@@ -75,7 +76,7 @@ const INPUT: SeedInput[] = [
     description:
       "La trame de points, motif maison dérivé du logo : chaque point est une origine. Dégradé de diamètres imprimé en aplat, coupe oversize.",
     story: "Volontairement simple, le point est l'élément le plus élémentaire de la composition, et le plus fondamental.",
-    price: 27000,
+    price: TSHIRT_PRICE,
     collection: "essentiels",
     design: "dots",
     colors: ["noir", "ocre", "ivoire"],
@@ -90,7 +91,7 @@ const INPUT: SeedInput[] = [
     description:
       "Une lecture graphique des bas-reliefs des palais royaux d'Abomey : neuf cases, neuf signes géométriques. Impression deux tons, coton 260 g/m².",
     story: "Les palais royaux d'Abomey, inscrits au patrimoine mondial de l'UNESCO depuis 1985, racontent l'histoire du royaume par leurs bas-reliefs.",
-    price: 29000,
+    price: TSHIRT_PRICE,
     collection: "architecture",
     design: "reliefs",
     colors: ["ivoire", "terre", "noir"],
@@ -105,7 +106,7 @@ const INPUT: SeedInput[] = [
     description:
       "Les blocs massifs et les fentes du mot BENIN, déployés en trame. Pleins et vides, rythmes de murs épais. Terre d'Abomey et Noir Encre.",
     story: "Volumes pleins, parois épaisses, rythmes de pleins et de vides : l'architecture de terre devient motif.",
-    price: 26000,
+    price: TSHIRT_PRICE,
     collection: "architecture",
     design: "blocks",
     colors: ["ivoire", "ocre", "vert"],
@@ -119,7 +120,7 @@ const INPUT: SeedInput[] = [
     description:
       "Les habitations de terre du nord-ouest, leurs tourelles et leurs toits coniques, réduites à l'essentiel. Une silhouette monumentale imprimée poitrine.",
     story: "Au pays Batammariba, la Koutammakou (Togo) et l'Atacora béninois abritent les tata, maisons-forteresses de terre aux volumes superposés.",
-    price: 27000,
+    price: TSHIRT_PRICE,
     collection: "architecture",
     design: "tata",
     colors: ["terre", "ivoire", "noir"],
@@ -134,8 +135,7 @@ const INPUT: SeedInput[] = [
     description:
       "La cité lacustre de Ganvié, ses maisons sur pilotis et ses trames répétées sur l'eau du lac Nokoué. Graphisme vertical, lignes d'eau en ocre.",
     story: "Surnommée la « Venise de l'Afrique », Ganvié s'est construite sur le lac Nokoué, à quelques kilomètres de Cotonou.",
-    price: 26000,
-    compare_at_price: 30000,
+    price: TSHIRT_PRICE,
     collection: "architecture",
     design: "ganvie",
     colors: ["vert", "noir", "ivoire"],
@@ -149,7 +149,7 @@ const INPUT: SeedInput[] = [
     description:
       "Le damier de modules de la charte : Noir Encre, Ocre Dahomey, Vert Palmeraie, Bordeaux Héritage. Un manifeste chromatique imprimé en quadrichromie textile.",
     story: "Terre, ocre et vert : les accents de la palette habillent les collections.",
-    price: 28000,
+    price: TSHIRT_PRICE,
     collection: "royaumes",
     design: "damier",
     colors: ["ivoire", "noir"],
@@ -163,7 +163,7 @@ const INPUT: SeedInput[] = [
     description:
       "Hommage aux Agojie, le corps militaire féminin du royaume du Danxomè. Rangs serrés, point central en ocre. Édition numérotée, étiquette tissée.",
     story: "Du XVIIe au XIXe siècle, les Agojie ont défendu le royaume du Danxomè. Leur mémoire est aujourd'hui célébrée dans tout le Bénin.",
-    price: 32000,
+    price: TSHIRT_PRICE,
     collection: "royaumes",
     design: "agojie",
     colors: ["bordeaux", "noir"],

@@ -22,7 +22,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     name: product.name,
     description: product.description,
     brand: { "@type": "Brand", name: "BENIN HÉRITAGE" },
-    offers: { "@type": "Offer", price: product.price, priceCurrency: process.env.NEXT_PUBLIC_CURRENCY || "XOF", availability: product.variants.some((v) => v.stock > 0) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" },
+    offers: { "@type": "Offer", price: product.price, priceCurrency: "XOF", availability: product.variants.some((v) => v.stock > 0) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" },
   };
   return (
     <div className="pt-24 md:pt-28">

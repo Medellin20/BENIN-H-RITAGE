@@ -1,32 +1,29 @@
 import Link from "next/link";
 import { getAdminSupabase } from "@/lib/supabase/admin";
-import { ClearCart } from "@/components/shop/ClearCart";
-import { Logo } from "@/components/Logo";
+import { MomoPayment } from "@/components/shop/MomoPayment";
+import { STATUS_LABEL } from "@/lib/types";
 
-export const metadata = { title: "Merci" };
+export const metadata = { title: "Commande", robots: { index: false } };
 
-export default async function Succes({ searchParams }: { searchParams: Promise<{ session_id?: string; demo?: string }> }) {
-  const sp = await searchParams;
-  let orderNumber = sp.demo ?? null;
-  if (sp.session_id) {
-    const admin = getAdminSupabase();
-    const { data } = admin ? await admin.from("orders").select("order_number").eq("stripe_session_id", sp.session_id).maybeSingle() : { data: null };
-    orderNumber = data?.order_number ?? null;
-  }
+export default async function Succes({ searchParams }: { searchParams: Promise<{ id?: string; demo?: string }> }) {
+  const { id, demo } = await searchParams;
+  const admin = id && /^[a-f0-9-]{36}$/i.test(id) ? getAdminSupabase() : null;
+  const { data: order } = admin
+    ? await admin.from("orders").select("order_number,total,status").eq("id", id).maybeSingle()
+    : { data: null };
+
   return (
-    <div className="grid min-h-[80vh] place-items-center px-5 pt-32 text-center">
-      <ClearCart />
-      <div>
-        <Logo className="mx-auto w-40 text-ivoire" />
-        <h1 className="display mt-12 text-5xl md:text-7xl">Merci.</h1>
-        <p className="mx-auto mt-6 max-w-md text-ivoire/70">
-          Votre commande{orderNumber && <> <strong className="font-mono text-ivoire">{orderNumber}</strong></>} est confirmée. Conservez ce numéro pour suivre votre colis.
-          {sp.demo && " (Commande de démonstration : aucun paiement prélevé.)"}
-        </p>
-        <div className="mt-10 flex justify-center gap-3">
-          <Link href="/suivi" className="btn btn-light">Suivre ma commande</Link>
-          <Link href="/boutique" className="btn btn-outline">Continuer</Link>
-        </div>
+    <div className="mx-auto min-h-[80vh] max-w-xl px-5 pb-24 pt-32 text-center">
+      <h1 className="display text-4xl">{order ? "Commande enregistrée" : demo ? "Commande simulée" : "Commande indisponible"}</h1>
+      {order ? (
+        <>
+          <p className="mt-4 font-mono">{order.order_number}</p>
+          {order.status === "pending" ? <MomoPayment total={order.total} /> : <p>{STATUS_LABEL[order.status as keyof typeof STATUS_LABEL]}</p>}
+        </>
+      ) : <p className="mt-4">{demo ? "Mode démo — aucun dépôt à effectuer." : "Vérifiez le suivi de votre commande avant tout dépôt."}</p>}
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Link href="/suivi" className="btn btn-outline">Suivre ma commande</Link>
+        <Link href="/boutique" className="btn btn-outline">Boutique</Link>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
-export const CURRENCY = (process.env.NEXT_PUBLIC_CURRENCY || "XOF").toUpperCase();
+export const CURRENCY = "XOF";
+export const TSHIRT_PRICE = 50000;
 
-/** Devises sans décimales chez Stripe */
+/** Devises sans décimales */
 export const ZERO_DECIMAL = ["XOF", "XAF", "JPY", "KRW", "BIF", "CLP", "DJF", "GNF", "KMF", "MGA", "PYG", "RWF", "UGX", "VND", "VUV"];
 
 export function formatPrice(amount: number, currency = CURRENCY) {

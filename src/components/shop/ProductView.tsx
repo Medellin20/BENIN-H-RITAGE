@@ -5,12 +5,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Minus, Plus, Rotate3d, Ruler, ShieldCheck, Truck } from "lucide-react";
 import type { Product } from "@/lib/types";
-import { SIZES } from "@/lib/brand";
-import { useCart } from "@/lib/store";
+import { BRAND, inkFor, SIZES } from "@/lib/brand";
+import { availableStock, useCart } from "@/lib/store";
 import { TShirtArt } from "../TShirtArt";
 import { FavoriteButton } from "../FavoriteButton";
 import { Price } from "../Price";
 import { uniqueColors } from "../ProductCard";
+import { motifs, findMotif, printedName } from "@/lib/motifs";
 import { DESIGNS, type DesignKey } from "@/lib/designs";
 import clsx from "clsx";
 
@@ -79,6 +80,11 @@ type View = "3d" | "front" | "back" | "detail" | `img-${number}`;
 export function ProductView({ product }: { product: Product }) {
   const colors = uniqueColors(product);
   const [color, setColor] = useState(colors[0]);
+  const [motifId, setMotifId] = useState("");
+  const motif = findMotif(motifId);
+  const design = motif?.id ?? product.design;
+  const strip = useRef<HTMLDivElement>(null);
+  const lines = useCart(s => s.lines);
   const [size, setSize] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [view, setView] = useState<View>("3d");
@@ -88,19 +94,19 @@ export function ProductView({ product }: { product: Product }) {
 
   const variantsForColor = useMemo(() => product.variants.filter((v) => v.color_name === color.name), [product, color]);
   const variant = variantsForColor.find((v) => v.size === size);
-  const stock = variant?.stock ?? 0;
+  const stock = variant ? availableStock(lines, { variantId: variant.id, maxStock: variant.stock }) : 0;
 
   function onAdd() {
     if (!size || !variant) return setError("Choisissez une taille.");
-    if (stock <= 0) return setError("Cette taille est épuisée.");
+    if (qty > stock) return setError(`Stock disponible hors panier : ${stock}.`);
     setError(null);
     add(
       {
         variantId: variant.id,
         productId: product.id,
         slug: product.slug,
-        name: product.name,
-        design: product.design,
+        name: printedName(product.name, motifId),
+        design,
         colorName: color.name,
         colorHex: color.hex,
         size: variant.size,
@@ -109,6 +115,7 @@ export function ProductView({ product }: { product: Product }) {
       },
       qty,
     );
+    setQty(1);
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   }
@@ -124,8 +131,8 @@ export function ProductView({ product }: { product: Product }) {
   return (
     <div className="mx-auto grid max-w-[1600px] gap-10 px-5 md:grid-cols-12 md:px-10">
       {/* Galerie */}
-      <div className="md:col-span-7">
-        <div className="relative aspect-square overflow-hidden bg-ink-2 md:aspect-[5/5.2]">
+      <div className="min-w-0 md:col-span-7">
+        <div className="relative aspect-square overflow-hidden bg-[radial-gradient(ellipse_at_center,#59544d,#292724)] md:aspect-[5/5.2]">
           <div className="dot-grid absolute inset-0 text-ivoire/[0.05]" />
           <AnimatePresence mode="wait">
             <motion.div
@@ -137,12 +144,12 @@ export function ProductView({ product }: { product: Product }) {
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
               {view === "3d" ? (
-                <ProductScene key={product.id} product={product} color={color.hex} />
+                <ProductScene key={product.id} product={motif ? { ...product, design, model_url: null } : product} color={color.hex} />
               ) : view.startsWith("img-") ? (
                 <Image src={product.images[Number(view.slice(4))]} alt={product.name} fill className="object-cover" sizes="60vw" priority />
               ) : (
                 <div className="absolute inset-[8%]">
-                  <TShirtArt color={color.hex} design={product.design} view={view as "front" | "back" | "detail"} id="pdp" className="drop-shadow-[0_40px_60px_rgba(0,0,0,.55)]" />
+                  <TShirtArt color={color.hex} design={design} view={view as "front" | "back" | "detail"} id="pdp" className="drop-shadow-[0_40px_60px_rgba(0,0,0,.55)]" />
                 </div>
               )}
             </motion.div>
@@ -154,10 +161,44 @@ export function ProductView({ product }: { product: Product }) {
           )}
           <FavoriteButton productId={product.id} className="absolute right-4 top-4 h-11 w-11 bg-noir/50 backdrop-blur" />
         </div>
+        <section aria-label="Personnalisation" className="mt-4 border-y border-line py-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="eyebrow text-ocre">Choisir un motif</h2>
+              <p aria-live="polite" className="mt-1 text-sm">{motif?.label ?? "Original"}</p>
+            </div>
+            <div className="flex">
+              {[-1, 1].map(direction => (
+                <button key={direction} type="button" aria-label={direction < 0 ? "Défiler à gauche" : "Défiler à droite"}
+                  className="h-11 w-11 border border-line hover:text-ocre"
+                  onClick={() => strip.current?.scrollBy({ left: direction * strip.current.clientWidth * 0.8 })}>
+                  {direction < 0 ? "←" : "→"}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div ref={strip} className="mt-3 flex snap-x gap-2 overflow-x-auto pb-2">
+            {[{ id: "", label: "Original" }, ...motifs].map(m => (
+              <button key={m.id} type="button" aria-label={m.label} title={m.label} aria-pressed={motifId === m.id}
+                className={clsx("relative h-24 w-20 shrink-0 snap-start border-2 p-1", motifId === m.id ? "border-ocre" : "border-transparent hover:border-ivoire/60")}
+                style={{ backgroundColor: m.id.endsWith("-noir") ? "#eee8da" : "#302d29" }}
+                onClick={() => {
+                  setMotifId(m.id);
+                  setView("front");
+                  setAdded(false);
+                  setError(null);
+                }}>
+                {m.id ? <Image src={`/motifs/${m.id}-mini.webp`} alt="" loading="eager" unoptimized fill className="object-contain p-1" />
+                  : <TShirtArt color={color.hex} design={product.design} id="original" />}
+                {motifId === m.id && <Check size={18} className="absolute right-0 top-0 bg-ocre text-noir" />}
+              </button>
+            ))}
+          </div>
+        </section>
         <div className="mt-3 flex gap-2 overflow-x-auto">
           {thumbs.map((t) => (
             <button
-              key={t.key}
+              title={t.label} key={t.key}
               onClick={() => setView(t.key)}
               className={clsx("relative h-20 w-20 shrink-0 overflow-hidden border bg-ink-2 transition-colors", view === t.key ? "border-ivoire" : "border-transparent hover:border-ivoire/40")}
             >
@@ -167,7 +208,7 @@ export function ProductView({ product }: { product: Product }) {
                 <Image src={product.images[Number(t.key.slice(4))]} alt="" fill className="object-cover" sizes="80px" />
               ) : (
                 <div className="absolute inset-1.5">
-                  <TShirtArt color={color.hex} design={product.design} view={t.key as "front"} id={`th-${t.key}`} />
+                  <TShirtArt color={color.hex} design={design} view={t.key as "front"} id={`th-${t.key}`} />
                 </div>
               )}
               <span className="sr-only">{t.label}</span>
@@ -242,7 +283,11 @@ export function ProductView({ product }: { product: Product }) {
             </p>
           </div>
 
-          <div className="mt-6 flex gap-3">
+          {motif && <p className="mt-4 text-sm">Motif choisi · {motif.label}</p>}
+          {motif?.id.endsWith(inkFor(color.hex) === BRAND.noir ? "-blanc" : "-noir") && (
+            <p className="mt-2 text-sm text-ocre">Pour plus de contraste, essayez l’autre version du motif.</p>
+          )}
+          <div className="mt-6 flex flex-wrap gap-3">
             <div className="flex items-center border border-ivoire/20">
               <button className="px-3 py-4" aria-label="Diminuer" onClick={() => setQty((q) => Math.max(1, q - 1))}>
                 <Minus size={14} />
@@ -263,7 +308,7 @@ export function ProductView({ product }: { product: Product }) {
 
           <ul className="mt-8 grid grid-cols-3 gap-3 text-[0.7rem] text-ivoire/60">
             <li className="flex flex-col items-start gap-2 border border-line p-3"><Truck size={16} /> Livraison offerte dès 50 000 FCFA</li>
-            <li className="flex flex-col items-start gap-2 border border-line p-3"><ShieldCheck size={16} /> Paiement 100 % sécurisé</li>
+            <li className="flex flex-col items-start gap-2 border border-line p-3"><ShieldCheck size={16} /> Dépôt MoMo</li>
             <li className="flex flex-col items-start gap-2 border border-line p-3"><Rotate3d size={16} /> Retours sous 14 jours</li>
           </ul>
 
@@ -273,7 +318,7 @@ export function ProductView({ product }: { product: Product }) {
             </Accordion>
             {product.story && <Accordion title="L'histoire derrière la pièce">{product.story}</Accordion>}
             <Accordion title="Matière & entretien">
-              100 % coton biologique peigné, grammage lourd. Impression : {DESIGNS[product.design as DesignKey] ?? product.design}, sérigraphie à l&apos;eau. Lavage à 30 °C sur l&apos;envers, ne pas repasser l&apos;impression.
+              100 % coton biologique peigné, grammage lourd. Impression : {motif?.label ?? DESIGNS[product.design as DesignKey] ?? product.design}, sérigraphie à l&apos;eau. Lavage à 30 °C sur l&apos;envers, ne pas repasser l&apos;impression.
             </Accordion>
           </div>
         </div>

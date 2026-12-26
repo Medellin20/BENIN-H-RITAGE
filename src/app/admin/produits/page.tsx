@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, TSHIRT_PRICE } from "@/lib/format";
 import { TShirtArt } from "@/components/TShirtArt";
 import { ActiveToggle } from "@/components/admin/ActiveToggle";
 
@@ -30,7 +30,7 @@ export default async function AdminProduits() {
                   <td className="w-16"><div className="h-12 w-12 bg-ink-2 p-0.5"><TShirtArt color={p.variants[0]?.color_hex ?? "#0A0A0A"} design={p.design} id={`adm-${p.id}`} /></div></td>
                   <td><p className="font-medium">{p.name}</p><p className="font-mono text-xs text-ivoire/40">{p.slug}{p.featured && " · ★ mis en avant"}</p></td>
                   <td className="text-ivoire/60">{p.collection?.name ?? "—"}</td>
-                  <td>{formatPrice(p.price)}</td>
+                  <td>{formatPrice(TSHIRT_PRICE)}</td>
                   <td className={stock === 0 ? "text-[#e0566f]" : stock < 15 ? "text-ocre" : ""}>{stock}</td>
                   <td><ActiveToggle id={p.id} active={p.is_active} /></td>
                   <td className="text-right"><Link href={`/admin/produits/${p.id}`} className="text-ocre hover:underline">Modifier</Link></td>

@@ -15,7 +15,6 @@ export default async function Boutique({ searchParams }: { searchParams: SP }) {
     collection: str("collection"),
     color: str("color"),
     size: str("size"),
-    max: str("max") ? Number(str("max")) : undefined,
     sort: (str("sort") as CatalogFilters["sort"]) ?? "new",
     inStock: str("stock") === "1",
   };

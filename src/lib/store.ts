@@ -1,9 +1,11 @@
 "use client";
+import { findMotif } from "./motifs";
+import { TSHIRT_PRICE } from "./format";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 export type CartLine = {
-  key: string; // variantId
+  key: string; // Variante et motif
   variantId: string;
   productId: string;
   slug: string;
@@ -16,6 +18,10 @@ export type CartLine = {
   quantity: number;
   maxStock: number;
 };
+
+export function availableStock(lines: CartLine[], line: Pick<CartLine, "maxStock" | "variantId">) {
+  return Math.max(0, line.maxStock - lines.reduce((n, l) => l.variantId === line.variantId ? n + l.quantity : n, 0));
+}
 
 type CartState = {
   lines: CartLine[];
@@ -34,26 +40,32 @@ export const useCart = create<CartState>()(
       open: false,
       add: (line, qty = 1) =>
         set((s) => {
-          const existing = s.lines.find((l) => l.key === line.variantId);
+          const key = findMotif(line.design) ? `${line.variantId}-${line.design}` : line.variantId;
+          const remaining = availableStock(s.lines, line);
+          if (remaining <= 0) return { open: true };
+          qty = Math.min(qty, remaining);
+          const existing = s.lines.find((l) => l.key === key);
           if (existing) {
             return {
               open: true,
-              lines: s.lines.map((l) => (l.key === line.variantId ? { ...l, quantity: Math.min(l.quantity + qty, l.maxStock) } : l)),
+              lines: s.lines.map((l) => (l.key === key ? { ...l, quantity: Math.min(l.quantity + qty, l.maxStock) } : l)),
             };
           }
-          return { open: true, lines: [...s.lines, { ...line, key: line.variantId, quantity: Math.min(qty, line.maxStock) }] };
+          return { open: true, lines: [...s.lines, { ...line, key, quantity: Math.min(qty, line.maxStock) }] };
         }),
       setQty: (key, qty) =>
         set((s) => ({
           lines: s.lines
-            .map((l) => (l.key === key ? { ...l, quantity: Math.max(0, Math.min(qty, l.maxStock)) } : l))
+            .map((l) => (l.key === key ? { ...l, quantity: Math.max(0, Math.min(qty, l.quantity + availableStock(s.lines, l))) } : l))
             .filter((l) => l.quantity > 0),
         })),
       remove: (key) => set((s) => ({ lines: s.lines.filter((l) => l.key !== key) })),
       clear: () => set({ lines: [] }),
       setOpen: (open) => set({ open }),
     }),
-    { name: "bh-cart", partialize: (s) => ({ lines: s.lines }) },
+    { name: "bh-cart", partialize: (s) => ({ lines: s.lines }), version: 1,
+      migrate: (saved) => ({ lines: (saved as Pick<CartState, "lines">).lines.map(line => ({ ...line, price: TSHIRT_PRICE })) }),
+    },
   ),
 );
 

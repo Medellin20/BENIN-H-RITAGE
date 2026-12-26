@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Lock } from "lucide-react";
+import { findMotif } from "@/lib/motifs";
 import { cartSubtotal, useCart } from "@/lib/store";
 import { formatPrice, shippingFor } from "@/lib/format";
 import { useHydrated } from "../useHydrated";
@@ -35,11 +36,12 @@ export function CheckoutForm({ defaults, demo }: { defaults: { email: string; fu
     const res = await fetch("/api/checkout", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ items: lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })), customer: f }),
+      body: JSON.stringify({ items: lines.map((l) => ({ variantId: l.variantId, motif: findMotif(l.design)?.id, quantity: l.quantity })), customer: f }),
     });
     const data = await res.json();
     if (data.url) {
-      window.location.href = data.url; // Stripe Checkout (hébergé, PCI-DSS)
+      clear();
+      router.replace(data.url);
       return;
     }
     if (data.demo) {
@@ -56,7 +58,7 @@ export function CheckoutForm({ defaults, demo }: { defaults: { email: string; fu
       <div className="space-y-8 md:col-span-7">
         {demo && (
           <p className="border border-ocre/40 bg-ocre/10 px-4 py-3 text-sm">
-            Mode démo : Supabase et Stripe ne sont pas encore configurés. La commande sera simulée, aucun paiement ne sera prélevé.
+            Mode démo — commande simulée. Ne faites aucun dépôt.
           </p>
         )}
         <fieldset className="space-y-4">
@@ -79,9 +81,9 @@ export function CheckoutForm({ defaults, demo }: { defaults: { email: string; fu
         </fieldset>
         {error && <p className="text-sm text-[#e0566f]">{error}</p>}
         <button disabled={loading} className="btn btn-light w-full py-5">
-          <Lock size={16} /> {loading ? "Redirection…" : `Payer ${formatPrice(subtotal + shipping)}`}
+          <Lock size={16} /> {loading ? "Enregistrement…" : `Commander · ${formatPrice(subtotal + shipping)}`}
         </button>
-        <p className="text-center text-xs text-ivoire/50">Paiement chiffré via Stripe Checkout. Vos données bancaires ne transitent jamais par nos serveurs.</p>
+        <p className="text-center text-xs text-ivoire/50">Dépôt MoMo uniquement. Le numéro à copier s’affichera après la commande.</p>
       </div>
 
       <aside className="md:col-span-5">

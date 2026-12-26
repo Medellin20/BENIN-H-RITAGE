@@ -1,3 +1,4 @@
+import { TSHIRT_PRICE } from "./format";
 import "server-only";
 import { SEED_COLLECTIONS, SEED_PRODUCTS } from "./seed";
 import { getServerSupabase } from "./supabase/server";
@@ -24,7 +25,7 @@ async function loadAll(): Promise<Product[]> {
     console.error("[catalog]", error.message);
     return [];
   }
-  return (data ?? []) as unknown as Product[];
+  return ((data ?? []) as unknown as Product[]).map(p => ({ ...p, price: TSHIRT_PRICE, compare_at_price: null }));
 }
 
 export async function getCollections(): Promise<Collection[]> {
@@ -65,7 +66,7 @@ export async function getProduct(slug: string): Promise<Product | null> {
   const supabase = await getServerSupabase();
   if (!supabase) return SEED_PRODUCTS.find((p) => p.slug === slug) ?? null;
   const { data } = await supabase.from("products").select(PRODUCT_SELECT).eq("slug", slug).maybeSingle();
-  return (data as unknown as Product) ?? null;
+  return data ? { ...(data as unknown as Product), price: TSHIRT_PRICE, compare_at_price: null } : null;
 }
 
 export async function getRelated(product: Product, n = 4): Promise<Product[]> {
