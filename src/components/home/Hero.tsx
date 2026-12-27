@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -19,32 +20,25 @@ export function Hero() {
   const [sw, setSw] = useState(SWATCHES[1]);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const yBig = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-  const yBig2 = useTransform(scrollYProgress, [0, 1], ["0%", "-25%"]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
     <section ref={ref} className="grain relative h-svh min-h-[720px] overflow-hidden" style={{ background: `radial-gradient(ellipse at 50% 55%, ${sw.bg} 0%, #0A0A0A 70%)`, transition: "background 1s" }}>
-      {/* Typographie monumentale en parallax */}
-      <motion.div style={{ y: yBig }} className="pointer-events-none absolute inset-x-0 top-[16%] select-none max-md:top-[14%] text-center">
+      <motion.div style={{ y: yBig }} className="pointer-events-none absolute inset-x-0 top-[14%] bottom-[58%] select-none md:top-[16%] md:bottom-[24%]">
         <motion.h1
-          initial={{ y: "110%" }}
-          animate={{ y: 0 }}
+          initial={{ opacity: 0, y: "15%" }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.3, ease, delay: 0.2 }}
-          className="display text-[14.5vw] leading-[0.8] text-ivoire/[0.92]"
+          className="relative mx-auto h-full w-[90%]"
         >
-          Patrimoine
+          <Image
+            src="/brand/logo-benin.svg"
+            alt="Bénin"
+            fill
+            preload
+            className="object-contain opacity-95 invert"
+          />
         </motion.h1>
-      </motion.div>
-      <motion.div style={{ y: yBig2 }} className="pointer-events-none absolute inset-x-0 bottom-[24%] select-none text-center max-md:bottom-[58%]">
-        <motion.p
-          initial={{ opacity: 0, letterSpacing: "0.6em" }}
-          animate={{ opacity: 1, letterSpacing: "0.32em" }}
-          transition={{ duration: 1.6, ease, delay: 0.6 }}
-          className="display text-[7vw] text-transparent md:text-[5.5vw]"
-          style={{ WebkitTextStroke: "1px rgba(244,240,232,.55)" }}
-        >
-          à porter
-        </motion.p>
       </motion.div>
 
       {/* Bas de hero */}
