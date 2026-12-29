@@ -1,3 +1,4 @@
+import { motifs, shirtMotif, printedName } from "./motifs";
 import type { Size } from "./brand";
 
 export const DESIGN_PRICE = 80000;
@@ -8,5 +9,12 @@ export const palette = [
   ["Lilas", "#b79bdf"], ["Rose", "#f3afbf"],
 ] as const;
 
-export type Artwork = { image: string; width: number; top: number };
-export type Custom = Artwork & { color: string; size: Size };
+export type Custom = { color: string; size: Size };
+
+export function backMotifs(hex: string) {
+  return motifs.filter(m => shirtMotif(m.id, hex).id === m.id);
+}
+
+export function customName(motif: string) {
+  return printedName(DESIGN_NAME + " · Dos", motif);
+}

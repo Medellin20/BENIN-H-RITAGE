@@ -1,6 +1,5 @@
-import sharp from "sharp";
 import { SIZES, standardColor } from "@/lib/brand";
-import { DESIGN_NAME, DESIGN_PRICE, palette, type Custom } from "@/lib/custom";
+import { backMotifs, customName, DESIGN_PRICE, palette, type Custom } from "@/lib/custom";
 import { NextResponse } from "next/server";
 import { getAdminSupabase } from "@/lib/supabase/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -37,9 +36,7 @@ export async function POST(req: Request) {
 
   const invalid = () => NextResponse.json({ error: "Personnalisation invalide." }, { status: 400 });
   const quantities = new Map<string, number>();
-  const files = new Map<string, Buffer>();
   const lines = [];
-  let bytes = 0;
   for (const item of items) {
     if (!item.variantId.startsWith("design-")) {
       if (item.custom !== undefined) return invalid();
@@ -47,22 +44,11 @@ export async function POST(req: Request) {
       continue;
     }
     const d = item.custom;
-    if (!d || item.motif || !SIZES.includes(d.size) || !palette.some(([name]) => name === d.color)
-      || !Number.isInteger(d.width) || d.width < 60 || d.width > 190
-      || !Number.isInteger(d.top) || d.top < 70 || d.top > 200
-      || typeof d.image !== "string" || !d.image.startsWith("data:image/webp;base64,")
-      || d.image.length > 1900000 || (bytes += d.image.length) > 2200000) return invalid();
-    const id = crypto.randomUUID();
-    try {
-      const source = sharp(Buffer.from(d.image.slice(23), "base64"), { limitInputPixels: 1800 ** 2 });
-      if ((await source.metadata()).format !== "webp") return invalid();
-      const file = await source.webp({ lossless: true }).toBuffer();
-      if (file.length > 2000000) {
-        files.set(id, await source.webp({ quality: 93 }).toBuffer());
-      } else files.set(id, file);
-    } catch { return invalid(); }
-    lines.push({ id, product_id: null, variant_id: null,
-      name: DESIGN_NAME + " · Face · " + d.width + " × " + d.width + " à y=" + d.top + " (gabarit 420 × 440)",
+    const color = palette.find(([name]) => name === d?.color);
+    if (!d || !color || !SIZES.includes(d.size) || Object.keys(d).some(k => k !== "color" && k !== "size")
+      || !item.motif || !backMotifs(color[1]).some(m => m.id === item.motif)) return invalid();
+    lines.push({ id: crypto.randomUUID(), product_id: null, variant_id: null,
+      name: customName(item.motif),
       size: d.size, color: d.color, quantity: item.quantity, unit_price: DESIGN_PRICE });
   }
 
@@ -115,24 +101,11 @@ export async function POST(req: Request) {
     .single();
   if (oErr || !order) return checkoutError("commande", oErr);
 
-  const bucket = admin.storage.from("designs");
-  const uploaded: string[] = [];
-  for (const [id, file] of files) {
-    const path = order.id + "/" + id + ".webp";
-    const { error } = await bucket.upload(path, file, { contentType: "image/webp" });
-    if (error) {
-      if (uploaded.length) await bucket.remove(uploaded);
-      await admin.from("orders").delete().eq("id", order.id);
-      return checkoutError("visuel");
-    }
-    uploaded.push(path);
-  }
   const { error: lineError } = await admin.from("order_items").insert(
     lines.map(line => ({ ...line, order_id: order.id })),
   );
 
   if (lineError) {
-    if (uploaded.length) await bucket.remove(uploaded);
     await admin.from("orders").delete().eq("id", order.id);
     return checkoutError("articles", lineError);
   }

@@ -1,13 +1,15 @@
 import { findMotif, printArea } from "@/lib/motifs";
 import { inkFor } from "@/lib/brand";
-import { backDesignSvg, designSvg } from "@/lib/designs";
+import { backDesignSvg, designSvg, logoBenin } from "@/lib/designs";
 import clsx from "clsx";
 
 export const TEE_PATH =
   "M140 28C158 48 242 48 260 28L338 56C356 63 370 74 380 90L404 150C407 158 403 166 396 169L346 188C339 191 331 187 328 180L318 156V418C318 426 312 432 304 432H96C88 432 82 426 82 418V156L72 180C69 187 61 191 54 188L4 169C-3 166 -7 158 -4 150L20 90C30 74 44 63 62 56Z";
 
 type Props = {
-  artwork?: import("@/lib/custom").Artwork;
+  personalized?: boolean;
+  // Anciennes commandes avec visuel importé.
+  artwork?: { image: string; width: number; top: number };
   color: string;
   design: string;
   view?: "front" | "back" | "detail";
@@ -16,11 +18,11 @@ type Props = {
 };
 
 /** Rendu vectoriel procédural d'un T-shirt — sert de visuel quand aucune photo n'est fournie. */
-export function TShirtArt({ artwork, color, design, view = "front", className, id = "t" }: Props) {
+export function TShirtArt({ personalized, artwork, color, design, view = "front", className, id = "t" }: Props) {
   const ink = inkFor(color);
   const uid = `${id}-${design}-${color.replace("#", "")}-${view}`;
-  const motif = view !== "back" && findMotif(design);
-  const print = view === "back" ? backDesignSvg(ink) : designSvg(design, ink, color);
+  const motif = (personalized ? view === "back" : view !== "back") && findMotif(design);
+  const print = personalized ? logoBenin(ink, 142, 98, 116) : view === "back" ? backDesignSvg(ink) : designSvg(design, ink, color);
   const detail = motif
     ? `${printArea.x - 8} ${printArea.y - 8} ${printArea.width + 16} ${printArea.height + 16}`
     : "120 102 160 160";
@@ -43,7 +45,7 @@ export function TShirtArt({ artwork, color, design, view = "front", className, i
       <g clipPath={`url(#cl-${uid})`}>
         {artwork ? (artwork.image && <image href={artwork.image} x={200-artwork.width/2} y={artwork.top}
           width={artwork.width} height={artwork.width} preserveAspectRatio="xMidYMid meet" />) : motif ? <image href={`/motifs/${motif.id}.webp`} {...printArea} /> : <g
-          transform={view === "back" ? "translate(100 60)" : "translate(130 112) scale(.7)"}
+          transform={personalized ? undefined : view === "back" ? "translate(100 60)" : "translate(130 112) scale(.7)"}
           dangerouslySetInnerHTML={{ __html: print }}
         />}
         <rect x="-10" y="0" width="420" height="440" fill={`url(#sh-${uid})`} />

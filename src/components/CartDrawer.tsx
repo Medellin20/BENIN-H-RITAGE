@@ -68,7 +68,7 @@ export function CartDrawer() {
                   {lines.map((l) => (
                     <li key={l.key} className="flex gap-4 py-4">
                       <Link href={l.custom ? "/design" : `/produit/${l.slug}`} onClick={() => setOpen(false)} className="h-24 w-20 shrink-0 bg-[#e9e3d7] p-1">
-                        <TShirtArt artwork={l.custom} color={l.colorHex} design={l.design} id={`cart-${l.key}`} />
+                        <TShirtArt personalized={!!l.custom} view={l.custom ? "back" : "front"} color={l.colorHex} design={l.design} id={`cart-${l.key}`} />
                       </Link>
                       <div className="flex flex-1 flex-col">
                         <div className="flex justify-between gap-2">

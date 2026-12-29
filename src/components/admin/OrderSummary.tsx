@@ -9,7 +9,7 @@ import { STATUS_LABEL, type Order } from "@/lib/types";
 export async function OrderSummary({ order }: { order: Order }) {
   const bucket = getAdminSupabase()?.storage.from("designs");
   const links = new Map<string, string>();
-  await Promise.all((order.order_items ?? []).filter(it => !it.variant_id && it.name.startsWith(DESIGN_NAME)).map(async it => {
+  await Promise.all((order.order_items ?? []).filter(it => !it.variant_id && it.name.startsWith(DESIGN_NAME + " · Face · ")).map(async it => {
     const result = await bucket?.createSignedUrl(order.id + "/" + it.id + ".webp", 3600);
     links.set(it.id, result?.data?.signedUrl ?? "");
   }));
@@ -38,7 +38,13 @@ export async function OrderSummary({ order }: { order: Order }) {
                 {motif && (
                   <a href={`/motifs/${motif.id}.webp`} target="_blank" rel="noopener noreferrer"
                     className={motif.id.endsWith("-noir") ? "bg-ivoire" : "bg-[#303030]"}>
-                    <Image src={`/motifs/${motif.id}-mini.webp`} width={64} height={84} alt={`Agrandir le motif ${motif.label}`} unoptimized className="h-20 w-16 object-contain p-1" />
+                    {color && item.name.startsWith(DESIGN_NAME + " · Dos") ?
+                      <div className="flex bg-ink-2 p-1">
+                        {(["front", "back"] as const).map(view => <div key={view} className="h-24 w-20">
+                          <TShirtArt personalized id={item.id} color={color} design={motif.id} view={view} />
+                        </div>)}
+                      </div> :
+                    <Image src={`/motifs/${motif.id}-mini.webp`} width={64} height={84} alt={`Agrandir le motif ${motif.label}`} unoptimized className="h-20 w-16 object-contain p-1" />}
                   </a>
                 )}
                 <div className="min-w-0 flex-[1_1_150px]">

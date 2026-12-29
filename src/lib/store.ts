@@ -1,5 +1,4 @@
 "use client";
-import { DESIGN_PRICE } from "./custom";
 import { standardColor } from "./brand";
 import { findMotif } from "./motifs";
 import { TSHIRT_PRICE } from "./format";
@@ -66,9 +65,10 @@ export const useCart = create<CartState>()(
       clear: () => set({ lines: [] }),
       setOpen: (open) => set({ open }),
     }),
-    { name: "bh-cart", partialize: (s) => ({ lines: s.lines }), version: 3,
+    { name: "bh-cart", partialize: (s) => ({ lines: s.lines }), version: 4,
       migrate: (saved) => ({ lines: (saved as Pick<CartState, "lines">).lines.flatMap(line => {
-        if (line.custom) return [{ ...line, price: DESIGN_PRICE }];
+        // Les anciens visuels libres ne correspondent à aucun motif du catalogue.
+        if (line.custom) return [];
         const c = standardColor(line.colorName);
         return c ? [{ ...line, colorName: c.name, colorHex: c.hex, price: TSHIRT_PRICE }] : [];
       }) }),

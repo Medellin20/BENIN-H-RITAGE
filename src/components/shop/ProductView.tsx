@@ -273,7 +273,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
           </div>
 
           <Link href="/design" className="mt-5 block text-sm font-medium text-bordeaux underline underline-offset-4">
-            Autre couleur ou logo personnel ? Créer mon design →
+            Choisir une autre couleur et un motif au dos →
           </Link>
 
           <div className="mt-8">

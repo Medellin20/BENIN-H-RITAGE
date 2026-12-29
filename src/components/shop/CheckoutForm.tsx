@@ -97,7 +97,7 @@ export function CheckoutForm({ defaults, demo }: { defaults: { email: string; fu
             {lines.map((l) => (
               <li key={l.key} className="flex gap-4 py-4">
                 <div className="h-20 w-16 shrink-0 bg-ink-2 p-1">
-                  <TShirtArt artwork={l.custom} color={l.colorHex} design={l.design} id={`co-${l.key}`} />
+                  <TShirtArt personalized={!!l.custom} view={l.custom ? "back" : "front"} color={l.colorHex} design={l.design} id={`co-${l.key}`} />
                 </div>
                 <div className="flex-1 text-sm">
                   <p className="font-medium">{l.name}</p>
