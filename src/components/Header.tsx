@@ -3,14 +3,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { DesignInvite } from "./DesignInvite";
+import { Sparkles, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { cartCount, useCart, useFavorites } from "@/lib/store";
 import { useHydrated } from "./useHydrated";
 import clsx from "clsx";
 
 const NAV = [
-  { href: "/design", label: "Design" },
+  { href: "/design", label: "Personnaliser" },
   { href: "/boutique", label: "Boutique" },
   { href: "/boutique?collection=architecture", label: "Architecture" },
   { href: "/boutique?collection=royaumes", label: "Royaumes" },
@@ -23,6 +24,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const hydrated = useHydrated();
+  const cartOpen = useCart(s => s.open);
+  const discoveryPage = ["/", "/boutique", "/histoire"].includes(pathname) || pathname.startsWith("/produit/");
   const count = useCart((s) => cartCount(s.lines));
   const setOpen = useCart((s) => s.setOpen);
   const favs = useFavorites((s) => s.ids.length);
@@ -55,6 +58,7 @@ export function Header() {
 
   return (
     <>
+      {discoveryPage && !menu && !cartOpen && <DesignInvite />}
       <header
         className={clsx(
           "fixed inset-x-0 top-0 z-50 transition-all duration-500",
@@ -62,9 +66,11 @@ export function Header() {
         )}
       >
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 md:px-10">
-          <nav className="hidden items-center gap-4 lg:flex xl:gap-7">
+          <nav className="hidden items-center gap-3 lg:flex xl:gap-7">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="group relative text-[0.78rem] uppercase tracking-[0.14em] text-noir/80 hover:text-noir">
+              <Link key={n.href} href={n.href} className={clsx("group relative flex items-center gap-1.5 text-[0.72rem] uppercase tracking-[0.1em] xl:text-[0.78rem] xl:tracking-[0.14em]",
+                n.href === "/design" ? "font-semibold text-bordeaux" : "text-noir/80 hover:text-noir")}>
+                {n.href === "/design" && <Sparkles size={16} aria-hidden />}
                 {n.label}
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-ocre transition-all duration-500 group-hover:w-full" />
               </Link>
@@ -114,7 +120,9 @@ export function Header() {
             <nav className="mt-8 flex flex-col gap-4 sm:mt-16 sm:gap-5">
               {[...NAV, { href: "/boutique?focus=search", label: "Rechercher" }, { href: "/favoris", label: "Favoris" }].map((n, i) => (
                 <motion.div key={n.href} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05 }}>
-                  <Link href={n.href} onNavigate={() => setMenu(false)} className="display block text-3xl sm:text-4xl">
+                  <Link href={n.href} onNavigate={() => setMenu(false)} className={clsx("display flex items-center gap-2 text-3xl sm:text-4xl",
+                    n.href === "/design" && "text-bordeaux max-[390px]:text-2xl")}>
+                    {n.href === "/design" && <Sparkles size={20} aria-hidden />}
                     {n.label}
                   </Link>
                 </motion.div>

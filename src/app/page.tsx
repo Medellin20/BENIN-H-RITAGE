@@ -32,7 +32,7 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-[1600px] px-5 pb-28 md:px-10">
-        <div className="mb-12 flex items-end justify-between gap-6">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <FadeUp>
             <p className="eyebrow text-ocre">Sélection</p>
             <h2 className="display mt-3 text-4xl md:text-6xl">Pièces signatures</h2>

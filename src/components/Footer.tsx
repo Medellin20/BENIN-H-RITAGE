@@ -34,6 +34,7 @@ export function Footer() {
           <nav aria-label="Pied de page" className="grid grid-cols-2 gap-x-4 gap-y-8 text-sm sm:grid-cols-3 lg:col-span-3">
             <FooterCol title="Boutique" links={[
               ["Tout voir", "/boutique"],
+              ["Personnaliser mon t-shirt", "/design"],
               ["Essentiels", "/boutique?collection=essentiels"],
               ["Architecture", "/boutique?collection=architecture"],
               ["Royaumes", "/boutique?collection=royaumes"],

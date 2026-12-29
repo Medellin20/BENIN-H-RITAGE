@@ -1,4 +1,5 @@
 "use client";
+import { Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -16,7 +17,7 @@ export function Hero() {
 
   return (
     <section ref={ref} className="grain relative h-svh min-h-[720px] overflow-hidden">
-      <motion.div style={{ y: yBig }} className="pointer-events-none absolute inset-x-0 top-[14%] bottom-[58%] select-none md:top-[16%] md:bottom-[24%]">
+      <motion.div style={{ y: yBig }} className="pointer-events-none absolute inset-x-0 top-[13%] bottom-[68%] select-none lg:top-[16%] lg:bottom-[24%]">
         <motion.h1
           initial={{ opacity: 0, y: "15%" }}
           animate={{ opacity: 1, y: 0 }}
@@ -34,15 +35,15 @@ export function Hero() {
       </motion.div>
 
       {/* Bas de hero */}
-      <motion.div style={{ opacity: fade }} className="absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-[1600px] flex-col gap-6 px-5 pb-10 md:flex-row md:items-end md:justify-between md:px-10">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 1, ease }} className="max-w-sm">
+      <motion.div style={{ opacity: fade }} className="absolute inset-x-0 top-[34%] bottom-0 z-10 justify-between lg:top-auto mx-auto flex max-w-[1600px] flex-col gap-6 px-5 pb-10 lg:flex-row lg:items-end lg:justify-between md:px-10">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 1, ease }} className="w-full max-w-[540px]">
           <p className="eyebrow text-ocre">Édition 2026 · Collection 01</p>
-          <p className="mt-3 text-sm leading-relaxed text-noir/70">
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-noir/70">
             Streetwear culturel premium. L&apos;histoire, l&apos;art et l&apos;identité du Bénin, portés avec fierté.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/boutique" className="btn btn-light">Explorer la boutique</Link>
-            <Link href="/design" className="btn btn-outline">Créer mon design</Link>
+          <div className="mt-4 grid gap-2 sm:mt-6 sm:gap-3 sm:flex sm:flex-wrap">
+            <Link href="/boutique" className="btn btn-light max-sm:py-3">Explorer la boutique</Link>
+            <Link href="/design" className="btn max-sm:py-3 bg-bordeaux text-white hover:bg-noir"><Sparkles size={17} aria-hidden />Créer mon t-shirt</Link>
           </div>
         </motion.div>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }} className="flex items-center gap-4">
@@ -61,7 +62,7 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      <motion.div style={{ opacity: fade }} className="absolute left-1/2 top-[calc(100svh-2.5rem)] z-10 hidden -translate-x-1/2 md:block">
+      <motion.div style={{ opacity: fade }} className="absolute left-1/2 top-[calc(100svh-2.5rem)] z-10 hidden -translate-x-1/2 lg:block">
         <span className="block h-10 w-px animate-pulse bg-noir/40" />
       </motion.div>
     </section>
