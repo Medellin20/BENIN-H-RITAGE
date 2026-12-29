@@ -99,8 +99,8 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
   return (
     <form onSubmit={onSubmit} className="max-w-6xl">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="display text-4xl">{product ? product.name : "Nouveau produit"}</h1>
-        <div className="flex gap-3">
+        <h1 className="display text-3xl [overflow-wrap:anywhere] sm:text-4xl">{product ? product.name : "Nouveau produit"}</h1>
+        <div className="flex flex-wrap gap-3">
           {product && (
             <button type="button" onClick={() => confirmDelete(product.id)} className="btn btn-outline text-[#e0566f]">
               <Trash2 size={14} /> Supprimer
@@ -114,7 +114,7 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Field label="Nom"><input name="name" required defaultValue={product?.name} className="input" /></Field>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Slug (URL)"><input name="slug" defaultValue={product?.slug} placeholder="auto" className="input font-mono" /></Field>
             <Field label="Collection">
               <select name="collection_id" defaultValue={product?.collection_id ?? ""} className="input bg-white">
@@ -126,7 +126,7 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
           <Field label="Sous-titre"><input name="subtitle" defaultValue={product?.subtitle ?? ""} className="input" /></Field>
           <Field label="Description"><textarea name="description" rows={4} defaultValue={product?.description ?? ""} className="input" /></Field>
           <Field label="Histoire (storytelling)"><textarea name="story" rows={3} defaultValue={product?.story ?? ""} className="input" /></Field>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Prix"><input name="price" type="number" min={0} readOnly value={TSHIRT_PRICE} className="input" /></Field>
             <Field label="Tags (virgules)"><input name="tags" defaultValue={product?.tags.join(", ")} className="input" /></Field>
           </div>
@@ -150,7 +150,7 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
                 <div key={src} className="group relative aspect-square bg-ink-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt="" className="h-full w-full object-cover" />
-                  <button type="button" onClick={() => setImages((im) => im.filter((x) => x !== src))} className="absolute right-1 top-1 hidden bg-white/80 p-1 group-hover:block" aria-label="Retirer"><Trash2 size={12} /></button>
+                  <button type="button" onClick={() => setImages((im) => im.filter((x) => x !== src))} className="absolute right-1 top-1 grid size-9 place-items-center bg-white/90" aria-label="Retirer"><Trash2 size={12} /></button>
                 </div>
               ))}
               <label className="grid aspect-square cursor-pointer place-items-center border border-dashed border-noir/25 text-noir/50 hover:border-ocre">

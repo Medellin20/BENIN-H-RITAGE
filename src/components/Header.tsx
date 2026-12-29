@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { DesignInvite } from "./DesignInvite";
-import { Sparkles, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { cartCount, useCart, useFavorites } from "@/lib/store";
 import { useHydrated } from "./useHydrated";
@@ -70,29 +70,28 @@ export function Header() {
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className={clsx("group relative flex items-center gap-1.5 text-[0.72rem] uppercase tracking-[0.1em] xl:text-[0.78rem] xl:tracking-[0.14em]",
                 n.href === "/design" ? "font-semibold text-bordeaux" : "text-noir/80 hover:text-noir")}>
-                {n.href === "/design" && <Sparkles size={16} aria-hidden />}
                 {n.label}
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-ocre transition-all duration-500 group-hover:w-full" />
               </Link>
             ))}
           </nav>
           <div className="flex-1 lg:hidden">
-            <button aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(true)}>
+            <button className="-ml-2 grid size-11 place-items-center" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(true)}>
               <Menu size={22} />
             </button>
           </div>
           <Link href="/" aria-label="BENIN HÉRITAGE — accueil" className="text-noir lg:order-first lg:w-36">
             <Logo className={clsx("transition-all duration-500", overHero ? "h-12 w-[118px]" : "h-10 w-[110px]")} />
           </Link>
-          <div className="flex flex-1 items-center justify-end lg:w-36 lg:flex-none gap-4 md:gap-6">
-            <Link href="/boutique?focus=search" aria-label="Rechercher" className="hidden md:block">
+          <div className="flex flex-1 items-center justify-end lg:w-36 lg:flex-none gap-0 md:gap-1">
+            <Link href="/boutique?focus=search" aria-label="Rechercher" className="hidden size-11 place-items-center md:grid">
               <Search size={19} strokeWidth={1.6} />
             </Link>
-            <Link href="/favoris" aria-label="Favoris" className="relative">
+            <Link href="/favoris" aria-label="Favoris" className="relative grid size-10 place-items-center">
               <Heart size={19} strokeWidth={1.6} />
               {hydrated && favs > 0 && <Badge n={favs} />}
             </Link>
-            <button aria-label="Panier" className="relative" onClick={() => setOpen(true)}>
+            <button aria-label="Panier" className="relative grid size-10 place-items-center" onClick={() => setOpen(true)}>
               <ShoppingBag size={19} strokeWidth={1.6} />
               {hydrated && count > 0 && <Badge n={count} />}
             </button>
@@ -113,7 +112,7 @@ export function Header() {
               <Link href="/" aria-label="Accueil" onNavigate={() => setMenu(false)}>
                 <Logo className="h-10 w-[110px]" />
               </Link>
-              <button aria-label="Fermer" onClick={() => setMenu(false)}>
+              <button className="grid size-11 place-items-center" aria-label="Fermer" onClick={() => setMenu(false)}>
                 <X size={24} />
               </button>
             </div>
@@ -122,7 +121,6 @@ export function Header() {
                 <motion.div key={n.href} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05 }}>
                   <Link href={n.href} onNavigate={() => setMenu(false)} className={clsx("display flex items-center gap-2 text-3xl sm:text-4xl",
                     n.href === "/design" && "text-bordeaux max-[390px]:text-2xl")}>
-                    {n.href === "/design" && <Sparkles size={20} aria-hidden />}
                     {n.label}
                   </Link>
                 </motion.div>
@@ -137,7 +135,7 @@ export function Header() {
 
 function Badge({ n }: { n: number }) {
   return (
-    <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-bordeaux text-white px-1 text-[0.6rem] font-semibold">
+    <span className="absolute right-0 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-bordeaux text-white px-1 text-[0.6rem] font-semibold">
       {n}
     </span>
   );

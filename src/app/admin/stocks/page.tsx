@@ -19,7 +19,7 @@ export default async function Stocks({ searchParams }: { searchParams: Promise<{
           <h1 className="display text-4xl">Stocks</h1>
           <p className="mt-2 text-sm text-noir/50">{rows.length} variantes · {total} pièces en stock</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <a href={low ? "/admin/stocks" : "/admin/stocks?low=1"} className="btn btn-outline">{low ? "Tout afficher" : "Stock ≤ 5"}</a>
           <button className="btn btn-light">Enregistrer les stocks</button>
         </div>

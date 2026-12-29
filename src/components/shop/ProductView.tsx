@@ -244,7 +244,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
       <div className="md:col-span-5 md:pl-6">
         <div className="md:sticky md:top-28">
           <p className="eyebrow text-ocre">{product.collection?.name} · REF. {product.slug.toUpperCase().slice(0, 10)}</p>
-          <h1 className="display mt-3 text-5xl md:text-7xl">{product.name}</h1>
+          <h1 className="display mt-3 text-[clamp(1.75rem,8vw,3rem)] [overflow-wrap:anywhere] md:text-6xl xl:text-7xl">{product.name}</h1>
           <p className="mt-3 text-sm text-noir/60">{product.subtitle}</p>
           <Price amount={product.price} compareAt={product.compare_at_price} className="mt-6 block text-2xl" />
 

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { palette } from "@/lib/custom";
 import { TShirtArt } from "./TShirtArt";
 
@@ -66,7 +66,7 @@ export function DesignInvite() {
         </div>
         <div>
           <p className="flex items-center gap-1.5 pr-6 text-[10px] font-semibold tracking-widest text-ocre uppercase">
-            <Sparkles size={14} aria-hidden /> L’atelier
+            L’atelier
           </p>
           <h2 className="display mt-2 text-lg leading-none sm:text-xl">Créez votre<br />propre t-shirt</h2>
           <p className="mt-2 text-xs leading-relaxed text-black/70">Choisissez la couleur et le motif au dos. Aperçu en direct.</p>

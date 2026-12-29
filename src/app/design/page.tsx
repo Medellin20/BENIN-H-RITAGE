@@ -1,14 +1,20 @@
 "use client";
 
 import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { shirtMotif } from "@/lib/motifs";
-import { ShoppingBag, Check } from "lucide-react";
+import { ShoppingBag, Check, Rotate3d } from "lucide-react";
 import { TShirtArt } from "@/components/TShirtArt";
 import { SIZES, type Size } from "@/lib/brand";
 import { backMotifs, customName, DESIGN_PRICE, palette } from "@/lib/custom";
 import { formatPrice } from "@/lib/format";
 import { useCart } from "@/lib/store";
+
+const StudioTee = dynamic(() => import("@/components/three/StudioTee"), {
+  ssr: false,
+  loading: () => <p className="grid h-full place-items-center text-sm">Chargement de la vue 360°…</p>,
+});
 
 export default function Design() {
   const preview = useRef<HTMLDivElement>(null);
@@ -16,7 +22,24 @@ export default function Design() {
   const [color, hex] = palette[index];
   const [size, choose] = useState<Size>("M");
   const [selection, setSelection] = useState("tata-somba-blanc");
-  const [side, setSide] = useState<"front" | "back">("front");
+  const [angle, setAngle] = useState(0);
+  const [mode, setMode] = useState<"idle" | "3d" | "flat">("idle");
+  const drag = useRef<{ x: number; angle: number } | null>(null);
+  const side = angle > 90 && angle < 270 ? "back" : "front";
+  const setSide = (view: "front" | "back") => setAngle(view === "front" ? 0 : 180);
+
+  function rotate(next: number) {
+    if (mode === "idle") {
+      const supported = document.createElement("canvas").getContext("webgl2");
+      if (!supported) {
+        setMode("flat");
+        return;
+      }
+      supported.getExtension("WEBGL_lose_context")?.loseContext();
+      setMode("3d");
+    }
+    setAngle(Math.round(next));
+  }
   const motif = shirtMotif(selection, hex);
   const add = useCart(s => s.add);
   const price = formatPrice(DESIGN_PRICE);
@@ -30,21 +53,47 @@ export default function Design() {
   }
 
   return <section className="mx-auto grid max-w-6xl items-start gap-7 px-5 pt-24 pb-16 lg:grid-cols-[1.2fr_1fr] lg:gap-14 lg:pt-32">
-    <div ref={preview} className="relative scroll-mt-20 overflow-hidden rounded-3xl bg-ink-2 p-5 lg:sticky lg:top-24">
+    <div ref={preview} className="relative scroll-mt-20 overflow-hidden rounded-3xl bg-ink-2 p-3 sm:p-5 lg:sticky lg:top-24 [@media(max-height:580px)]:static">
       <div className="dot-grid absolute inset-0 text-black/5" />
-      <div className="relative flex items-center justify-between gap-2">
+      <div className="relative flex flex-wrap items-center justify-between gap-2">
         <div className="flex rounded-full bg-white p-1 text-xs font-medium">
           {(["front", "back"] as const).map(view =>
-            <button key={view} aria-pressed={side === view} onClick={() => setSide(view)}
-              className="cursor-pointer rounded-full px-4 py-2.5 aria-pressed:bg-black aria-pressed:text-white">
+            <button key={view} aria-pressed={view === "front" ? angle % 360 === 0 : angle === 180} onClick={() => setSide(view)}
+              className="cursor-pointer rounded-full px-4 py-3 aria-pressed:bg-black aria-pressed:text-white">
               {view === "front" ? "Face" : "Dos"}
             </button>)}
         </div>
         <span className="eyebrow">{size} / {color}</span>
       </div>
-      <div className="relative h-[34svh] min-h-56 py-3 drop-shadow-xl lg:h-[60vh]">
-        <TShirtArt personalized id="studio" view={side} design={motif.id} color={hex} />
+      <div className="relative h-[34svh] min-h-52 touch-pan-y select-none py-2 drop-shadow-xl lg:h-[clamp(210px,calc(100svh-380px),540px)]"
+        style={{ cursor: mode === "flat" ? "default" : "grab" }}
+        onPointerDown={event => {
+          if (mode === "flat" || !event.isPrimary || event.button !== 0) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          drag.current = { x: event.clientX, angle };
+        }}
+        onPointerMove={event => {
+          if (mode === "flat" || !drag.current || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+          const delta = (event.clientX - drag.current.x) * 360 / event.currentTarget.clientWidth;
+          if (mode === "idle" && Math.abs(delta) < 3) return;
+          rotate(((drag.current.angle + delta) % 360 + 360) % 360);
+        }}
+        onLostPointerCapture={() => { drag.current = null; }}>
+        <div className="pointer-events-none h-full">
+          {mode === "3d" ? <StudioTee angle={angle} design={motif.id} color={hex} /> :
+            <TShirtArt personalized id="studio" view={side} design={motif.id} color={hex} />}
+        </div>
       </div>
+      {mode === "flat" ? <p className="text-xs">3D indisponible sur ce navigateur. Utilisez Face et Dos.</p> :
+        <label className="relative block text-xs">
+          <span className="flex items-center gap-2">
+            <Rotate3d size={18} aria-hidden /> Glissez pour tourner à 360°
+            <span className="ml-auto font-mono">{angle}°</span>
+          </span>
+          <input type="range" min={0} max={360} value={angle} aria-label="Rotation du t-shirt"
+            aria-valuetext={angle + " degrés"} onChange={event => rotate(event.currentTarget.valueAsNumber)}
+            className="block h-10 w-full cursor-pointer accent-bordeaux" />
+        </label>}
       <div className="relative flex items-center justify-between gap-4 text-xs">
         <span aria-live="polite">{side === "front" ? "Face · Logo Bénin" : "Dos · " + motif.label}</span>
         <button className="cursor-pointer rounded-xl border border-line bg-white p-1"

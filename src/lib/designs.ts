@@ -148,3 +148,8 @@ export function designSvg(design: string, ink: string, tee: string): string {
 export function backDesignSvg(ink: string) {
   return logoBenin(ink, 132, 56, 60);
 }
+
+/** Logo fixe de l’atelier, en haut à droite du t-shirt vu de face. */
+export function studioLogo(ink: string) {
+  return logoBenin(ink, 232, 90, 60);
+}

@@ -32,7 +32,7 @@ export default function Histoire() {
       </section>
 
       <section className="mx-auto max-w-[1600px] px-5 py-28 md:px-10">
-        <WordReveal className="display max-w-6xl text-4xl leading-[1.02] md:text-7xl" text="Transmettre l'histoire, l'art et l'identité du Bénin à travers des vêtements contemporains." />
+        <WordReveal className="display max-w-6xl text-[clamp(1.5rem,7.8vw,4.5rem)] leading-[1.02]" text="Transmettre l'histoire, l'art et l'identité du Bénin à travers des vêtements contemporains." />
       </section>
 
       <Story />

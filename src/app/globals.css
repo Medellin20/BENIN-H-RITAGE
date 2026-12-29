@@ -104,6 +104,11 @@
   .admin-table td { padding: 0.9rem 1rem; border-top: 1px solid rgb(10 10 10 / 0.08); font-size: 0.875rem; }
 }
 
+@media (max-width: 767px) {
+  /* Évite le zoom automatique à la saisie sur mobile. */
+  input.input, select.input, textarea.input, input[type="search"] { font-size: 1rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

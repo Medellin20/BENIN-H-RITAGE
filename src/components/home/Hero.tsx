@@ -1,5 +1,4 @@
 "use client";
-import { Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -43,7 +42,7 @@ export function Hero() {
           </p>
           <div className="mt-4 grid gap-2 sm:mt-6 sm:gap-3 sm:flex sm:flex-wrap">
             <Link href="/boutique" className="btn btn-light max-sm:py-3">Explorer la boutique</Link>
-            <Link href="/design" className="btn max-sm:py-3 bg-bordeaux text-white hover:bg-noir"><Sparkles size={17} aria-hidden />Créer mon t-shirt</Link>
+            <Link href="/design" className="btn max-sm:py-3 bg-bordeaux text-white hover:bg-noir">Créer mon t-shirt</Link>
           </div>
         </motion.div>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }} className="flex items-center gap-4">

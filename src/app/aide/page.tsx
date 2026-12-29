@@ -8,7 +8,7 @@ export default function Aide() {
   return (
     <div className="mx-auto max-w-[1000px] px-5 pb-28 pt-32 md:px-10 md:pt-40">
       <p className="eyebrow text-ocre">Aide</p>
-      <h1 className="display mt-3 text-5xl md:text-7xl">Questions fréquentes</h1>
+      <h1 className="display mt-3 text-[clamp(1.75rem,8vw,3rem)] [overflow-wrap:anywhere] md:text-6xl xl:text-7xl">Questions fréquentes</h1>
 
       <section id="livraison" className="mt-16 scroll-mt-28 border-t border-line pt-10">
         <h2 className="display text-2xl">Livraison & retours</h2>
@@ -22,7 +22,7 @@ export default function Aide() {
       <section id="tailles" className="mt-16 scroll-mt-28 border-t border-line pt-10">
         <h2 className="display text-2xl">Guide des tailles</h2>
         <p className="mt-3 text-sm text-noir/60">Coupe boxy, légèrement oversize. Entre deux tailles, prenez la plus petite pour un tombé ajusté.</p>
-        <table className="admin-table mt-6 w-full">
+        <table className="admin-table mt-6 w-full max-sm:[&_th]:px-1 max-sm:[&_td]:px-1 max-sm:[&_th]:tracking-normal">
           <thead><tr><th>Taille</th><th>Demi-poitrine (cm)</th><th>Longueur (cm)</th></tr></thead>
           <tbody>{SIZES.map(([s, w, l]) => <tr key={s}><td>{s}</td><td>{w}</td><td>{l}</td></tr>)}</tbody>
         </table>

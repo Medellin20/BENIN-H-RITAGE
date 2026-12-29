@@ -32,7 +32,7 @@ export function CartDrawer() {
           <motion.aside
             role="dialog"
             aria-label="Panier"
-            className="fixed right-0 top-0 z-[80] flex h-dvh w-full max-w-md flex-col bg-ivoire text-noir"
+            className="fixed right-0 top-0 z-[80] flex h-dvh w-full max-w-md flex-col overflow-y-auto bg-ivoire text-noir"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -40,7 +40,7 @@ export function CartDrawer() {
           >
             <div className="flex items-center justify-between border-b border-noir/10 px-6 py-5">
               <h2 className="display text-xl">Panier</h2>
-              <button aria-label="Fermer le panier" onClick={() => setOpen(false)}>
+              <button className="-my-2 grid size-10 place-items-center" aria-label="Fermer le panier" onClick={() => setOpen(false)}>
                 <X size={22} />
               </button>
             </div>
@@ -54,7 +54,7 @@ export function CartDrawer() {
                 <div className="h-full bg-bordeaux transition-all duration-700" style={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100)}%` }} />
               </div>
             </div>
-            <div className="flex-1 overflow-y-auto px-6 py-4">
+            <div className="flex-1 overflow-y-auto px-6 py-4 [@media(max-height:500px)]:flex-none [@media(max-height:500px)]:overflow-visible">
               {lines.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center gap-6 text-center">
                   <span className="h-4 w-4 rounded-full bg-noir" />
@@ -70,23 +70,23 @@ export function CartDrawer() {
                       <Link href={l.custom ? "/design" : `/produit/${l.slug}`} onClick={() => setOpen(false)} className="h-24 w-20 shrink-0 bg-[#e9e3d7] p-1">
                         <TShirtArt personalized={!!l.custom} view={l.custom ? "back" : "front"} color={l.colorHex} design={l.design} id={`cart-${l.key}`} />
                       </Link>
-                      <div className="flex flex-1 flex-col">
+                      <div className="flex min-w-0 flex-1 flex-col [overflow-wrap:anywhere]">
                         <div className="flex justify-between gap-2">
                           <p className="font-medium">{l.name}</p>
-                          <button className="opacity-50 hover:opacity-100" aria-label="Retirer" onClick={() => remove(l.key)}>
+                          <button className="-mt-2 -mr-2 grid size-10 shrink-0 place-items-center opacity-50 hover:opacity-100" aria-label="Retirer" onClick={() => remove(l.key)}>
                             <X size={16} />
                           </button>
                         </div>
                         <p className="eyebrow mt-1 opacity-60">
                           {l.colorName} · {l.size}
                         </p>
-                        <div className="mt-auto flex items-center justify-between">
+                        <div className="mt-auto flex flex-wrap items-center justify-between gap-1">
                           <div className="flex items-center border border-noir/20">
-                            <button className="p-2" aria-label="Diminuer" onClick={() => setQty(l.key, l.quantity - 1)}>
+                            <button className="p-3" aria-label="Diminuer" onClick={() => setQty(l.key, l.quantity - 1)}>
                               <Minus size={12} />
                             </button>
                             <span className="w-6 text-center text-sm">{l.quantity}</span>
-                            <button className="p-2 disabled:opacity-30" aria-label="Augmenter" disabled={!availableStock(lines, l)} onClick={() => setQty(l.key, l.quantity + 1)}>
+                            <button className="p-3 disabled:opacity-30" aria-label="Augmenter" disabled={!availableStock(lines, l)} onClick={() => setQty(l.key, l.quantity + 1)}>
                               <Plus size={12} />
                             </button>
                           </div>

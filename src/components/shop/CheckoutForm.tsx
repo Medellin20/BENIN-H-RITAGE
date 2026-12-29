@@ -58,8 +58,8 @@ export function CheckoutForm({ defaults, demo }: { defaults: { email: string; fu
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-12 grid gap-12 md:grid-cols-12">
-      <div className="space-y-8 md:col-span-7">
+    <form onSubmit={onSubmit} className="mt-12 grid gap-12 lg:grid-cols-12">
+      <div className="space-y-8 lg:col-span-7">
         {demo && (
           <p className="border border-ocre/40 bg-ocre/10 px-4 py-3 text-sm">
             Mode démo — commande simulée. Ne faites aucun dépôt.
@@ -74,7 +74,7 @@ export function CheckoutForm({ defaults, demo }: { defaults: { email: string; fu
           <legend className="eyebrow mb-4 text-noir/50">Livraison</legend>
           <input name="full_name" required defaultValue={defaults.full_name} placeholder="Nom complet" className="input" autoComplete="name" />
           <input name="line1" required placeholder="Adresse (quartier, rue, repère)" className="input" autoComplete="street-address" />
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
             <input name="city" required placeholder="Ville" className="input" autoComplete="address-level2" />
             <select name="country" className="input bg-white" defaultValue="Bénin" autoComplete="country-name">
               {["Bénin", "Togo", "Côte d'Ivoire", "Sénégal", "Burkina Faso", "Niger", "Nigeria", "France", "Belgique", "Canada", "Autre"].map((c) => (
@@ -84,22 +84,22 @@ export function CheckoutForm({ defaults, demo }: { defaults: { email: string; fu
           </div>
         </fieldset>
         {error && <p className="text-sm text-[#e0566f]">{error}</p>}
-        <button disabled={loading} className="btn btn-light w-full py-5">
+        <button disabled={loading} className="btn btn-light w-full whitespace-normal px-2 py-5 sm:px-6">
           <Lock size={16} /> {loading ? "Enregistrement…" : `Commander · ${formatPrice(subtotal + shipping)}`}
         </button>
         <p className="text-center text-xs text-noir/50">Dépôt MoMo uniquement. Le numéro à copier s’affichera après la commande.</p>
       </div>
 
-      <aside className="md:col-span-5">
-        <div className="border border-line p-6 md:sticky md:top-28">
+      <aside className="lg:col-span-5">
+        <div className="border border-line p-6 lg:sticky lg:top-28">
           <p className="eyebrow mb-4 text-noir/50">Récapitulatif</p>
           <ul className="divide-y divide-line">
             {lines.map((l) => (
-              <li key={l.key} className="flex gap-4 py-4">
-                <div className="h-20 w-16 shrink-0 bg-ink-2 p-1">
+              <li key={l.key} className="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-3 gap-y-1 py-4">
+                <div className="row-span-2 h-20 w-16 bg-ink-2 p-1">
                   <TShirtArt personalized={!!l.custom} view={l.custom ? "back" : "front"} color={l.colorHex} design={l.design} id={`co-${l.key}`} />
                 </div>
-                <div className="flex-1 text-sm">
+                <div className="text-sm [overflow-wrap:anywhere]">
                   <p className="font-medium">{l.name}</p>
                   <p className="text-xs text-noir/50">{l.colorName} · {l.size} · ×{l.quantity}</p>
                 </div>

@@ -1,6 +1,6 @@
 import { findMotif, printArea } from "@/lib/motifs";
 import { inkFor } from "@/lib/brand";
-import { backDesignSvg, designSvg, logoBenin } from "@/lib/designs";
+import { backDesignSvg, designSvg, studioLogo } from "@/lib/designs";
 import clsx from "clsx";
 
 export const TEE_PATH =
@@ -22,7 +22,7 @@ export function TShirtArt({ personalized, artwork, color, design, view = "front"
   const ink = inkFor(color);
   const uid = `${id}-${design}-${color.replace("#", "")}-${view}`;
   const motif = (personalized ? view === "back" : view !== "back") && findMotif(design);
-  const print = personalized ? logoBenin(ink, 232, 90, 60) : view === "back" ? backDesignSvg(ink) : designSvg(design, ink, color);
+  const print = personalized ? studioLogo(ink) : view === "back" ? backDesignSvg(ink) : designSvg(design, ink, color);
   const detail = motif
     ? `${printArea.x - 8} ${printArea.y - 8} ${printArea.width + 16} ${printArea.height + 16}`
     : "120 102 160 160";

@@ -21,16 +21,16 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
       <div className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-10">
         <div>
           <p className="eyebrow text-ocre">Espace client</p>
-          <h1 className="display mt-3 text-5xl md:text-7xl">Bonjour{profile?.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""}.</h1>
+          <h1 className="display mt-3 text-[clamp(1.75rem,8vw,3rem)] [overflow-wrap:anywhere] md:text-6xl xl:text-7xl">Bonjour{profile?.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""}.</h1>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           {profile?.role === "admin" && <Link href="/admin" className="btn btn-outline">Dashboard admin</Link>}
           <form action={signOut}><button className="btn btn-outline">Déconnexion</button></form>
         </div>
       </div>
 
-      <div className="mt-12 grid gap-16 md:grid-cols-12">
-        <section className="md:col-span-8">
+      <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <section className="lg:col-span-8">
           <h2 className="display mb-6 text-2xl">Mes commandes</h2>
           {!orders?.length ? (
             <p className="text-sm text-noir/60">Aucune commande pour le moment. <Link href="/boutique" className="text-ocre underline">Découvrir la boutique</Link></p>
@@ -49,7 +49,7 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
             </ul>
           )}
         </section>
-        <section className="md:col-span-4">
+        <section className="lg:col-span-4">
           <h2 className="display mb-6 text-2xl">Profil</h2>
           {sp.saved && <p className="mb-4 text-sm text-ocre">Profil enregistré.</p>}
           {sp.reset && <p className="mb-4 text-sm text-ocre">Choisissez un nouveau mot de passe ci-dessous.</p>}

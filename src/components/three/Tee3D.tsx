@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { Center, useGLTF } from "@react-three/drei";
 import { inkFor } from "@/lib/brand";
 import { findMotif, printArea } from "@/lib/motifs";
-import { backDesignSvg, designSvg } from "@/lib/designs";
+import { backDesignSvg, designSvg, studioLogo } from "@/lib/designs";
 import { TEE_PATH } from "../TShirtArt";
 
 /**
@@ -38,7 +38,7 @@ function loadSvg(inner: string, vb: string, w: number, h: number) {
   });
 }
 
-async function paintSide(color: string, design: string, side: "front" | "back") {
+async function paintSide(color: string, design: string, side: "front" | "back", personalized: boolean) {
   const ink = inkFor(color);
   const px = 1024;
   const scale = px / BW;
@@ -53,7 +53,7 @@ async function paintSide(color: string, design: string, side: "front" | "back") 
   ctx.fill(tee);
   ctx.save();
   ctx.clip(tee);
-  const motif = side === "front" && findMotif(design);
+  const motif = side === (personalized ? "back" : "front") && findMotif(design);
   if (motif) {
     const image = new Image();
     image.src = `/motifs/${motif.id}.webp`;
@@ -62,6 +62,9 @@ async function paintSide(color: string, design: string, side: "front" | "back") 
     const ratio = Math.min(width / image.width, height / image.height);
     const w = image.width * ratio, h = image.height * ratio;
     ctx.drawImage(image, x + (width - w) / 2, y + (height - h) / 2, w, h);
+  } else if (personalized) {
+    const logo = await loadSvg(studioLogo(ink), "0 0 400 440", 1200, 1320);
+    ctx.drawImage(logo, 0, 0, 400, 440);
   } else {
     const inner = side === "front" ? designSvg(design, ink, color) : backDesignSvg(ink);
     const img = await loadSvg(inner, "0 0 200 200", 800, 800);
@@ -91,12 +94,12 @@ async function paintSide(color: string, design: string, side: "front" | "back") 
   return t;
 }
 
-function useSideTexture(color: string, design: string, side: "front" | "back") {
+function useSideTexture(color: string, design: string, side: "front" | "back", personalized: boolean) {
   const [tex, setTex] = useState<THREE.CanvasTexture | null>(null);
   useEffect(() => {
     let alive = true;
     let made: THREE.CanvasTexture | null = null;
-    paintSide(color, design, side).then((t) => {
+    paintSide(color, design, side, personalized).then((t) => {
       if (!alive) return t.dispose();
       made = t;
       setTex(t);
@@ -105,7 +108,7 @@ function useSideTexture(color: string, design: string, side: "front" | "back") {
       alive = false;
       made?.dispose();
     };
-  }, [color, design, side]);
+  }, [color, design, side, personalized]);
   return tex;
 }
 
@@ -121,11 +124,11 @@ function surface(side: 1 | -1) {
   return g;
 }
 
-export function ProceduralTee({ color, design }: { color: string; design: string }) {
+export function ProceduralTee({ color, design, personalized = false }: { color: string; design: string; personalized?: boolean }) {
   const front = useMemo(() => surface(1), []);
   const back = useMemo(() => surface(-1), []);
-  const frontTex = useSideTexture(color, design, "front");
-  const backTex = useSideTexture(color, design, "back");
+  const frontTex = useSideTexture(color, personalized ? "logo" : design, "front", personalized);
+  const backTex = useSideTexture(color, design, "back", personalized);
   useEffect(() => () => { front.dispose(); back.dispose(); }, [front, back]);
 
   if (!frontTex || !backTex) return null;

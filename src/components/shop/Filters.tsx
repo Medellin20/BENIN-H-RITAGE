@@ -48,9 +48,9 @@ export function Filters({ collections, colors, focusSearch }: { collections: Col
   return (
     <div className={clsx("transition-opacity", pending && "opacity-60")}>
       <div className="flex flex-wrap items-center gap-3">
-        <label className="flex flex-1 items-center gap-3 border border-noir/20 px-4 py-2.5 focus-within:border-ocre md:max-w-sm">
+        <label className="flex flex-[1_1_220px] items-center gap-3 border border-noir/20 px-4 py-2.5 focus-within:border-ocre md:max-w-sm">
           <Search size={16} className="opacity-60" />
-          <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher une pièce, un motif…" className="w-full bg-transparent text-sm outline-none placeholder:text-noir/40" />
+          <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher une pièce, un motif…" className="min-w-0 w-full bg-transparent text-base md:text-sm outline-none placeholder:text-noir/40" />
         </label>
         <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 border border-noir/20 px-4 py-2.5 text-sm hover:border-noir">
           <SlidersHorizontal size={16} /> Filtres {activeCount > 0 && <span className="rounded-full bg-bordeaux text-white px-1.5 text-xs">{activeCount}</span>}
