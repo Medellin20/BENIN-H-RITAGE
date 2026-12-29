@@ -59,7 +59,7 @@ export default function Design() {
     <div className="min-w-0 space-y-6 text-sm">
       <div><p className="eyebrow text-bordeaux">Bénin Héritage / Design</p>
         <h1 className="display my-3 text-4xl md:text-5xl">Mon atelier</h1>
-        <p>Le logo Bénin reste sur la poitrine. Choisissez la couleur, le motif au dos et votre taille.</p></div>
+        <p>Le logo Bénin reste en haut à droite, au-dessus de la poitrine. Choisissez la couleur, le motif au dos et votre taille.</p></div>
       <fieldset><legend className="mb-3 font-medium">01　Couleur · {color}</legend>
         <div className="flex flex-wrap gap-2">{palette.map(([name,bg],i)=>
           <button key={name} aria-label={name} title={name} aria-pressed={i===index} onClick={()=>select(i)}
