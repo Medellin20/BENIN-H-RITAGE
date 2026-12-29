@@ -1,3 +1,4 @@
+import { standardColor } from "./brand";
 import { TSHIRT_PRICE } from "./format";
 import "server-only";
 import { SEED_COLLECTIONS, SEED_PRODUCTS } from "./seed";
@@ -17,6 +18,14 @@ export type CatalogFilters = {
 
 const PRODUCT_SELECT = "*, collection:collections(id,slug,name,description), variants:product_variants(id,color_name,color_hex,size,sku,stock)";
 
+function storefront(p: Product) {
+  const variants = p.variants.flatMap(v => {
+    const color = standardColor(v.color_name);
+    return color ? [{ ...v, color_name: color.name, color_hex: color.hex }] : [];
+  });
+  return { ...p, variants, price: TSHIRT_PRICE, compare_at_price: null };
+}
+
 async function loadAll(): Promise<Product[]> {
   const supabase = await getServerSupabase();
   if (!supabase) return SEED_PRODUCTS;
@@ -25,7 +34,7 @@ async function loadAll(): Promise<Product[]> {
     console.error("[catalog]", error.message);
     return [];
   }
-  return ((data ?? []) as unknown as Product[]).map(p => ({ ...p, price: TSHIRT_PRICE, compare_at_price: null }));
+  return ((data ?? []) as unknown as Product[]).map(storefront).filter(p => p.variants.length);
 }
 
 export async function getCollections(): Promise<Collection[]> {
@@ -66,7 +75,8 @@ export async function getProduct(slug: string): Promise<Product | null> {
   const supabase = await getServerSupabase();
   if (!supabase) return SEED_PRODUCTS.find((p) => p.slug === slug) ?? null;
   const { data } = await supabase.from("products").select(PRODUCT_SELECT).eq("slug", slug).maybeSingle();
-  return data ? { ...(data as unknown as Product), price: TSHIRT_PRICE, compare_at_price: null } : null;
+  const product = data && storefront(data as unknown as Product);
+  return product?.variants.length ? product : null;
 }
 
 export async function getRelated(product: Product, n = 4): Promise<Product[]> {

@@ -1,3 +1,4 @@
+import { standardColor } from "@/lib/brand";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { formatDate, formatPrice } from "@/lib/format";
@@ -11,7 +12,7 @@ export default async function AdminHome() {
   since.setHours(0, 0, 0, 0);
   const [{ data: orders, error: ordersError }, { data: lowStock }, { count: productCount }] = await Promise.all([
     supabase.from("orders").select("id, order_number, email, status, total, currency, created_at").order("created_at", { ascending: false }).limit(500),
-    supabase.from("product_variants").select("id, color_name, size, stock, product:products(name, slug)").lte("stock", 3).order("stock").limit(12),
+    supabase.from("product_variants").select("id, color_name, size, stock, product:products(name, slug)").in("color_name", ["Blanc", "Noir", "Noir Encre", "Ivoire Calicot"]).lte("stock", 3).order("stock").limit(12),
     supabase.from("products").select("id", { count: "exact", head: true }),
   ]);
   if (ordersError) return <p role="alert">Lecture des commandes impossible. Vérifiez les droits Supabase de l’administration.</p>;
@@ -41,41 +42,41 @@ export default async function AdminHome() {
       <h1 className="display text-4xl">Vue d&apos;ensemble</h1>
       <div className="mt-8 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 xl:grid-cols-6">
         {kpis.map(([l, v]) => (
-          <div key={l} className="bg-[#0d0d0d] p-3 [overflow-wrap:anywhere]">
-            <p className="eyebrow text-ivoire/50">{l}</p>
+          <div key={l} className="bg-[#ffffff] p-3 [overflow-wrap:anywhere]">
+            <p className="eyebrow text-noir/50">{l}</p>
             <p className="mt-3 text-lg font-semibold">{v}</p>
           </div>
         ))}
       </div>
       <div className="mt-8 border border-line p-6">
-        <p className="eyebrow mb-6 text-ivoire/50">Ventes — 30 derniers jours</p>
+        <p className="eyebrow mb-6 text-noir/50">Ventes — 30 derniers jours</p>
         <SalesChart data={days} />
       </div>
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <div className="overflow-x-auto border border-line">
-          <div className="flex items-center justify-between p-5"><p className="eyebrow text-ivoire/50">Dernières commandes</p><Link href="/admin/commandes" className="text-xs text-ocre">Tout voir →</Link></div>
+          <div className="flex items-center justify-between p-5"><p className="eyebrow text-noir/50">Dernières commandes</p><Link href="/admin/commandes" className="text-xs text-ocre">Tout voir →</Link></div>
           <table className="admin-table w-full">
             <tbody>
               {all.slice(0, 8).map((o) => (
                 <tr key={o.id}>
                   <td><Link href={`/admin/commandes/${o.id}`} className="font-mono hover:text-ocre">{o.order_number}</Link></td>
-                  <td className="text-ivoire/60">{formatDate(o.created_at)}</td>
+                  <td className="text-noir/60">{formatDate(o.created_at)}</td>
                   <td><span className="eyebrow">{STATUS_LABEL[o.status]}</span></td>
                   <td className="text-right">{formatPrice(o.total, o.currency)}</td>
                 </tr>
               ))}
-              {!all.length && <tr><td className="text-ivoire/50">Aucune commande.</td></tr>}
+              {!all.length && <tr><td className="text-noir/50">Aucune commande.</td></tr>}
             </tbody>
           </table>
         </div>
         <div className="overflow-x-auto border border-line">
-          <div className="flex items-center justify-between p-5"><p className="eyebrow text-ivoire/50">Stock faible (≤ 3)</p><Link href="/admin/stocks" className="text-xs text-ocre">Gérer →</Link></div>
+          <div className="flex items-center justify-between p-5"><p className="eyebrow text-noir/50">Stock faible (≤ 3)</p><Link href="/admin/stocks" className="text-xs text-ocre">Gérer →</Link></div>
           <table className="admin-table w-full">
             <tbody>
               {(lowStock as unknown as { id: string; color_name: string; size: string; stock: number; product: { name: string } }[] | null)?.map((v) => (
                 <tr key={v.id}>
                   <td>{v.product?.name}</td>
-                  <td className="text-ivoire/60">{v.color_name} · {v.size}</td>
+                  <td className="text-noir/60">{standardColor(v.color_name)?.name} · {v.size}</td>
                   <td className={`text-right font-mono ${v.stock === 0 ? "text-[#e0566f]" : "text-ocre"}`}>{v.stock}</td>
                 </tr>
               ))}

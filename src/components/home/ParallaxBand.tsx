@@ -16,7 +16,7 @@ export function ParallaxBand() {
     { x: x3, color: BRAND.ocre },
   ];
   return (
-    <div ref={ref} className="overflow-hidden bg-noir py-20">
+    <div ref={ref} className="overflow-hidden bg-white py-20">
       {rows.map((r, i) => (
         <motion.div key={i} style={{ x: r.x }} className="flex w-[200%] gap-6 py-3">
           {Array.from({ length: 40 }).map((_, k) => (

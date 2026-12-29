@@ -52,9 +52,9 @@ function ChapterArt({ art, bg }: { art: string; bg: string }) {
   if (art === "point")
     return (
       <div className="relative grid h-full w-full place-items-center">
-        <div className="dot-grid absolute inset-0 text-ivoire/15" />
+        <div className="dot-grid absolute inset-0 text-white/15" />
         <motion.span
-          className="relative block aspect-square w-[42%] rounded-full bg-ivoire"
+          className="relative block aspect-square w-[42%] rounded-full bg-white"
           initial={{ scale: 0.2 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
@@ -63,7 +63,7 @@ function ChapterArt({ art, bg }: { art: string; bg: string }) {
     );
   if (art === "logo")
     return (
-      <div className="grid h-full w-full place-items-center p-[12%] text-ivoire">
+      <div className="grid h-full w-full place-items-center p-[12%] text-white">
         <Logo className="w-full" />
       </div>
     );
@@ -100,11 +100,11 @@ export function Story() {
               <ChapterArt art={ch.art} bg={ch.bg} />
             </motion.div>
           </AnimatePresence>
-          <span className="display absolute bottom-4 left-5 text-[22vw] leading-none text-ivoire/10 md:text-[12vw]">{ch.n}</span>
+          <span className="display absolute bottom-4 left-5 text-[22vw] leading-none text-white/10 md:text-[12vw]">{ch.n}</span>
         </motion.div>
 
         {/* texte */}
-        <div className="relative flex flex-1 flex-col justify-center bg-noir px-6 py-10 md:px-16">
+        <div className="relative flex flex-1 flex-col justify-center bg-white px-6 py-10 md:px-16">
           <p className="eyebrow text-ocre">Notre héritage</p>
           <AnimatePresence mode="wait">
             <motion.div
@@ -114,18 +114,18 @@ export function Story() {
               exit={{ opacity: 0, y: -30 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="eyebrow mt-8 text-ivoire/50">
+              <p className="eyebrow mt-8 text-noir/50">
                 {ch.n} — {ch.kicker}
               </p>
               <h2 className="display mt-4 text-4xl md:text-6xl xl:text-7xl">{ch.title}</h2>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-ivoire/70 md:text-lg">{ch.text}</p>
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-noir/70 md:text-lg">{ch.text}</p>
             </motion.div>
           </AnimatePresence>
           <div className="mt-12 flex items-center gap-4">
-            <div className="h-px flex-1 bg-ivoire/15">
+            <div className="h-px flex-1 bg-noir/15">
               <motion.div className="h-px bg-ocre" style={{ width: bar }} />
             </div>
-            <span className="font-mono text-xs text-ivoire/50">
+            <span className="font-mono text-xs text-noir/50">
               {ch.n} / 0{CHAPTERS.length}
             </span>
           </div>

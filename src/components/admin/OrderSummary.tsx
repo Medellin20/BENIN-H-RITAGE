@@ -1,9 +1,18 @@
+import { TShirtArt } from "@/components/TShirtArt";
+import { getAdminSupabase } from "@/lib/supabase/admin";
+import { DESIGN_NAME, palette } from "@/lib/custom";
 import Image from "next/image";
 import { formatPrice } from "@/lib/format";
 import { motifs } from "@/lib/motifs";
 import { STATUS_LABEL, type Order } from "@/lib/types";
 
-export function OrderSummary({ order }: { order: Order }) {
+export async function OrderSummary({ order }: { order: Order }) {
+  const bucket = getAdminSupabase()?.storage.from("designs");
+  const links = new Map<string, string>();
+  await Promise.all((order.order_items ?? []).filter(it => !it.variant_id && it.name.startsWith(DESIGN_NAME)).map(async it => {
+    const result = await bucket?.createSignedUrl(order.id + "/" + it.id + ".webp", 3600);
+    links.set(it.id, result?.data?.signedUrl ?? "");
+  }));
   const address = order.shipping_address;
   const price = (amount: number) => formatPrice(amount, order.currency);
   return (
@@ -12,9 +21,20 @@ export function OrderSummary({ order }: { order: Order }) {
         <h2 className="eyebrow text-ocre">Articles commandés</h2>
         <ul className="mt-3 divide-y divide-line border-y border-line">
           {order.order_items?.map(item => {
+            const image = links.get(item.id);
+            const placement = item.name.match(/Face · (\d+) × \d+ à y=(\d+)/);
+            const color = palette.find(([name]) => name === item.color)?.[1];
             const motif = motifs.find(m => item.name.endsWith(` — Motif ${m.label}`));
             return (
               <li key={item.id} className="flex flex-wrap items-center gap-3 py-4">
+                {links.has(item.id) && (image && placement && color ?
+                  <a href={image} target="_blank" rel="noopener noreferrer" className="underline">
+                    <div className="h-28 w-28">
+                      <TShirtArt id={item.id} color={color} design="custom"
+                        artwork={{ image, width: Number(placement[1]), top: Number(placement[2]) }} />
+                    </div>
+                    Ouvrir le visuel
+                  </a> : <span>Visuel indisponible</span>)}
                 {motif && (
                   <a href={`/motifs/${motif.id}.webp`} target="_blank" rel="noopener noreferrer"
                     className={motif.id.endsWith("-noir") ? "bg-ivoire" : "bg-[#303030]"}>
@@ -24,7 +44,7 @@ export function OrderSummary({ order }: { order: Order }) {
                 <div className="min-w-0 flex-[1_1_150px]">
                   <strong>{item.name}</strong>
                   <p className="mt-1">{item.color} · Taille {item.size}</p>
-                  <p className="text-ivoire/70">{item.quantity} × {price(item.unit_price)}</p>
+                  <p className="text-noir/70">{item.quantity} × {price(item.unit_price)}</p>
                 </div>
                 <strong>{price(item.quantity * item.unit_price)}</strong>
               </li>

@@ -33,10 +33,11 @@ export function CheckoutForm({ defaults, demo }: { defaults: { email: string; fu
     setLoading(true);
     setError(null);
     const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    try {
     const res = await fetch("/api/checkout", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ items: lines.map((l) => ({ variantId: l.variantId, motif: findMotif(l.design)?.id, quantity: l.quantity })), customer: f }),
+      body: JSON.stringify({ items: lines.map((l) => ({ variantId: l.variantId, custom: l.custom, motif: findMotif(l.design)?.id, quantity: l.quantity })), customer: f }),
     });
     const data = await res.json();
     if (data.url) {
@@ -50,6 +51,9 @@ export function CheckoutForm({ defaults, demo }: { defaults: { email: string; fu
       return;
     }
     setError(data.error ?? "Une erreur est survenue.");
+    } catch {
+      setError("Envoi impossible. Vérifiez votre connexion et réessayez.");
+    }
     setLoading(false);
   }
 
@@ -62,17 +66,17 @@ export function CheckoutForm({ defaults, demo }: { defaults: { email: string; fu
           </p>
         )}
         <fieldset className="space-y-4">
-          <legend className="eyebrow mb-4 text-ivoire/50">Contact</legend>
+          <legend className="eyebrow mb-4 text-noir/50">Contact</legend>
           <input name="email" type="email" required defaultValue={defaults.email} placeholder="E-mail" className="input" autoComplete="email" />
           <input name="phone" type="tel" required defaultValue={defaults.phone} placeholder="Téléphone (ex. +229 01 00 00 00 00)" className="input" autoComplete="tel" />
         </fieldset>
         <fieldset className="space-y-4">
-          <legend className="eyebrow mb-4 text-ivoire/50">Livraison</legend>
+          <legend className="eyebrow mb-4 text-noir/50">Livraison</legend>
           <input name="full_name" required defaultValue={defaults.full_name} placeholder="Nom complet" className="input" autoComplete="name" />
           <input name="line1" required placeholder="Adresse (quartier, rue, repère)" className="input" autoComplete="street-address" />
           <div className="grid grid-cols-2 gap-4">
             <input name="city" required placeholder="Ville" className="input" autoComplete="address-level2" />
-            <select name="country" className="input bg-noir" defaultValue="Bénin" autoComplete="country-name">
+            <select name="country" className="input bg-white" defaultValue="Bénin" autoComplete="country-name">
               {["Bénin", "Togo", "Côte d'Ivoire", "Sénégal", "Burkina Faso", "Niger", "Nigeria", "France", "Belgique", "Canada", "Autre"].map((c) => (
                 <option key={c}>{c}</option>
               ))}
@@ -83,29 +87,29 @@ export function CheckoutForm({ defaults, demo }: { defaults: { email: string; fu
         <button disabled={loading} className="btn btn-light w-full py-5">
           <Lock size={16} /> {loading ? "Enregistrement…" : `Commander · ${formatPrice(subtotal + shipping)}`}
         </button>
-        <p className="text-center text-xs text-ivoire/50">Dépôt MoMo uniquement. Le numéro à copier s’affichera après la commande.</p>
+        <p className="text-center text-xs text-noir/50">Dépôt MoMo uniquement. Le numéro à copier s’affichera après la commande.</p>
       </div>
 
       <aside className="md:col-span-5">
         <div className="border border-line p-6 md:sticky md:top-28">
-          <p className="eyebrow mb-4 text-ivoire/50">Récapitulatif</p>
+          <p className="eyebrow mb-4 text-noir/50">Récapitulatif</p>
           <ul className="divide-y divide-line">
             {lines.map((l) => (
               <li key={l.key} className="flex gap-4 py-4">
                 <div className="h-20 w-16 shrink-0 bg-ink-2 p-1">
-                  <TShirtArt color={l.colorHex} design={l.design} id={`co-${l.key}`} />
+                  <TShirtArt artwork={l.custom} color={l.colorHex} design={l.design} id={`co-${l.key}`} />
                 </div>
                 <div className="flex-1 text-sm">
                   <p className="font-medium">{l.name}</p>
-                  <p className="text-xs text-ivoire/50">{l.colorName} · {l.size} · ×{l.quantity}</p>
+                  <p className="text-xs text-noir/50">{l.colorName} · {l.size} · ×{l.quantity}</p>
                 </div>
                 <span className="text-sm">{formatPrice(l.price * l.quantity)}</span>
               </li>
             ))}
           </ul>
           <dl className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
-            <div className="flex justify-between"><dt className="text-ivoire/60">Sous-total</dt><dd>{formatPrice(subtotal)}</dd></div>
-            <div className="flex justify-between"><dt className="text-ivoire/60">Livraison</dt><dd>{shipping ? formatPrice(shipping) : "Offerte"}</dd></div>
+            <div className="flex justify-between"><dt className="text-noir/60">Sous-total</dt><dd>{formatPrice(subtotal)}</dd></div>
+            <div className="flex justify-between"><dt className="text-noir/60">Livraison</dt><dd>{shipping ? formatPrice(shipping) : "Offerte"}</dd></div>
             <div className="flex justify-between pt-2 text-base font-semibold"><dt>Total</dt><dd>{formatPrice(subtotal + shipping)}</dd></div>
           </dl>
         </div>

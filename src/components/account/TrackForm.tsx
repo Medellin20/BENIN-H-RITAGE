@@ -42,10 +42,10 @@ export function TrackForm() {
             </div>
             <p className="eyebrow text-ocre">{STATUS_LABEL[order.status]}</p>
           </div>
-          <p className="mt-1 text-sm text-ivoire/50">Passée le {formatDate(order.created_at)} · {formatPrice(order.total, order.currency)}</p>
+          <p className="mt-1 text-sm text-noir/50">Passée le {formatDate(order.created_at)} · {formatPrice(order.total, order.currency)}</p>
           <div className="mt-10"><OrderTimeline status={order.status} events={order.order_events} /></div>
           {order.tracking_number && <p className="mt-6 text-sm">N° transporteur : <span className="font-mono">{order.tracking_number}</span></p>}
-          <ul className="mt-8 space-y-1 text-sm text-ivoire/70">
+          <ul className="mt-8 space-y-1 text-sm text-noir/70">
             {order.order_items?.map((it) => (
               <li key={it.id}>{it.quantity} × {it.name} — {it.color} / {it.size}</li>
             ))}

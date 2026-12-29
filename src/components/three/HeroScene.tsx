@@ -37,7 +37,7 @@ function DotField() {
   });
   return (
     <points ref={ref} geometry={geometry}>
-      <pointsMaterial size={0.045} color="#F4F0E8" transparent opacity={0.35} sizeAttenuation />
+      <pointsMaterial size={0.045} color="#151515" transparent opacity={0.35} sizeAttenuation />
     </points>
   );
 }

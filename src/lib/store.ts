@@ -1,10 +1,13 @@
 "use client";
+import { DESIGN_PRICE } from "./custom";
+import { standardColor } from "./brand";
 import { findMotif } from "./motifs";
 import { TSHIRT_PRICE } from "./format";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 export type CartLine = {
+  custom?: import("./custom").Custom;
   key: string; // Variante et motif
   variantId: string;
   productId: string;
@@ -63,8 +66,12 @@ export const useCart = create<CartState>()(
       clear: () => set({ lines: [] }),
       setOpen: (open) => set({ open }),
     }),
-    { name: "bh-cart", partialize: (s) => ({ lines: s.lines }), version: 1,
-      migrate: (saved) => ({ lines: (saved as Pick<CartState, "lines">).lines.map(line => ({ ...line, price: TSHIRT_PRICE })) }),
+    { name: "bh-cart", partialize: (s) => ({ lines: s.lines }), version: 3,
+      migrate: (saved) => ({ lines: (saved as Pick<CartState, "lines">).lines.flatMap(line => {
+        if (line.custom) return [{ ...line, price: DESIGN_PRICE }];
+        const c = standardColor(line.colorName);
+        return c ? [{ ...line, colorName: c.name, colorHex: c.hex, price: TSHIRT_PRICE }] : [];
+      }) }),
     },
   ),
 );

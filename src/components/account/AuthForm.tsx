@@ -43,7 +43,7 @@ export function AuthForm({ next }: { next: string }) {
           {loading ? "…" : mode === "login" ? "Se connecter" : "Envoyer le lien"}
         </button>
       </form>
-      <button onClick={() => { setMsg(null); setMode(mode === "reset" ? "login" : "reset"); }} className="mt-4 text-xs text-ivoire/50 underline-offset-4 hover:underline">
+      <button onClick={() => { setMsg(null); setMode(mode === "reset" ? "login" : "reset"); }} className="mt-4 text-xs text-noir/50 underline-offset-4 hover:underline">
         {mode === "reset" ? "← Retour à la connexion" : "Mot de passe oublié ?"}
       </button>
     </div>

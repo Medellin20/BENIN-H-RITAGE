@@ -15,7 +15,13 @@ export default async function Home() {
     <>
       <Intro />
       <Hero />
-      <Marquee items={["Streetwear culturel premium", "Abomey", "Ganvié", "Tata somba", "Agojie", "Édition 2026", "Coton lourd 240 g"]} />
+      <Marquee
+        items={[
+          "Abomey", "Ouidah", "Porto-Novo", "Allada", "Nikki", "Djougou",
+          "Parakou", "Kétou", "Savè", "Savalou", "Natitingou", "Grand-Popo",
+          "Ganvié", "Cotonou", "Bohicon", "Dassa-Zoumè", "Boukoumbé",
+        ]}
+      />
 
       <section className="mx-auto max-w-[1600px] px-5 py-28 md:px-10 md:py-40">
         <p className="eyebrow mb-10 text-ocre">Manifeste</p>
@@ -31,7 +37,7 @@ export default async function Home() {
             <p className="eyebrow text-ocre">Sélection</p>
             <h2 className="display mt-3 text-4xl md:text-6xl">Pièces signatures</h2>
           </FadeUp>
-          <Link href="/boutique" className="eyebrow border-b border-ivoire/40 pb-1 hover:border-ocre hover:text-ocre">
+          <Link href="/boutique" className="eyebrow border-b border-noir/40 pb-1 hover:border-ocre hover:text-ocre">
             Tout voir ({all.length})
           </Link>
         </div>
@@ -44,7 +50,7 @@ export default async function Home() {
 
       <Story />
 
-      <Showroom products={featured.slice(0, 5)} />
+      {featured.length > 0 && <Showroom products={featured.slice(0, 5)} />}
 
       <section className="mx-auto max-w-[1600px] px-5 py-28 md:px-10">
         <FadeUp>
@@ -68,7 +74,7 @@ export default async function Home() {
             <FadeUp key={n} className="py-14 md:px-10 first:md:pl-0">
               <span className="font-mono text-xs text-ocre">{n}</span>
               <h3 className="display mt-3 text-3xl">{t}</h3>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-ivoire/60">{d}</p>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-noir/60">{d}</p>
             </FadeUp>
           ))}
         </div>

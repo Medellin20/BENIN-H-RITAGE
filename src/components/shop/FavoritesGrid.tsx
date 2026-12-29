@@ -14,7 +14,7 @@ export function FavoritesGrid({ products }: { products: Product[] }) {
     return (
       <div className="py-28 text-center">
         <p className="display text-3xl">Aucun favori pour l&apos;instant.</p>
-        <p className="mt-3 text-sm text-ivoire/60">Touchez le cœur d&apos;une pièce pour la retrouver ici.</p>
+        <p className="mt-3 text-sm text-noir/60">Touchez le cœur d&apos;une pièce pour la retrouver ici.</p>
         <Link href="/boutique" className="btn btn-light mt-8">Explorer la boutique</Link>
       </div>
     );

@@ -32,17 +32,17 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >
-      <Link href={{ pathname: `/produit/${product.slug}`, query: { couleur: active } }} aria-label={`${product.name} · ${motif.label} · Personnaliser`} className="relative block aspect-[4/5] overflow-hidden bg-[radial-gradient(ellipse_at_center,#524c45,#242220)]">
-        <div className="dot-grid absolute inset-0 text-ivoire/[0.05]" />
+      <Link href={{ pathname: `/produit/${product.slug}`, query: { couleur: active } }} aria-label={`${product.name} · ${motif.label} · Personnaliser`} className="relative block aspect-[4/5] overflow-hidden bg-[radial-gradient(ellipse_at_center,#fff,#edecea)]">
+        <div className="dot-grid absolute inset-0 text-noir/[0.05]" />
         <motion.div className="absolute inset-[8%]" animate={{ scale: hover ? 1.05 : 1, rotate: hover ? -1.5 : 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
           <TShirtArt color={active} design={motif.id} view="front" id={`card-${product.id}`} className="drop-shadow-[0_30px_40px_rgba(0,0,0,.5)]" />
         </motion.div>
         <div className="absolute left-3 top-3 flex gap-2">
-          {isNew && <span className="eyebrow bg-ivoire px-2 py-1 text-noir">Nouveau</span>}
-          {product.compare_at_price && <span className="eyebrow bg-bordeaux px-2 py-1">Offre</span>}
-          {stock === 0 && <span className="eyebrow bg-noir px-2 py-1">Épuisé</span>}
+          {isNew && <span className="eyebrow bg-noir px-2 py-1 text-white">Nouveau</span>}
+          {product.compare_at_price && <span className="eyebrow bg-bordeaux text-white px-2 py-1">Offre</span>}
+          {stock === 0 && <span className="eyebrow bg-white px-2 py-1">Épuisé</span>}
         </div>
-        <FavoriteButton productId={product.id} className="absolute right-3 top-3 h-9 w-9 bg-noir/40 backdrop-blur" />
+        <FavoriteButton productId={product.id} className="absolute right-3 top-3 h-9 w-9 bg-white/40 backdrop-blur" />
         <span className="eyebrow absolute bottom-3 left-3 translate-y-3 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
           Personnaliser →
         </span>
@@ -50,7 +50,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
       <div className="mt-4 flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
         <div>
           <h3 className="font-display text-base uppercase tracking-wide">{product.name}</h3>
-          <p className="mt-0.5 text-xs text-ivoire/50">{motif.label}</p>
+          <p className="mt-0.5 text-xs text-noir/50">{motif.label}</p>
         </div>
         <Price amount={product.price} compareAt={product.compare_at_price} className="whitespace-nowrap text-sm" />
       </div>
@@ -62,8 +62,8 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
             title={c.name}
             onMouseEnter={() => setActive(c.hex)}
             onClick={() => setActive(c.hex)}
-            className="h-4 w-4 rounded-full border border-ivoire/30 outline-offset-2 transition-transform hover:scale-125"
-            style={{ background: c.hex, outline: active === c.hex ? "1px solid #F4F0E8" : "none" }}
+            className="h-4 w-4 rounded-full border border-noir/30 outline-offset-2 transition-transform hover:scale-125"
+            style={{ background: c.hex, outline: active === c.hex ? "1px solid #151515" : "none" }}
           />
         ))}
       </div>

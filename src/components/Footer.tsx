@@ -9,7 +9,7 @@ export function Footer() {
   const pathname = usePathname();
   if (pathname.startsWith("/admin")) return null;
   return (
-    <footer className="border-t border-line bg-noir">
+    <footer className="border-t border-line bg-white">
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         <div className="grid grid-cols-1 items-center gap-x-12 border-b border-line py-10 md:grid-cols-2 md:py-14">
           <div>
@@ -22,9 +22,9 @@ export function Footer() {
         <div className="grid gap-10 py-10 lg:grid-cols-4 lg:py-16">
           <div>
             <Link href="/" aria-label="Accueil BENIN HÉRITAGE" className="block w-40 xl:w-48">
-              <Logo className="w-full text-ivoire" />
+              <Logo className="w-full text-noir" />
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-ivoire/75">
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-noir/75">
               Du streetwear inspiré du patrimoine béninois.
             </p>
             <p className="mt-3 flex items-center gap-2 text-sm">
@@ -51,10 +51,10 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-6 text-xs text-ivoire/65">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-6 text-xs text-noir/65">
           <span>© {new Date().getFullYear()} BENIN HÉRITAGE</span>
           <span>Identité visuelle par @Mr_Francegbe</span>
-          <a href="#top" className="flex min-h-11 items-center gap-3 text-ivoire hover:text-ocre">
+          <a href="#top" className="flex min-h-11 items-center gap-3 text-noir hover:text-ocre">
             Haut de page <ArrowUp size={16} aria-hidden />
           </a>
         </div>
@@ -70,7 +70,7 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
       <ul className="space-y-1">
         {links.map(([l, h]) => (
           <li key={h}>
-            <Link href={h} className="inline-flex min-h-9 items-center text-ivoire/80 transition-colors hover:text-ocre">
+            <Link href={h} className="inline-flex min-h-9 items-center text-noir/80 transition-colors hover:text-ocre">
               {l}
             </Link>
           </li>

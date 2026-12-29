@@ -48,12 +48,12 @@ export function Filters({ collections, colors, focusSearch }: { collections: Col
   return (
     <div className={clsx("transition-opacity", pending && "opacity-60")}>
       <div className="flex flex-wrap items-center gap-3">
-        <label className="flex flex-1 items-center gap-3 border border-ivoire/20 px-4 py-2.5 focus-within:border-ocre md:max-w-sm">
+        <label className="flex flex-1 items-center gap-3 border border-noir/20 px-4 py-2.5 focus-within:border-ocre md:max-w-sm">
           <Search size={16} className="opacity-60" />
-          <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher une pièce, un motif…" className="w-full bg-transparent text-sm outline-none placeholder:text-ivoire/40" />
+          <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher une pièce, un motif…" className="w-full bg-transparent text-sm outline-none placeholder:text-noir/40" />
         </label>
-        <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 border border-ivoire/20 px-4 py-2.5 text-sm hover:border-ivoire">
-          <SlidersHorizontal size={16} /> Filtres {activeCount > 0 && <span className="rounded-full bg-bordeaux px-1.5 text-xs">{activeCount}</span>}
+        <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 border border-noir/20 px-4 py-2.5 text-sm hover:border-noir">
+          <SlidersHorizontal size={16} /> Filtres {activeCount > 0 && <span className="rounded-full bg-bordeaux text-white px-1.5 text-xs">{activeCount}</span>}
         </button>
         <div className="flex gap-1 overflow-x-auto">
           <Chip active={!sp.get("collection")} onClick={() => set("collection", null)}>Tout</Chip>
@@ -66,7 +66,7 @@ export function Filters({ collections, colors, focusSearch }: { collections: Col
         <select
           value={sp.get("sort") ?? "new"}
           onChange={(e) => set("sort", e.target.value === "new" ? null : e.target.value)}
-          className="ml-auto border border-ivoire/20 bg-noir px-3 py-2.5 text-sm outline-none"
+          className="ml-auto border border-noir/20 bg-white px-3 py-2.5 text-sm outline-none"
           aria-label="Trier"
         >
           {SORTS.map(([v, l]) => (
@@ -80,7 +80,7 @@ export function Filters({ collections, colors, focusSearch }: { collections: Col
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
             <div className="grid gap-8 border-b border-line py-8 md:grid-cols-4">
               <div>
-                <p className="eyebrow mb-3 text-ivoire/50">Couleur</p>
+                <p className="eyebrow mb-3 text-noir/50">Couleur</p>
                 <div className="flex flex-wrap gap-2">
                   {colors.map((c) => (
                     <button
@@ -88,14 +88,14 @@ export function Filters({ collections, colors, focusSearch }: { collections: Col
                       onClick={() => set("color", c.name)}
                       title={c.name}
                       aria-label={c.name}
-                      className="h-8 w-8 rounded-full border border-ivoire/30"
+                      className="h-8 w-8 rounded-full border border-noir/30"
                       style={{ background: c.hex, outline: sp.get("color") === c.name ? "2px solid #C58B2A" : "none", outlineOffset: 3 }}
                     />
                   ))}
                 </div>
               </div>
               <div>
-                <p className="eyebrow mb-3 text-ivoire/50">Taille disponible</p>
+                <p className="eyebrow mb-3 text-noir/50">Taille disponible</p>
                 <div className="flex flex-wrap gap-1">
                   {SIZES.map((s) => (
                     <Chip key={s} active={sp.get("size") === s} onClick={() => set("size", s)}>{s}</Chip>
@@ -103,7 +103,7 @@ export function Filters({ collections, colors, focusSearch }: { collections: Col
                 </div>
               </div>
               <div>
-                <p className="eyebrow text-ivoire/70">Prix unique · {formatPrice(TSHIRT_PRICE)}</p>
+                <p className="eyebrow text-noir/70">Prix unique · {formatPrice(TSHIRT_PRICE)}</p>
               </div>
               <div className="flex flex-col gap-3">
                 <label className="flex items-center gap-3 text-sm">
@@ -125,7 +125,7 @@ export function Filters({ collections, colors, focusSearch }: { collections: Col
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} className={clsx("whitespace-nowrap border px-3.5 py-2 text-xs uppercase tracking-wider transition-colors", active ? "border-ivoire bg-ivoire text-noir" : "border-ivoire/20 hover:border-ivoire")}>
+    <button onClick={onClick} className={clsx("whitespace-nowrap border px-3.5 py-2 text-xs uppercase tracking-wider transition-colors", active ? "border-noir bg-noir text-white" : "border-noir/20 hover:border-noir")}>
       {children}
     </button>
   );

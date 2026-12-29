@@ -1,5 +1,5 @@
 import { TSHIRT_PRICE } from "./format";
-import { BRAND, SIZES, type Size } from "./brand";
+import { TEE_COLORS, SIZES, type Size } from "./brand";
 import type { Collection, Product, Variant } from "./types";
 
 /**
@@ -31,12 +31,8 @@ type SeedInput = {
 };
 
 const COLOR_BY_KEY = {
-  noir: { name: "Noir Encre", hex: BRAND.noir },
-  ivoire: { name: "Ivoire Calicot", hex: BRAND.ivoire },
-  bordeaux: { name: "Bordeaux Héritage", hex: BRAND.bordeaux },
-  terre: { name: "Terre d'Abomey", hex: BRAND.terre },
-  ocre: { name: "Ocre Dahomey", hex: BRAND.ocre },
-  vert: { name: "Vert Palmeraie", hex: BRAND.vert },
+  noir: TEE_COLORS[0],
+  ivoire: TEE_COLORS[1],
 };
 
 const INPUT: SeedInput[] = [
@@ -50,7 +46,7 @@ const INPUT: SeedInput[] = [
     price: TSHIRT_PRICE,
     collection: "essentiels",
     design: "logo",
-    colors: ["noir", "ivoire", "bordeaux"],
+    colors: ["noir", "ivoire"],
     tags: ["logo", "best-seller"],
     featured: true,
     created_at: "2026-11-02T10:00:00Z",
@@ -65,7 +61,7 @@ const INPUT: SeedInput[] = [
     price: TSHIRT_PRICE,
     collection: "essentiels",
     design: "heritage",
-    colors: ["ivoire", "noir", "vert"],
+    colors: ["noir", "ivoire"],
     tags: ["typographie"],
     created_at: "2026-11-10T10:00:00Z",
   },
@@ -79,7 +75,7 @@ const INPUT: SeedInput[] = [
     price: TSHIRT_PRICE,
     collection: "essentiels",
     design: "dots",
-    colors: ["noir", "ocre", "ivoire"],
+    colors: ["noir", "ivoire"],
     tags: ["motif", "édition limitée"],
     featured: true,
     created_at: "2026-12-01T10:00:00Z",
@@ -94,7 +90,7 @@ const INPUT: SeedInput[] = [
     price: TSHIRT_PRICE,
     collection: "architecture",
     design: "reliefs",
-    colors: ["ivoire", "terre", "noir"],
+    colors: ["noir", "ivoire"],
     tags: ["architecture", "abomey"],
     featured: true,
     created_at: "2026-11-20T10:00:00Z",
@@ -109,7 +105,7 @@ const INPUT: SeedInput[] = [
     price: TSHIRT_PRICE,
     collection: "architecture",
     design: "blocks",
-    colors: ["ivoire", "ocre", "vert"],
+    colors: ["noir", "ivoire"],
     tags: ["motif", "architecture"],
     created_at: "2026-11-15T10:00:00Z",
   },
@@ -123,7 +119,7 @@ const INPUT: SeedInput[] = [
     price: TSHIRT_PRICE,
     collection: "architecture",
     design: "tata",
-    colors: ["terre", "ivoire", "noir"],
+    colors: ["noir", "ivoire"],
     tags: ["architecture", "nord"],
     lowStock: true,
     created_at: "2026-10-28T10:00:00Z",
@@ -138,7 +134,7 @@ const INPUT: SeedInput[] = [
     price: TSHIRT_PRICE,
     collection: "architecture",
     design: "ganvie",
-    colors: ["vert", "noir", "ivoire"],
+    colors: ["noir", "ivoire"],
     tags: ["architecture", "promo"],
     created_at: "2026-10-15T10:00:00Z",
   },
@@ -152,7 +148,7 @@ const INPUT: SeedInput[] = [
     price: TSHIRT_PRICE,
     collection: "royaumes",
     design: "damier",
-    colors: ["ivoire", "noir"],
+    colors: ["noir", "ivoire"],
     tags: ["couleur", "motif"],
     created_at: "2026-12-05T10:00:00Z",
   },
@@ -166,7 +162,7 @@ const INPUT: SeedInput[] = [
     price: TSHIRT_PRICE,
     collection: "royaumes",
     design: "agojie",
-    colors: ["bordeaux", "noir"],
+    colors: ["noir", "ivoire"],
     tags: ["édition limitée", "histoire"],
     featured: true,
     lowStock: true,

@@ -9,13 +9,14 @@ export const BRAND = {
 } as const;
 
 export const TEE_COLORS = [
-  { name: "Noir Encre", hex: BRAND.noir },
-  { name: "Ivoire Calicot", hex: BRAND.ivoire },
-  { name: "Bordeaux Héritage", hex: BRAND.bordeaux },
-  { name: "Terre d'Abomey", hex: BRAND.terre },
-  { name: "Ocre Dahomey", hex: BRAND.ocre },
-  { name: "Vert Palmeraie", hex: BRAND.vert },
+  { name: "Noir", hex: "#000000" },
+  { name: "Blanc", hex: "#FFFFFF" },
 ] as const;
+
+export function standardColor(name: string) {
+  if (/^(noir|noir encre)$/i.test(name)) return TEE_COLORS[0];
+  if (/^(blanc|ivoire calicot)$/i.test(name)) return TEE_COLORS[1];
+}
 
 export const SIZES = ["XS", "S", "M", "L", "XL", "XXL"] as const;
 export type Size = (typeof SIZES)[number];

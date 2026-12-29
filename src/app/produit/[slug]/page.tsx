@@ -28,16 +28,16 @@ export default async function ProductPage({ params, searchParams }: { params: Pa
   return (
     <div className="pt-24 md:pt-28">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav className="mx-auto max-w-[1600px] px-5 pb-6 font-mono text-[0.7rem] text-ivoire/50 md:px-10">
-        <Link href="/boutique" className="hover:text-ivoire">Boutique</Link>
+      <nav className="mx-auto max-w-[1600px] px-5 pb-6 font-mono text-[0.7rem] text-noir/50 md:px-10">
+        <Link href="/boutique" className="hover:text-noir">Boutique</Link>
         {product.collection && (
           <>
             {" / "}
-            <Link href={`/boutique?collection=${product.collection.slug}`} className="hover:text-ivoire">{product.collection.name}</Link>
+            <Link href={`/boutique?collection=${product.collection.slug}`} className="hover:text-noir">{product.collection.name}</Link>
           </>
         )}
         {" / "}
-        <span className="text-ivoire">{product.name}</span>
+        <span className="text-noir">{product.name}</span>
       </nav>
       <ProductView key={product.id + couleur} product={product} initialColor={couleur} />
       <section className="mx-auto max-w-[1600px] px-5 py-24 md:px-10">

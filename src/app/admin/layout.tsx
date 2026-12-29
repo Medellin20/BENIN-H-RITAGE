@@ -16,18 +16,18 @@ const NAV = [
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const { supabase } = await requireAdmin();
   return (
-    <div className="flex min-h-svh bg-[#0d0d0d]">
+    <div className="flex min-h-svh bg-[#ffffff]">
       <aside className="sticky top-0 hidden h-svh w-60 shrink-0 flex-col border-r border-line px-5 py-8 md:flex">
-        <Link href="/admin" className="text-ivoire"><Logo className="w-28" /></Link>
+        <Link href="/admin" className="text-noir"><Logo className="w-28" /></Link>
         <p className="eyebrow mt-3 text-ocre">Admin</p>
         <nav className="mt-10 flex flex-col gap-1">
           {NAV.map(({ href, label, icon: Icon }) => (
-            <Link key={href} href={href} className="flex items-center gap-3 px-3 py-2.5 text-sm text-ivoire/70 hover:bg-ivoire/5 hover:text-ivoire">
+            <Link key={href} href={href} className="flex items-center gap-3 px-3 py-2.5 text-sm text-noir/70 hover:bg-noir/5 hover:text-noir">
               <Icon size={16} /> {label}
             </Link>
           ))}
         </nav>
-        <Link href="/" className="mt-auto flex items-center gap-3 px-3 py-2.5 text-sm text-ivoire/50 hover:text-ivoire">
+        <Link href="/" className="mt-auto flex items-center gap-3 px-3 py-2.5 text-sm text-noir/50 hover:text-noir">
           <Store size={16} /> Voir la boutique
         </Link>
       </aside>

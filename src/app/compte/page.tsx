@@ -33,14 +33,14 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
         <section className="md:col-span-8">
           <h2 className="display mb-6 text-2xl">Mes commandes</h2>
           {!orders?.length ? (
-            <p className="text-sm text-ivoire/60">Aucune commande pour le moment. <Link href="/boutique" className="text-ocre underline">Découvrir la boutique</Link></p>
+            <p className="text-sm text-noir/60">Aucune commande pour le moment. <Link href="/boutique" className="text-ocre underline">Découvrir la boutique</Link></p>
           ) : (
             <ul className="divide-y divide-line border-y border-line">
               {(orders as Order[]).map((o) => (
                 <li key={o.id}>
-                  <Link href={`/compte/commandes/${o.id}`} className="flex flex-wrap items-center justify-between gap-4 py-5 hover:bg-ivoire/[0.03]">
+                  <Link href={`/compte/commandes/${o.id}`} className="flex flex-wrap items-center justify-between gap-4 py-5 hover:bg-noir/[0.03]">
                     <span className="font-mono text-sm">{o.order_number}</span>
-                    <span className="text-sm text-ivoire/60">{formatDate(o.created_at)}</span>
+                    <span className="text-sm text-noir/60">{formatDate(o.created_at)}</span>
                     <span className="eyebrow">{STATUS_LABEL[o.status]}</span>
                     <span className="text-sm">{formatPrice(o.total, o.currency)}</span>
                   </Link>

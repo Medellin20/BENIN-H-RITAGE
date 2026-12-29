@@ -25,7 +25,7 @@ export function CollectionTile({ collection, index }: { collection: Collection; 
           <Image src={`/motifs/${look.art}.webp`} alt="" fill unoptimized className="object-contain" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-noir/85 via-noir/10 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-6">
+        <div className="absolute inset-x-0 bottom-0 p-6 text-white">
           <span className="font-mono text-xs text-ivoire/60">0{index + 1}</span>
           <h3 className="display mt-2 text-4xl">{collection.name}</h3>
           <p className="mt-2 max-w-xs text-sm text-ivoire/70">{collection.description}</p>

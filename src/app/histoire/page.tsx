@@ -21,12 +21,12 @@ export default function Histoire() {
   return (
     <>
       <section className="grain relative flex min-h-svh flex-col justify-end overflow-hidden px-5 pb-16 pt-40 md:px-10">
-        <div className="dot-grid absolute inset-0 text-ivoire/[0.06]" />
+        <div className="dot-grid absolute inset-0 text-noir/[0.06]" />
         <p className="eyebrow relative text-ocre">Notre héritage</p>
         <h1 className="display relative mt-6 text-[16vw] leading-[0.82] md:text-[11vw]">
           Une marque<br />née d&apos;un point.
         </h1>
-        <p className="relative mt-10 max-w-xl text-ivoire/70">
+        <p className="relative mt-10 max-w-xl text-noir/70">
           BENIN HÉRITAGE célèbre le patrimoine béninois à travers une expression contemporaine : une marque de streetwear culturel premium.
         </p>
       </section>
@@ -49,12 +49,12 @@ export default function Histoire() {
             <FadeUp key={y} delay={i * 0.03}>
               <li className="grid gap-2 py-7 md:grid-cols-12">
                 <span className="display text-3xl text-ocre md:col-span-3">{y}</span>
-                <span className="text-ivoire/75 md:col-span-8 md:text-lg">{t}</span>
+                <span className="text-noir/75 md:col-span-8 md:text-lg">{t}</span>
               </li>
             </FadeUp>
           ))}
         </ol>
-        <p className="mt-6 text-xs text-ivoire/40">Les motifs BENIN HÉRITAGE proposent une lecture graphique de ces références, jamais une reproduction.</p>
+        <p className="mt-6 text-xs text-noir/40">Les motifs BENIN HÉRITAGE proposent une lecture graphique de ces références, jamais une reproduction.</p>
       </section>
 
       <section className="bg-ivoire py-28 text-noir">

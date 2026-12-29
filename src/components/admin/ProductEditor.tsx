@@ -3,7 +3,7 @@ import { TSHIRT_PRICE } from "@/lib/format";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Trash2, Upload } from "lucide-react";
-import { SIZES, TEE_COLORS } from "@/lib/brand";
+import { SIZES, standardColor, TEE_COLORS } from "@/lib/brand";
 import { motifs, shirtMotif } from "@/lib/motifs";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { deleteProduct, saveProduct, type VariantInput } from "@/app/admin/actions";
@@ -36,14 +36,14 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
   const [design, setDesign] = useState(product?.design ?? "logo");
   const [uploading, setUploading] = useState(false);
 
-  const initialColors = product ? [...new Set(product.variants.map((v) => v.color_name))] : ["Noir Encre", "Ivoire Calicot"];
+  const initialColors = product ? [...new Set(product.variants.map((v) => v.color_name).filter(standardColor))] : ["Noir", "Blanc"];
   const [colors, setColors] = useState<string[]>(initialColors);
   const [stock, setStock] = useState<Record<string, number>>(() => {
     const m: Record<string, number> = {};
     product?.variants.forEach((v) => (m[`${v.color_name}|${v.size}`] = v.stock));
     return m;
   });
-  const hexOf = (name: string) => TEE_COLORS.find((c) => c.name === name)?.hex ?? product?.variants.find((v) => v.color_name === name)?.color_hex ?? "#0A0A0A";
+  const hexOf = (name: string) => standardColor(name)?.hex ?? product?.variants.find((v) => v.color_name === name)?.color_hex ?? "#0A0A0A";
 
   const previewColor = hexOf(colors[0] ?? "Noir Encre");
   const previewMotif = shirtMotif(design, previewColor);
@@ -117,7 +117,7 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
           <div className="grid grid-cols-2 gap-4">
             <Field label="Slug (URL)"><input name="slug" defaultValue={product?.slug} placeholder="auto" className="input font-mono" /></Field>
             <Field label="Collection">
-              <select name="collection_id" defaultValue={product?.collection_id ?? ""} className="input bg-noir">
+              <select name="collection_id" defaultValue={product?.collection_id ?? ""} className="input bg-white">
                 <option value="">—</option>
                 {collections.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
@@ -139,7 +139,7 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
 
         <div className="space-y-4">
           <Field label="Motif par défaut en boutique">
-            <select value={previewMotif.id} onChange={(e) => setDesign(e.target.value)} className="input bg-noir">
+            <select value={previewMotif.id} onChange={(e) => setDesign(e.target.value)} className="input bg-white">
               {motifs.filter(m => shirtMotif(m.id, previewColor).id === m.id).map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
             </select>
           </Field>
@@ -150,10 +150,10 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
                 <div key={src} className="group relative aspect-square bg-ink-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt="" className="h-full w-full object-cover" />
-                  <button type="button" onClick={() => setImages((im) => im.filter((x) => x !== src))} className="absolute right-1 top-1 hidden bg-noir/80 p-1 group-hover:block" aria-label="Retirer"><Trash2 size={12} /></button>
+                  <button type="button" onClick={() => setImages((im) => im.filter((x) => x !== src))} className="absolute right-1 top-1 hidden bg-white/80 p-1 group-hover:block" aria-label="Retirer"><Trash2 size={12} /></button>
                 </div>
               ))}
-              <label className="grid aspect-square cursor-pointer place-items-center border border-dashed border-ivoire/25 text-ivoire/50 hover:border-ocre">
+              <label className="grid aspect-square cursor-pointer place-items-center border border-dashed border-noir/25 text-noir/50 hover:border-ocre">
                 {uploading ? "…" : <Upload size={18} />}
                 <input type="file" accept="image/*" multiple className="hidden" onChange={onUpload} />
               </label>
@@ -164,18 +164,19 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
 
       <div className="mt-10 border border-line p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="eyebrow text-ivoire/50">Couleurs & stock par taille</p>
+          <p className="eyebrow text-noir/50">Couleurs & stock par taille</p>
           <div className="flex flex-wrap gap-2">
             {TEE_COLORS.map((c) => {
-              const on = colors.includes(c.name);
+              const key = initialColors.find(n => standardColor(n) === c) ?? c.name;
+              const on = colors.includes(key);
               return (
                 <button
                   type="button"
                   key={c.name}
-                  onClick={() => setColors((cs) => (on ? cs.filter((x) => x !== c.name) : [...cs, c.name]))}
-                  className={`flex items-center gap-2 border px-3 py-1.5 text-xs ${on ? "border-ivoire" : "border-ivoire/15 opacity-50"}`}
+                  onClick={() => setColors((cs) => (on ? cs.filter((x) => x !== key) : [...cs, key]))}
+                  className={`flex items-center gap-2 border px-3 py-1.5 text-xs ${on ? "border-noir" : "border-noir/15 opacity-50"}`}
                 >
-                  <span className="h-3 w-3 rounded-full border border-ivoire/30" style={{ background: c.hex }} /> {c.name}
+                  <span className="h-3 w-3 rounded-full border border-noir/30" style={{ background: c.hex }} /> {c.name}
                 </button>
               );
             })}
@@ -187,7 +188,7 @@ export function ProductEditor({ product, collections }: { product?: DbProduct; c
             <tbody>
               {colors.map((c) => (
                 <tr key={c}>
-                  <td className="whitespace-nowrap"><span className="mr-2 inline-block h-3 w-3 rounded-full align-middle" style={{ background: hexOf(c) }} />{c}</td>
+                  <td className="whitespace-nowrap"><span className="mr-2 inline-block h-3 w-3 rounded-full align-middle" style={{ background: hexOf(c) }} />{standardColor(c)?.name}</td>
                   {SIZES.map((s) => (
                     <td key={s}>
                       <input
@@ -216,7 +217,7 @@ function confirmDelete(id: string) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="eyebrow mb-2 block text-ivoire/50">{label}</span>
+      <span className="eyebrow mb-2 block text-noir/50">{label}</span>
       {children}
     </label>
   );

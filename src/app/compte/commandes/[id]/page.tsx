@@ -16,10 +16,10 @@ export default async function CommandeDetail({ params }: { params: Promise<{ id:
   const o = data as Order;
   return (
     <div className="mx-auto max-w-[1000px] px-5 pb-28 pt-32 md:px-10 md:pt-40">
-      <Link href="/compte" className="eyebrow text-ivoire/50 hover:text-ivoire">← Mon compte</Link>
+      <Link href="/compte" className="eyebrow text-noir/50 hover:text-noir">← Mon compte</Link>
       <h1 className="select-all display mt-6 text-4xl md:text-6xl">{o.order_number}</h1>
       <CopyOrderNumber key={o.order_number} number={o.order_number} />
-      <p className="mt-2 text-sm text-ivoire/60">Passée le {formatDate(o.created_at)}</p>
+      <p className="mt-2 text-sm text-noir/60">Passée le {formatDate(o.created_at)}</p>
       <div className="mt-12"><OrderTimeline status={o.status} events={o.order_events} /></div>
       {o.tracking_number && <p className="mt-6 text-sm">N° de suivi transporteur : <span className="font-mono">{o.tracking_number}</span></p>}
       <OrderItems order={o} />

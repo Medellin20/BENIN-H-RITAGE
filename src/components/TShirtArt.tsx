@@ -7,6 +7,7 @@ export const TEE_PATH =
   "M140 28C158 48 242 48 260 28L338 56C356 63 370 74 380 90L404 150C407 158 403 166 396 169L346 188C339 191 331 187 328 180L318 156V418C318 426 312 432 304 432H96C88 432 82 426 82 418V156L72 180C69 187 61 191 54 188L4 169C-3 166 -7 158 -4 150L20 90C30 74 44 63 62 56Z";
 
 type Props = {
+  artwork?: import("@/lib/custom").Artwork;
   color: string;
   design: string;
   view?: "front" | "back" | "detail";
@@ -15,7 +16,7 @@ type Props = {
 };
 
 /** Rendu vectoriel procédural d'un T-shirt — sert de visuel quand aucune photo n'est fournie. */
-export function TShirtArt({ color, design, view = "front", className, id = "t" }: Props) {
+export function TShirtArt({ artwork, color, design, view = "front", className, id = "t" }: Props) {
   const ink = inkFor(color);
   const uid = `${id}-${design}-${color.replace("#", "")}-${view}`;
   const motif = view !== "back" && findMotif(design);
@@ -40,7 +41,8 @@ export function TShirtArt({ color, design, view = "front", className, id = "t" }
       </defs>
       <path d={TEE_PATH} fill={color} />
       <g clipPath={`url(#cl-${uid})`}>
-        {motif ? <image href={`/motifs/${motif.id}.webp`} {...printArea} /> : <g
+        {artwork ? (artwork.image && <image href={artwork.image} x={200-artwork.width/2} y={artwork.top}
+          width={artwork.width} height={artwork.width} preserveAspectRatio="xMidYMid meet" />) : motif ? <image href={`/motifs/${motif.id}.webp`} {...printArea} /> : <g
           transform={view === "back" ? "translate(100 60)" : "translate(130 112) scale(.7)"}
           dangerouslySetInnerHTML={{ __html: print }}
         />}

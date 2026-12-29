@@ -10,6 +10,7 @@ import { useHydrated } from "./useHydrated";
 import clsx from "clsx";
 
 const NAV = [
+  { href: "/design", label: "Design" },
   { href: "/boutique", label: "Boutique" },
   { href: "/boutique?collection=architecture", label: "Architecture" },
   { href: "/boutique?collection=royaumes", label: "Royaumes" },
@@ -57,13 +58,13 @@ export function Header() {
       <header
         className={clsx(
           "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-          overHero ? "bg-transparent py-6" : "border-b border-line bg-noir/85 py-3 backdrop-blur-xl",
+          overHero ? "bg-transparent py-6" : "border-b border-line bg-white/85 py-3 backdrop-blur-xl",
         )}
       >
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 md:px-10">
-          <nav className="hidden flex-1 items-center gap-8 lg:flex">
+          <nav className="hidden items-center gap-4 lg:flex xl:gap-7">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="group relative text-[0.78rem] uppercase tracking-[0.14em] text-ivoire/80 hover:text-ivoire">
+              <Link key={n.href} href={n.href} className="group relative text-[0.78rem] uppercase tracking-[0.14em] text-noir/80 hover:text-noir">
                 {n.label}
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-ocre transition-all duration-500 group-hover:w-full" />
               </Link>
@@ -74,10 +75,10 @@ export function Header() {
               <Menu size={22} />
             </button>
           </div>
-          <Link href="/" aria-label="BENIN HÉRITAGE — accueil" className="text-ivoire">
+          <Link href="/" aria-label="BENIN HÉRITAGE — accueil" className="text-noir lg:order-first lg:w-36">
             <Logo className={clsx("transition-all duration-500", overHero ? "h-12 w-[118px]" : "h-10 w-[110px]")} />
           </Link>
-          <div className="flex flex-1 items-center justify-end gap-4 md:gap-6">
+          <div className="flex flex-1 items-center justify-end lg:w-36 lg:flex-none gap-4 md:gap-6">
             <Link href="/boutique?focus=search" aria-label="Rechercher" className="hidden md:block">
               <Search size={19} strokeWidth={1.6} />
             </Link>
@@ -96,7 +97,7 @@ export function Header() {
       <AnimatePresence>
         {menu && (
           <motion.div
-            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-noir px-6 py-6"
+            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-white px-6 py-6"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -128,7 +129,7 @@ export function Header() {
 
 function Badge({ n }: { n: number }) {
   return (
-    <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-bordeaux px-1 text-[0.6rem] font-semibold text-ivoire">
+    <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-bordeaux text-white px-1 text-[0.6rem] font-semibold">
       {n}
     </span>
   );

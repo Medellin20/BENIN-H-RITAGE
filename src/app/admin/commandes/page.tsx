@@ -40,22 +40,22 @@ export default async function Commandes({ searchParams }: { searchParams: Promis
       </form>
       <nav aria-label="Statut" className="mt-5 flex flex-wrap gap-2">
         {FILTERS.map(f => (
-          <Link key={f} href={url(f)} className={`border px-3 py-2 text-sm ${status === f ? "border-ivoire bg-ivoire text-noir" : "border-line"}`}>
+          <Link key={f} href={url(f)} className={`border px-3 py-2 text-sm ${status === f ? "border-noir bg-noir text-white" : "border-line"}`}>
             {f === "all" ? "Toutes" : STATUS_LABEL[f]}
           </Link>
         ))}
       </nav>
       {error ? <p role="alert" className="mt-8 text-ocre">Impossible de charger les commandes. Vérifiez les droits Supabase de l’administration.</p> : (
         <>
-          <p className="my-5 text-sm text-ivoire/60">{count} commande{count === 1 ? "" : "s"} · Heure du Bénin</p>
+          <p className="my-5 text-sm text-noir/60">{count} commande{count === 1 ? "" : "s"} · Heure du Bénin</p>
           <ul className="divide-y divide-line border-y border-line">
             {rows.map(o => (
               <li key={o.id}>
                 <Link href={`/admin/commandes/${o.id}`} className="grid gap-3 py-5 text-sm [overflow-wrap:anywhere] hover:bg-white/5 lg:grid-cols-[1fr_1.25fr_1.6fr_1fr]">
-                  <div><strong className="font-mono text-ocre">{o.order_number}</strong><p className="mt-1 text-ivoire/70">{formatOrderDate(o.created_at)}</p></div>
-                  <div><strong>{o.shipping_address?.full_name}</strong><p>{o.shipping_address?.phone}</p><p className="text-ivoire/70">{o.email}</p><p>{o.shipping_address?.city}</p></div>
+                  <div><strong className="font-mono text-ocre">{o.order_number}</strong><p className="mt-1 text-noir/70">{formatOrderDate(o.created_at)}</p></div>
+                  <div><strong>{o.shipping_address?.full_name}</strong><p>{o.shipping_address?.phone}</p><p className="text-noir/70">{o.email}</p><p>{o.shipping_address?.city}</p></div>
                   <div className="space-y-2">{o.order_items?.map(it => (
-                    <div key={it.id}>{it.quantity} × {it.name}<p className="text-ivoire/70">{it.color} · {it.size}</p></div>
+                    <div key={it.id}>{it.quantity} × {it.name}<p className="text-noir/70">{it.color} · {it.size}</p></div>
                   ))}</div>
                   <div className="lg:text-right"><strong>{formatPrice(o.total, o.currency)}</strong><p>{STATUS_LABEL[o.status]}</p><p className="mt-2 text-ocre">Voir le détail →</p></div>
                 </Link>

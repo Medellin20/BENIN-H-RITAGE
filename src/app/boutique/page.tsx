@@ -27,9 +27,9 @@ export default async function Boutique({ searchParams }: { searchParams: SP }) {
         <div>
           <p className="eyebrow text-ocre">{current ? "Collection" : "Boutique"}</p>
           <h1 className="display mt-3 text-5xl md:text-8xl">{current?.name ?? "Tout voir"}</h1>
-          {current?.description && <p className="mt-4 max-w-lg text-sm text-ivoire/60">{current.description}</p>}
+          {current?.description && <p className="mt-4 max-w-lg text-sm text-noir/60">{current.description}</p>}
         </div>
-        <p className="font-mono text-xs text-ivoire/50">
+        <p className="font-mono text-xs text-noir/50">
           {products.length} pièce{products.length > 1 ? "s" : ""}
         </p>
       </header>
@@ -37,7 +37,7 @@ export default async function Boutique({ searchParams }: { searchParams: SP }) {
       {products.length === 0 ? (
         <div className="py-32 text-center">
           <p className="display text-3xl">Aucune pièce ne correspond.</p>
-          <p className="mt-3 text-sm text-ivoire/60">Essayez d&apos;élargir vos filtres.</p>
+          <p className="mt-3 text-sm text-noir/60">Essayez d&apos;élargir vos filtres.</p>
         </div>
       ) : (
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-14 md:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">

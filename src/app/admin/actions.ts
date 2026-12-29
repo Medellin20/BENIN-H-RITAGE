@@ -4,7 +4,7 @@ import { TSHIRT_PRICE } from "@/lib/format";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
-import { SIZES } from "@/lib/brand";
+import { SIZES, standardColor } from "@/lib/brand";
 import type { OrderStatus } from "@/lib/types";
 
 const slugify = (s: string) =>
@@ -62,10 +62,10 @@ export async function saveProduct(input: {
     id = data.id;
   }
 
-  const clean = input.variants.filter((v) => v.color_name && (SIZES as readonly string[]).includes(v.size));
+  const clean = input.variants.filter((v) => standardColor(v.color_name) && (SIZES as readonly string[]).includes(v.size));
   const { data: existing } = await supabase.from("product_variants").select("id, color_name, size").eq("product_id", id);
   const keep = new Set(clean.map((v) => `${v.color_name}|${v.size}`));
-  const toDelete = (existing ?? []).filter((e) => !keep.has(`${e.color_name}|${e.size}`)).map((e) => e.id);
+  const toDelete = (existing ?? []).filter((e) => standardColor(e.color_name) && !keep.has(`${e.color_name}|${e.size}`)).map((e) => e.id);
   if (toDelete.length) await supabase.from("product_variants").delete().in("id", toDelete);
   if (clean.length) {
     const { error } = await supabase.from("product_variants").upsert(

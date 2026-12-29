@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -16,7 +17,7 @@ import clsx from "clsx";
 
 const TeeViewer = dynamic(() => import("../three/TeeViewer"), {
   ssr: false,
-  loading: () => <div className="grid h-full place-items-center"><span className="h-3 w-3 animate-ping rounded-full bg-ivoire" /></div>,
+  loading: () => <div className="grid h-full place-items-center"><span className="h-3 w-3 animate-ping rounded-full bg-noir" /></div>,
 });
 
 function ProductScene({ product, color }: { product: Product; color: string }) {
@@ -137,8 +138,8 @@ export function ProductView({ product, initialColor }: { product: Product; initi
     <div className="mx-auto grid max-w-[1600px] gap-10 px-5 md:grid-cols-12 md:px-10">
       {/* Galerie */}
       <div className="min-w-0 md:col-span-7">
-        <div className="relative aspect-square overflow-hidden bg-[radial-gradient(ellipse_at_center,#59544d,#292724)] md:aspect-[5/5.2]">
-          <div className="dot-grid absolute inset-0 text-ivoire/[0.05]" />
+        <div className="relative aspect-square overflow-hidden bg-[radial-gradient(ellipse_at_center,#fff,#edecea)] md:aspect-[5/5.2]">
+          <div className="dot-grid absolute inset-0 text-noir/[0.05]" />
           <AnimatePresence mode="wait">
             <motion.div
               key={view + (view === "3d" ? "" : color.hex)}
@@ -160,15 +161,15 @@ export function ProductView({ product, initialColor }: { product: Product; initi
             </motion.div>
           </AnimatePresence>
           {view === "3d" && (
-            <span className="eyebrow pointer-events-none absolute left-4 top-4 flex items-center gap-2 text-ivoire/60">
+            <span className="eyebrow pointer-events-none absolute left-4 top-4 flex items-center gap-2 text-noir/60">
               <Rotate3d size={14} /> Glisser pour tourner à 360°
             </span>
           )}
           <button type="button" aria-haspopup="dialog" onClick={() => preview.current?.showModal()}
-            className="absolute bottom-3 right-3 flex min-h-11 items-center gap-2 border border-white/20 bg-noir/85 px-3 text-sm">
+            className="absolute bottom-3 right-3 flex min-h-11 items-center gap-2 border border-white/20 bg-white/85 px-3 text-sm">
             <Expand size={16} /> {view.startsWith("img-") ? "Voir la photo" : "Voir le motif"}
           </button>
-          <dialog ref={preview} aria-label="Aperçu agrandi" className="fixed inset-0 m-auto w-[94vw] max-w-3xl bg-ink-2 text-ivoire backdrop:bg-black/85">
+          <dialog ref={preview} aria-label="Aperçu agrandi" className="fixed inset-0 m-auto w-[94vw] max-w-3xl bg-ink-2 text-noir backdrop:bg-black/85">
             <div className="flex items-center justify-between gap-2 px-4 py-2">
               <p>{view.startsWith("img-") ? product.name : motif.label}</p>
               <button type="button" aria-label="Fermer l’aperçu" className="grid h-11 w-11 shrink-0 place-items-center" onClick={() => preview.current?.close()}><X size={22} /></button>
@@ -181,7 +182,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
               )}
             </div>
           </dialog>
-          <FavoriteButton productId={product.id} className="absolute right-4 top-4 h-11 w-11 bg-noir/50 backdrop-blur" />
+          <FavoriteButton productId={product.id} className="absolute right-4 top-4 h-11 w-11 bg-white/50 backdrop-blur" />
         </div>
         <section aria-label="Personnalisation" className="mt-4 border-y border-line py-3">
           <div className="flex items-center justify-between gap-2">
@@ -199,11 +200,11 @@ export function ProductView({ product, initialColor }: { product: Product; initi
               ))}
             </div>
           </div>
-          <p className="mt-2 text-xs text-ivoire/70">Logos {ink === "blanc" ? "blancs" : "noirs"} pour le t-shirt {color.name} · Illustrations en couleur</p>
+          <p className="mt-2 text-xs text-noir/70">Logos {ink === "blanc" ? "blancs" : "noirs"} pour le t-shirt {color.name} · Illustrations en couleur</p>
           <div ref={strip} className="mt-3 flex snap-x gap-2 overflow-x-auto pb-2">
             {[first, ...[...suggested, ...illustrations].filter(m => m.id !== first.id)].map(m => (
               <button key={m.id} type="button" aria-label={m.label} title={m.label} aria-pressed={motifId === m.id}
-                className={clsx("relative h-24 w-20 shrink-0 snap-start border-2 p-1", motifId === m.id ? "border-ocre" : "border-transparent hover:border-ivoire/60")}
+                className={clsx("relative h-24 w-20 shrink-0 snap-start border-2 p-1", motifId === m.id ? "border-ocre" : "border-transparent hover:border-noir/60")}
                 style={{ backgroundColor: color.hex }}
                 onClick={() => {
                   setSelection(m.id);
@@ -212,7 +213,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
                   setError(null);
                 }}>
                 <Image src={`/motifs/${m.id}-mini.webp`} alt="" loading="eager" unoptimized fill className="object-contain p-1" />
-                {motifId === m.id && <Check size={18} className="absolute right-0 top-0 bg-ocre text-noir" />}
+                {motifId === m.id && <Check size={18} className="absolute right-0 top-0 bg-ocre text-white" />}
               </button>
             ))}
           </div>
@@ -222,7 +223,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
             <button
               title={t.label} key={t.key}
               onClick={() => setView(t.key)}
-              className={clsx("relative h-20 w-20 shrink-0 overflow-hidden border bg-ink-2 transition-colors", view === t.key ? "border-ivoire" : "border-transparent hover:border-ivoire/40")}
+              className={clsx("relative h-20 w-20 shrink-0 overflow-hidden border bg-ink-2 transition-colors", view === t.key ? "border-noir" : "border-transparent hover:border-noir/40")}
             >
               {t.key === "3d" ? (
                 <span className="display grid h-full place-items-center text-sm">360°</span>
@@ -244,12 +245,12 @@ export function ProductView({ product, initialColor }: { product: Product; initi
         <div className="md:sticky md:top-28">
           <p className="eyebrow text-ocre">{product.collection?.name} · REF. {product.slug.toUpperCase().slice(0, 10)}</p>
           <h1 className="display mt-3 text-5xl md:text-7xl">{product.name}</h1>
-          <p className="mt-3 text-sm text-ivoire/60">{product.subtitle}</p>
+          <p className="mt-3 text-sm text-noir/60">{product.subtitle}</p>
           <Price amount={product.price} compareAt={product.compare_at_price} className="mt-6 block text-2xl" />
 
           <div className="mt-10">
-            <p className="eyebrow mb-3 text-ivoire/50">
-              Couleur — <span className="text-ivoire">{color.name}</span>
+            <p className="eyebrow mb-3 text-noir/50">
+              Couleur — <span className="text-noir">{color.name}</span>
             </p>
             <div className="flex gap-3">
               {colors.map((c) => (
@@ -264,17 +265,21 @@ export function ProductView({ product, initialColor }: { product: Product; initi
                     if (view !== "3d") setView("front");
                     setSize(null);
                   }}
-                  className="h-10 w-10 rounded-full border border-ivoire/30 transition-transform hover:scale-110"
-                  style={{ background: c.hex, outline: c.hex === color.hex ? "1px solid #F4F0E8" : "none", outlineOffset: 4 }}
+                  className="h-10 w-10 rounded-full border border-noir/30 transition-transform hover:scale-110"
+                  style={{ background: c.hex, outline: c.hex === color.hex ? "1px solid #151515" : "none", outlineOffset: 4 }}
                 />
               ))}
             </div>
           </div>
 
+          <Link href="/design" className="mt-5 block text-sm font-medium text-bordeaux underline underline-offset-4">
+            Autre couleur ou logo personnel ? Créer mon design →
+          </Link>
+
           <div className="mt-8">
             <div className="mb-3 flex items-center justify-between">
-              <p className="eyebrow text-ivoire/50">Taille</p>
-              <a href="/aide#tailles" className="flex items-center gap-1 text-xs text-ivoire/60 underline-offset-4 hover:underline">
+              <p className="eyebrow text-noir/50">Taille</p>
+              <a href="/aide#tailles" className="flex items-center gap-1 text-xs text-noir/60 underline-offset-4 hover:underline">
                 <Ruler size={13} /> Guide des tailles
               </a>
             </div>
@@ -293,8 +298,8 @@ export function ProductView({ product, initialColor }: { product: Product; initi
                     }}
                     className={clsx(
                       "relative border py-3 text-sm transition-colors",
-                      size === s ? "border-ivoire bg-ivoire text-noir" : "border-ivoire/20 hover:border-ivoire",
-                      out && "cursor-not-allowed text-ivoire/25 line-through hover:border-ivoire/20",
+                      size === s ? "border-noir bg-noir text-white" : "border-noir/20 hover:border-noir",
+                      out && "cursor-not-allowed text-noir/25 line-through hover:border-noir/20",
                     )}
                   >
                     {s}
@@ -304,14 +309,14 @@ export function ProductView({ product, initialColor }: { product: Product; initi
             </div>
             <p className="mt-3 h-4 text-xs">
               {variant && stock > 0 && stock <= 5 && <span className="text-ocre">Plus que {stock} en stock</span>}
-              {variant && stock > 5 && <span className="text-ivoire/50">En stock · expédié sous 48 h</span>}
+              {variant && stock > 5 && <span className="text-noir/50">En stock · expédié sous 48 h</span>}
               {error && <span className="text-[#e0566f]">{error}</span>}
             </p>
           </div>
 
           <p className="mt-4 text-sm">Motif choisi · {motif.label}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <div className="flex items-center border border-ivoire/20">
+            <div className="flex items-center border border-noir/20">
               <button className="px-3 py-4" aria-label="Diminuer" onClick={() => setQty((q) => Math.max(1, q - 1))}>
                 <Minus size={14} />
               </button>
@@ -329,7 +334,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
             </button>
           </div>
 
-          <ul className="mt-8 grid grid-cols-3 gap-3 text-[0.7rem] text-ivoire/60">
+          <ul className="mt-8 grid grid-cols-3 gap-3 text-[0.7rem] text-noir/60">
             <li className="flex flex-col items-start gap-2 border border-line p-3"><Truck size={16} /> Livraison offerte dès 50 000 FCFA</li>
             <li className="flex flex-col items-start gap-2 border border-line p-3"><ShieldCheck size={16} /> Dépôt MoMo</li>
             <li className="flex flex-col items-start gap-2 border border-line p-3"><Rotate3d size={16} /> Retours sous 14 jours</li>
@@ -361,7 +366,7 @@ function Accordion({ title, children, defaultOpen }: { title: string; children: 
       <AnimatePresence initial={false}>
         {open && (
           <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
-            <p className="pb-5 text-sm leading-relaxed text-ivoire/65">{children}</p>
+            <p className="pb-5 text-sm leading-relaxed text-noir/65">{children}</p>
           </motion.div>
         )}
       </AnimatePresence>

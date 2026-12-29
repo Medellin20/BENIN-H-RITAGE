@@ -14,9 +14,9 @@ export function OrderTimeline({ status, events = [], light }: { status: OrderSta
         const ev = events.find((e) => e.status === s);
         return (
           <li key={s} className="relative">
-            <div className={clsx("h-[3px]", done ? "bg-ocre" : light ? "bg-noir/10" : "bg-ivoire/10")} />
+            <div className={clsx("h-[3px]", done ? "bg-ocre" : light ? "bg-white/10" : "bg-noir/10")} />
             <div className="mt-3 flex items-center gap-2">
-              <span className={clsx("grid h-5 w-5 place-items-center rounded-full", done ? "bg-ocre text-noir" : light ? "border border-noir/20" : "border border-ivoire/20")}>
+              <span className={clsx("grid h-5 w-5 place-items-center rounded-full", done ? "bg-ocre text-white" : light ? "border border-white/20" : "border border-noir/20")}>
                 {done && <Check size={12} />}
               </span>
               <span className={clsx("text-xs font-medium", !done && "opacity-40")}>{STATUS_LABEL[s]}</span>

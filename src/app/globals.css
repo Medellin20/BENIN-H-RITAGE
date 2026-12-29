@@ -2,13 +2,13 @@
 
 @theme {
   --color-noir: #0a0a0a;
-  --color-ivoire: #f4f0e8;
+  --color-ivoire: #fff;
   --color-bordeaux: #700820;
   --color-terre: #9a4a2b;
-  --color-ocre: #c58b2a;
+  --color-ocre: #976315;
   --color-vert: #1e4a36;
-  --color-ink-2: #1a1a1a;
-  --color-line: rgb(244 240 232 / 0.12);
+  --color-ink-2: #f6f5f3;
+  --color-line: rgb(10 10 10 / 0.12);
 
   --font-display: var(--font-archivo-black), "Archivo Black", Impact, sans-serif;
   --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
@@ -25,8 +25,8 @@
 
 @layer base {
   html {
-    background: var(--color-noir);
-    color: var(--color-ivoire);
+    background: white;
+    color: var(--color-noir);
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
   }
@@ -71,16 +71,16 @@
     transition: background-color 0.4s var(--ease-premium), color 0.4s var(--ease-premium), transform 0.4s var(--ease-premium);
   }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-light { background: var(--color-ivoire); color: var(--color-noir); }
+  .btn-light { background: var(--color-noir); color: white; }
   .btn-light:hover:not(:disabled) { background: var(--color-ocre); }
   .btn-dark { background: var(--color-noir); color: var(--color-ivoire); }
   .btn-dark:hover:not(:disabled) { background: var(--color-bordeaux); }
   .btn-outline { border: 1px solid currentColor; }
-  .btn-outline:hover:not(:disabled) { background: var(--color-ivoire); color: var(--color-noir); }
+  .btn-outline:hover:not(:disabled) { background: var(--color-noir); color: white; }
   .input {
     width: 100%;
     background: transparent;
-    border: 1px solid rgb(244 240 232 / 0.2);
+    border: 1px solid rgb(10 10 10 / 0.2);
     padding: 0.85rem 1rem;
     font-size: 0.9rem;
     color: inherit;
@@ -101,7 +101,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .admin-table th { text-align: left; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.55; font-weight: 400; padding: 0.75rem 1rem; }
-  .admin-table td { padding: 0.9rem 1rem; border-top: 1px solid rgb(244 240 232 / 0.08); font-size: 0.875rem; }
+  .admin-table td { padding: 0.9rem 1rem; border-top: 1px solid rgb(10 10 10 / 0.08); font-size: 0.875rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

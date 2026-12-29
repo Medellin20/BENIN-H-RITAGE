@@ -24,17 +24,17 @@ export function Intro() {
     <AnimatePresence>
       {show && (
         <motion.div
-          className="fixed inset-0 z-[100] grid place-items-center bg-noir"
+          className="fixed inset-0 z-[100] grid place-items-center bg-white"
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
         >
           <motion.span
-            className="absolute h-5 w-5 rounded-full bg-ivoire"
+            className="absolute h-5 w-5 rounded-full bg-noir"
             initial={{ scale: 0 }}
             animate={{ scale: [0, 1, 1, 60], opacity: [1, 1, 1, 0] }}
             transition={{ duration: 1.4, times: [0, 0.3, 0.6, 1], ease: "easeInOut" }}
           />
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.6 }} className="text-ivoire">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.6 }} className="text-noir">
             <Logo className="w-[min(70vw,420px)]" />
           </motion.div>
         </motion.div>
