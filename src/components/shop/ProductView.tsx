@@ -1,4 +1,6 @@
 "use client";
+import { recitDuMotif } from "@/lib/recits";
+import { TexteRecit } from "@/components/TexteRecit";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -84,6 +86,7 @@ export function ProductView({ product, initialColor }: { product: Product; initi
   const ink = inkFor(color.hex) === BRAND.noir ? "noir" : "blanc";
   const motif = shirtMotif(selection, color.hex);
   const motifId = motif.id;
+  const recit = recitDuMotif(motifId);
   const first = shirtMotif(product.design, color.hex);
   const suggested = motifs.filter(m => m.id.endsWith("-" + ink));
   const illustrations = motifs.filter(m => !/-(noir|blanc)$/.test(m.id));
@@ -344,11 +347,19 @@ export function ProductView({ product, initialColor }: { product: Product; initi
             <Accordion title="Description" defaultOpen>
               {product.description}
             </Accordion>
+            {recit && (
+              <Accordion title={`Histoire du motif · ${recit.titre}`}>
+                <TexteRecit recit={recit} />
+              </Accordion>
+            )}
             {product.story && <Accordion title="L'histoire derrière la pièce">{product.story}</Accordion>}
             <Accordion title="Matière & entretien">
               100 % coton biologique peigné, grammage lourd. Impression : {motif.label}, sérigraphie à l&apos;eau. Lavage à 30 °C sur l&apos;envers, ne pas repasser l&apos;impression.
             </Accordion>
           </div>
+          <Link href="/histoire#recits" className="mt-5 inline-block text-sm underline underline-offset-4">
+            Lire tous les récits des créations
+          </Link>
         </div>
       </div>
     </div>
@@ -366,7 +377,7 @@ function Accordion({ title, children, defaultOpen }: { title: string; children: 
       <AnimatePresence initial={false}>
         {open && (
           <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
-            <p className="pb-5 text-sm leading-relaxed text-noir/65">{children}</p>
+            <div className="pb-5 text-sm leading-relaxed text-noir/65">{children}</div>
           </motion.div>
         )}
       </AnimatePresence>

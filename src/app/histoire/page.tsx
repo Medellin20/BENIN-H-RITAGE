@@ -1,3 +1,5 @@
+import { recits } from "@/lib/recits";
+import { TexteRecit } from "@/components/TexteRecit";
 import Link from "next/link";
 import { Story } from "@/components/home/Story";
 import { FadeUp, WordReveal } from "@/components/home/Reveal";
@@ -36,6 +38,24 @@ export default function Histoire() {
       </section>
 
       <Story />
+
+      <section id="recits" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-20 md:px-10">
+        <p className="eyebrow text-ocre">Notre patrimoine</p>
+        <h2 className="display mt-3 text-4xl md:text-6xl">Les récits des créations</h2>
+        <div className="mt-10 divide-y divide-line border-y border-line">
+          {Object.entries(recits).map(([id, recit]) => (
+            <details key={id} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold hover:text-ocre md:text-2xl">
+                {recit.titre}
+                <span aria-hidden="true" className="text-2xl text-ocre group-open:rotate-45">+</span>
+              </summary>
+              <div className="pb-8 md:text-lg">
+                <TexteRecit recit={recit} />
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
 
       <ParallaxBand />
 
