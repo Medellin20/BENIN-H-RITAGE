@@ -33,10 +33,10 @@ export default function Design() {
       const supported = document.createElement("canvas").getContext("webgl2");
       if (!supported) {
         setMode("flat");
-        return;
+      } else {
+        supported.getExtension("WEBGL_lose_context")?.loseContext();
+        setMode("3d");
       }
-      supported.getExtension("WEBGL_lose_context")?.loseContext();
-      setMode("3d");
     }
     setAngle(Math.round(next));
   }
@@ -55,25 +55,18 @@ export default function Design() {
   return <section className="mx-auto grid max-w-6xl items-start gap-7 px-5 pt-24 pb-16 lg:grid-cols-[1.2fr_1fr] lg:gap-14 lg:pt-32">
     <div ref={preview} className="relative scroll-mt-20 overflow-hidden rounded-3xl bg-ink-2 p-3 sm:p-5 lg:sticky lg:top-24 [@media(max-height:580px)]:static">
       <div className="dot-grid absolute inset-0 text-black/5" />
-      <div className="relative flex flex-wrap items-center justify-between gap-2">
-        <div className="flex rounded-full bg-white p-1 text-xs font-medium">
-          {(["front", "back"] as const).map(view =>
-            <button key={view} aria-pressed={view === "front" ? angle % 360 === 0 : angle === 180} onClick={() => setSide(view)}
-              className="cursor-pointer rounded-full px-4 py-3 aria-pressed:bg-black aria-pressed:text-white">
-              {view === "front" ? "Face" : "Dos"}
-            </button>)}
-        </div>
+      <div className="relative flex flex-wrap items-center justify-end gap-2">
         <span className="eyebrow">{size} / {color}</span>
       </div>
       <div className="relative h-[34svh] min-h-52 touch-pan-y select-none py-2 drop-shadow-xl lg:h-[clamp(210px,calc(100svh-380px),540px)]"
-        style={{ cursor: mode === "flat" ? "default" : "grab" }}
+        style={{ cursor: "grab" }}
         onPointerDown={event => {
-          if (mode === "flat" || !event.isPrimary || event.button !== 0) return;
+          if (!event.isPrimary || event.button !== 0) return;
           event.currentTarget.setPointerCapture(event.pointerId);
           drag.current = { x: event.clientX, angle };
         }}
         onPointerMove={event => {
-          if (mode === "flat" || !drag.current || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+          if (!drag.current || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
           const delta = (event.clientX - drag.current.x) * 360 / event.currentTarget.clientWidth;
           if (mode === "idle" && Math.abs(delta) < 3) return;
           rotate(((drag.current.angle + delta) % 360 + 360) % 360);
@@ -84,25 +77,12 @@ export default function Design() {
             <TShirtArt personalized id="studio" view={side} design={motif.id} color={hex} />}
         </div>
       </div>
-      {mode === "flat" ? <p className="text-xs">3D indisponible sur ce navigateur. Utilisez Face et Dos.</p> :
-        <label className="relative block text-xs">
-          <span className="flex items-center gap-2">
-            <Rotate3d size={18} aria-hidden /> Glissez pour tourner à 360°
-            <span className="ml-auto font-mono">{angle}°</span>
-          </span>
-          <input type="range" min={0} max={360} value={angle} aria-label="Rotation du t-shirt"
-            aria-valuetext={angle + " degrés"} onChange={event => rotate(event.currentTarget.valueAsNumber)}
-            className="block h-10 w-full cursor-pointer accent-bordeaux" />
-        </label>}
+      <p className="relative my-3 flex items-center gap-2 text-xs">
+        <Rotate3d size={18} aria-hidden />
+        {mode === "flat" ? "Glissez pour voir la face ou le dos" : "Glissez pour tourner à 360°"}
+      </p>
       <div className="relative flex items-center justify-between gap-4 text-xs">
         <span aria-live="polite">{side === "front" ? "Face · Logo Bénin" : "Dos · " + motif.label}</span>
-        <button className="cursor-pointer rounded-xl border border-line bg-white p-1"
-          aria-label={side === "front" ? "Voir le dos" : "Voir la face"}
-          onClick={() => setSide(side === "front" ? "back" : "front")}>
-          <div className="h-16 w-16">
-            <TShirtArt personalized id="mini" view={side === "front" ? "back" : "front"} design={motif.id} color={hex} />
-          </div>
-        </button>
       </div>
     </div>
     <div className="min-w-0 space-y-6 text-sm">
